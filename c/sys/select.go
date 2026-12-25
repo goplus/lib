@@ -9,11 +9,6 @@ import (
 	"github.com/goplus/lib/c/syscall"
 )
 
-const (
-	LLGoFiles   = "_wrap/fddef.c"
-	LLGoPackage = "link"
-)
-
 // -----------------------------------------------------------------------------
 
 type (

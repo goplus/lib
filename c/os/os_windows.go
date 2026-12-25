@@ -22,8 +22,7 @@ import (
 )
 
 const (
-	LLGoPackage = "link"
-	PATH_MAX    = 260
+	PATH_MAX = 260
 )
 
 type (

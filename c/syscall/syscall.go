@@ -18,10 +18,6 @@
 
 package syscall
 
-const (
-	LLGoPackage = "noinit"
-)
-
 type Errno = uintptr
 
 // A Signal is a number describing a process signal.

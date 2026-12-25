@@ -22,11 +22,6 @@ import (
 	"github.com/goplus/lib/c"
 )
 
-const (
-	LLGoFiles   = "_pyg/module.c"
-	LLGoPackage = "link: $LLGO_LIB_PYTHON; $(pkg-config --libs python3-embed)"
-)
-
 // -----------------------------------------------------------------------------
 
 //go:linkname SetProgramName C.Py_SetProgramName
@@ -70,7 +65,6 @@ const (
 	// FuncTypeInput InputType = 345
 )
 
-//llgo:cdecl
 type CompilerFlags struct {
 	CfFlags c.Int
 }

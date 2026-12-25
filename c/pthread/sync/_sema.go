@@ -51,20 +51,20 @@ type Sem C.sem_t
 // Initializing a semaphore that has already been initialized
 // results in undefined behavior.
 //
-// llgo:link (*Sem).Init C.sem_init
+//llgo:link (*Sem).Init C.sem_init
 func (*Sem) Init(pshared c.Int, value c.Uint) c.Int { return 0 }
 
-// llgo:link (*Sem).Destroy C.sem_destroy
+//llgo:link (*Sem).Destroy C.sem_destroy
 func (*Sem) Destroy() c.Int { return 0 }
 
-// llgo:link (*Sem).Post C.sem_post
+//llgo:link (*Sem).Post C.sem_post
 func (*Sem) Post() c.Int { return 0 }
 
-// llgo:link (*Sem).Wait C.sem_wait
+//llgo:link (*Sem).Wait C.sem_wait
 func (*Sem) Wait() c.Int { return 0 }
 
-// llgo:link (*Sem).TryWait C.sem_trywait
+//llgo:link (*Sem).TryWait C.sem_trywait
 func (*Sem) TryWait() c.Int { return 0 }
 
-// llgo:link (*Sem).GetValue C.sem_getvalue
+//llgo:link (*Sem).GetValue C.sem_getvalue
 func (*Sem) GetValue(sval *c.Int) c.Int { return 0 }

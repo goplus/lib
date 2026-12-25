@@ -1,4 +1,6 @@
-#include "../../../_wrap/neco.h"
+//go:build llgo
+
+#include "../../neco.h"
 #include <stdio.h>
 #include <unistd.h>
 

@@ -17,13 +17,7 @@
 package io
 
 import (
-	_ "unsafe"
-
 	"time"
-)
-
-const (
-	LLGoPackage = "decl"
 )
 
 type Void = [0]byte
@@ -36,13 +30,13 @@ type AsyncCall[OutT any] interface {
 	EnsureDone()
 }
 
-// llgo:link AsyncCall.Await llgo.await
 func Await[OutT any](call AsyncCall[OutT], timeout ...time.Duration) (ret OutT, err error) {
 	return
 }
 
-//go:linkname Timeout llgo.timeout
-func Timeout(time.Duration) (ret AsyncCall[Void])
+func Timeout(d time.Duration) (ret AsyncCall[Void]) {
+	return TimeoutCompiled(d)
+}
 
 func TimeoutCompiled(d time.Duration) *PromiseImpl[Void] {
 	P := &PromiseImpl[Void]{}
@@ -55,7 +49,6 @@ func TimeoutCompiled(d time.Duration) *PromiseImpl[Void] {
 	return P
 }
 
-// llgo:link Race llgo.race
 func Race[OutT any](acs ...AsyncCall[OutT]) (ret *PromiseImpl[OutT]) {
 	return
 }
@@ -64,7 +57,6 @@ func All[OutT any](acs []AsyncCall[OutT]) (ret *PromiseImpl[[]OutT]) {
 	return nil
 }
 
-// llgo:link Await2 llgo.await
 func Await2[OutT1, OutT2 any](
 	ac1 AsyncCall[OutT1], ac2 AsyncCall[OutT2],
 	timeout ...time.Duration) (ret1 OutT1, ret2 OutT2, err error) {
@@ -83,7 +75,6 @@ func Await2Compiled[OutT1, OutT2 any](
 	return
 }
 
-// llgo:link Await3 llgo.await
 func Await3[OutT1, OutT2, OutT3 any](
 	ac1 AsyncCall[OutT1], ac2 AsyncCall[OutT2], ac3 AsyncCall[OutT3],
 	timeout ...time.Duration) (ret1 OutT1, ret2 OutT2, ret3 OutT3, err error) {
@@ -113,7 +104,6 @@ func Run(ac AsyncCall[Void]) {
 
 type Promise[OutT any] func(OutT, error)
 
-// llgo:link Promise.Await llgo.await
 func (p Promise[OutT]) Await(timeout ...time.Duration) (ret OutT, err error) {
 	return
 }

@@ -6,8 +6,6 @@ import (
 	"github.com/goplus/lib/py"
 )
 
-const LLGoPackage = "py.inspect"
-
 // Compute the annotations dict for an object.
 //
 //	obj may be a callable, class, or module.
@@ -52,22 +50,22 @@ const LLGoPackage = "py.inspect"
 //	    although if obj is a wrapped function (using
 //	    functools.update_wrapper()) it is first unwrapped.
 //
-//go:linkname GetAnnotations py.get_annotations
+//go:linkname GetAnnotations py.inspect.get_annotations
 func GetAnnotations(obj *py.Object) *py.Object
 
 // Return true if the object is a module.
 //
-//go:linkname Ismodule py.ismodule
+//go:linkname Ismodule py.inspect.ismodule
 func Ismodule(object *py.Object) *py.Object
 
 // Return true if the object is a class.
 //
-//go:linkname Isclass py.isclass
+//go:linkname Isclass py.inspect.isclass
 func Isclass(object *py.Object) *py.Object
 
 // Return true if the object is an instance method.
 //
-//go:linkname Ismethod py.ismethod
+//go:linkname Ismethod py.inspect.ismethod
 func Ismethod(object *py.Object) *py.Object
 
 // Return true if the object is a method descriptor.
@@ -84,7 +82,7 @@ func Ismethod(object *py.Object) *py.Object
 //	the other tests promise more -- you can, e.g., count on having the
 //	__func__ attribute (etc) when an object passes ismethod().
 //
-//go:linkname Ismethoddescriptor py.ismethoddescriptor
+//go:linkname Ismethoddescriptor py.inspect.ismethoddescriptor
 func Ismethoddescriptor(object *py.Object) *py.Object
 
 // Return true if the object is a data descriptor.
@@ -95,7 +93,7 @@ func Ismethoddescriptor(object *py.Object) *py.Object
 //	(properties, getsets, and members have both of these attributes), but this
 //	is not guaranteed.
 //
-//go:linkname Isdatadescriptor py.isdatadescriptor
+//go:linkname Isdatadescriptor py.inspect.isdatadescriptor
 func Isdatadescriptor(object *py.Object) *py.Object
 
 // Return true if the object is a member descriptor.
@@ -103,7 +101,7 @@ func Isdatadescriptor(object *py.Object) *py.Object
 //	Member descriptors are specialized descriptors defined in extension
 //	modules.
 //
-//go:linkname Ismemberdescriptor py.ismemberdescriptor
+//go:linkname Ismemberdescriptor py.inspect.ismemberdescriptor
 func Ismemberdescriptor(object *py.Object) *py.Object
 
 // Return true if the object is a getset descriptor.
@@ -111,7 +109,7 @@ func Ismemberdescriptor(object *py.Object) *py.Object
 //	getset descriptors are specialized descriptors defined in extension
 //	modules.
 //
-//go:linkname Isgetsetdescriptor py.isgetsetdescriptor
+//go:linkname Isgetsetdescriptor py.inspect.isgetsetdescriptor
 func Isgetsetdescriptor(object *py.Object) *py.Object
 
 // Return true if the object is a user-defined function.
@@ -125,7 +123,7 @@ func Isgetsetdescriptor(object *py.Object) *py.Object
 //	    __annotations__ dict of parameter annotations
 //	    __kwdefaults__  dict of keyword only parameters with defaults
 //
-//go:linkname Isfunction py.isfunction
+//go:linkname Isfunction py.inspect.isfunction
 func Isfunction(object *py.Object) *py.Object
 
 // Return true if the object is a user-defined generator function.
@@ -133,12 +131,12 @@ func Isfunction(object *py.Object) *py.Object
 //	Generator function objects provide the same attributes as functions.
 //	See help(isfunction) for a list of attributes.
 //
-//go:linkname Isgeneratorfunction py.isgeneratorfunction
+//go:linkname Isgeneratorfunction py.inspect.isgeneratorfunction
 func Isgeneratorfunction(obj *py.Object) *py.Object
 
 // Decorator to ensure callable is recognised as a coroutine function.
 //
-//go:linkname Markcoroutinefunction py.markcoroutinefunction
+//go:linkname Markcoroutinefunction py.inspect.markcoroutinefunction
 func Markcoroutinefunction(func_ *py.Object) *py.Object
 
 // Return true if the object is a coroutine function.
@@ -146,7 +144,7 @@ func Markcoroutinefunction(func_ *py.Object) *py.Object
 //	Coroutine functions are normally defined with "async def" syntax, but may
 //	be marked via markcoroutinefunction.
 //
-//go:linkname Iscoroutinefunction py.iscoroutinefunction
+//go:linkname Iscoroutinefunction py.inspect.iscoroutinefunction
 func Iscoroutinefunction(obj *py.Object) *py.Object
 
 // Return true if the object is an asynchronous generator function.
@@ -154,12 +152,12 @@ func Iscoroutinefunction(obj *py.Object) *py.Object
 //	Asynchronous generator functions are defined with "async def"
 //	syntax and have "yield" expressions in their body.
 //
-//go:linkname Isasyncgenfunction py.isasyncgenfunction
+//go:linkname Isasyncgenfunction py.inspect.isasyncgenfunction
 func Isasyncgenfunction(obj *py.Object) *py.Object
 
 // Return true if the object is an asynchronous generator.
 //
-//go:linkname Isasyncgen py.isasyncgen
+//go:linkname Isasyncgen py.inspect.isasyncgen
 func Isasyncgen(object *py.Object) *py.Object
 
 // Return true if the object is a generator.
@@ -177,17 +175,17 @@ func Isasyncgen(object *py.Object) *py.Object
 //	                    the result of the current yield-expression
 //	    throw           used to raise an exception inside the generator
 //
-//go:linkname Isgenerator py.isgenerator
+//go:linkname Isgenerator py.inspect.isgenerator
 func Isgenerator(object *py.Object) *py.Object
 
 // Return true if the object is a coroutine.
 //
-//go:linkname Iscoroutine py.iscoroutine
+//go:linkname Iscoroutine py.inspect.iscoroutine
 func Iscoroutine(object *py.Object) *py.Object
 
 // Return true if object can be passed to an “await“ expression.
 //
-//go:linkname Isawaitable py.isawaitable
+//go:linkname Isawaitable py.inspect.isawaitable
 func Isawaitable(object *py.Object) *py.Object
 
 // Return true if the object is a traceback.
@@ -198,7 +196,7 @@ func Isawaitable(object *py.Object) *py.Object
 //	    tb_lineno       current line number in Python source code
 //	    tb_next         next inner traceback object (called by this level)
 //
-//go:linkname Istraceback py.istraceback
+//go:linkname Istraceback py.inspect.istraceback
 func Istraceback(object *py.Object) *py.Object
 
 // Return true if the object is a frame object.
@@ -213,7 +211,7 @@ func Istraceback(object *py.Object) *py.Object
 //	    f_locals        local namespace seen by this frame
 //	    f_trace         tracing function for this frame, or None
 //
-//go:linkname Isframe py.isframe
+//go:linkname Isframe py.inspect.isframe
 func Isframe(object *py.Object) *py.Object
 
 // Return true if the object is a code object.
@@ -239,7 +237,7 @@ func Isframe(object *py.Object) *py.Object
 //	    co_stacksize        virtual machine stack space required
 //	    co_varnames         tuple of names of arguments and local variables
 //
-//go:linkname Iscode py.iscode
+//go:linkname Iscode py.inspect.iscode
 func Iscode(object *py.Object) *py.Object
 
 // Return true if the object is a built-in function or method.
@@ -249,29 +247,29 @@ func Iscode(object *py.Object) *py.Object
 //	    __name__        original name of this function or method
 //	    __self__        instance to which a method is bound, or None
 //
-//go:linkname Isbuiltin py.isbuiltin
+//go:linkname Isbuiltin py.inspect.isbuiltin
 func Isbuiltin(object *py.Object) *py.Object
 
 // Return true if the object is a method wrapper.
 //
-//go:linkname Ismethodwrapper py.ismethodwrapper
+//go:linkname Ismethodwrapper py.inspect.ismethodwrapper
 func Ismethodwrapper(object *py.Object) *py.Object
 
 // Return true if the object is any kind of function or method.
 //
-//go:linkname Isroutine py.isroutine
+//go:linkname Isroutine py.inspect.isroutine
 func Isroutine(object *py.Object) *py.Object
 
 // Return true if the object is an abstract base class (ABC).
 //
-//go:linkname Isabstract py.isabstract
+//go:linkname Isabstract py.inspect.isabstract
 func Isabstract(object *py.Object) *py.Object
 
 // Return all members of an object as (name, value) pairs sorted by name.
 //
 //	Optionally, only return members that satisfy a given predicate.
 //
-//go:linkname Getmembers py.getmembers
+//go:linkname Getmembers py.inspect.getmembers
 func Getmembers(object *py.Object, predicate *py.Object) *py.Object
 
 // Return all members of an object as (name, value) pairs sorted by name
@@ -286,7 +284,7 @@ func Getmembers(object *py.Object, predicate *py.Object) *py.Object
 //	   that raise AttributeError). It can also return descriptor objects
 //	   instead of instance members in some cases.
 //
-//go:linkname GetmembersStatic py.getmembers_static
+//go:linkname GetmembersStatic py.inspect.getmembers_static
 func GetmembersStatic(object *py.Object, predicate *py.Object) *py.Object
 
 // Return list of attribute-descriptor tuples.
@@ -314,12 +312,12 @@ func GetmembersStatic(object *py.Object, predicate *py.Object) *py.Object
 //	be discovered and not have None be listed as the class in which it was
 //	defined.  Any items whose home class cannot be discovered are skipped.
 //
-//go:linkname ClassifyClassAttrs py.classify_class_attrs
+//go:linkname ClassifyClassAttrs py.inspect.classify_class_attrs
 func ClassifyClassAttrs(cls *py.Object) *py.Object
 
 // Return tuple of base classes (including cls) in method resolution order.
 //
-//go:linkname Getmro py.getmro
+//go:linkname Getmro py.inspect.getmro
 func Getmro(cls *py.Object) *py.Object
 
 // Get the object wrapped by *func*.
@@ -336,12 +334,12 @@ func Getmro(cls *py.Object) *py.Object
 //
 //	:exc:`ValueError` is raised if a cycle is encountered.
 //
-//go:linkname Unwrap py.unwrap
+//go:linkname Unwrap py.inspect.unwrap
 func Unwrap(func_ *py.Object) *py.Object
 
 // Return the indent size, in spaces, at the start of a line of text.
 //
-//go:linkname Indentsize py.indentsize
+//go:linkname Indentsize py.inspect.indentsize
 func Indentsize(line *py.Object) *py.Object
 
 // Get the documentation string for an object.
@@ -350,7 +348,7 @@ func Indentsize(line *py.Object) *py.Object
 //	indented to line up with blocks of code, any whitespace than can be
 //	uniformly removed from the second line onwards is removed.
 //
-//go:linkname Getdoc py.getdoc
+//go:linkname Getdoc py.inspect.getdoc
 func Getdoc(object *py.Object) *py.Object
 
 // Clean up indentation from docstrings.
@@ -358,24 +356,24 @@ func Getdoc(object *py.Object) *py.Object
 //	Any whitespace that can be uniformly removed from the second line
 //	onwards is removed.
 //
-//go:linkname Cleandoc py.cleandoc
+//go:linkname Cleandoc py.inspect.cleandoc
 func Cleandoc(doc *py.Object) *py.Object
 
 // Work out which source or compiled file an object was defined in.
 //
-//go:linkname Getfile py.getfile
+//go:linkname Getfile py.inspect.getfile
 func Getfile(object *py.Object) *py.Object
 
 // Return the module name for a given file, or None.
 //
-//go:linkname Getmodulename py.getmodulename
+//go:linkname Getmodulename py.inspect.getmodulename
 func Getmodulename(path *py.Object) *py.Object
 
 // Return the filename that can be used to locate an object's source.
 //
 //	Return None if no way can be identified to get the source.
 //
-//go:linkname Getsourcefile py.getsourcefile
+//go:linkname Getsourcefile py.inspect.getsourcefile
 func Getsourcefile(object *py.Object) *py.Object
 
 // Return an absolute path to the source or compiled file for an object.
@@ -383,12 +381,12 @@ func Getsourcefile(object *py.Object) *py.Object
 //	The idea is for each object to have a unique origin, so this routine
 //	normalizes the result as much as possible.
 //
-//go:linkname Getabsfile py.getabsfile
+//go:linkname Getabsfile py.inspect.getabsfile
 func Getabsfile(object *py.Object, Filename *py.Object) *py.Object
 
 // Return the module an object was defined in, or None if not found.
 //
-//go:linkname Getmodule py.getmodule
+//go:linkname Getmodule py.inspect.getmodule
 func Getmodule(object *py.Object, Filename *py.Object) *py.Object
 
 // Return the entire source file and starting line number for an object.
@@ -398,19 +396,19 @@ func Getmodule(object *py.Object, Filename *py.Object) *py.Object
 //	in the file and the line number indexes a line in that list.  An OSError
 //	is raised if the source code cannot be retrieved.
 //
-//go:linkname Findsource py.findsource
+//go:linkname Findsource py.inspect.findsource
 func Findsource(object *py.Object) *py.Object
 
 // Get lines of comments immediately preceding an object's source code.
 //
 //	Returns None when source can't be found.
 //
-//go:linkname Getcomments py.getcomments
+//go:linkname Getcomments py.inspect.getcomments
 func Getcomments(object *py.Object) *py.Object
 
 // Extract the block of code at the top of the given list of lines.
 //
-//go:linkname Getblock py.getblock
+//go:linkname Getblock py.inspect.getblock
 func Getblock(lines *py.Object) *py.Object
 
 // Return a list of source lines and starting line number for an object.
@@ -421,7 +419,7 @@ func Getblock(lines *py.Object) *py.Object
 //	original source file the first line of code was found.  An OSError is
 //	raised if the source code cannot be retrieved.
 //
-//go:linkname Getsourcelines py.getsourcelines
+//go:linkname Getsourcelines py.inspect.getsourcelines
 func Getsourcelines(object *py.Object) *py.Object
 
 // Return the text of the source code for an object.
@@ -430,12 +428,12 @@ func Getsourcelines(object *py.Object) *py.Object
 //	or code object.  The source code is returned as a single string.  An
 //	OSError is raised if the source code cannot be retrieved.
 //
-//go:linkname Getsource py.getsource
+//go:linkname Getsource py.inspect.getsource
 func Getsource(object *py.Object) *py.Object
 
 // Recursive helper function for getclasstree().
 //
-//go:linkname Walktree py.walktree
+//go:linkname Walktree py.inspect.walktree
 func Walktree(classes *py.Object, children *py.Object, parent *py.Object) *py.Object
 
 // Arrange the given list of classes into a hierarchy of nested lists.
@@ -447,7 +445,7 @@ func Walktree(classes *py.Object, children *py.Object, parent *py.Object) *py.Ob
 //	for each class in the given list.  Otherwise, classes using multiple
 //	inheritance and their descendants will appear multiple times.
 //
-//go:linkname Getclasstree py.getclasstree
+//go:linkname Getclasstree py.inspect.getclasstree
 func Getclasstree(classes *py.Object, unique *py.Object) *py.Object
 
 // Get information about the arguments accepted by a code object.
@@ -457,7 +455,7 @@ func Getclasstree(classes *py.Object, unique *py.Object) *py.Object
 //	appended. 'varargs' and 'varkw' are the names of the * and **
 //	arguments or None.
 //
-//go:linkname Getargs py.getargs
+//go:linkname Getargs py.inspect.getargs
 func Getargs(co *py.Object) *py.Object
 
 // Get the names and default values of a callable object's parameters.
@@ -475,7 +473,7 @@ func Getargs(co *py.Object) *py.Object
 //	  - the "self" parameter is always reported, even for bound methods
 //	  - wrapper chains defined by __wrapped__ *not* unwrapped automatically
 //
-//go:linkname Getfullargspec py.getfullargspec
+//go:linkname Getfullargspec py.inspect.getfullargspec
 func Getfullargspec(func_ *py.Object) *py.Object
 
 // Get information about arguments passed into a particular frame.
@@ -485,7 +483,7 @@ func Getfullargspec(func_ *py.Object) *py.Object
 //	'varargs' and 'varkw' are the names of the * and ** arguments or None.
 //	'locals' is the locals dictionary of the given frame.
 //
-//go:linkname Getargvalues py.getargvalues
+//go:linkname Getargvalues py.inspect.getargvalues
 func Getargvalues(frame *py.Object) *py.Object
 
 // Get the mapping of arguments to values.
@@ -494,8 +492,8 @@ func Getargvalues(frame *py.Object) *py.Object
 //	names of the * and ** arguments, if any), and values the respective bound
 //	values from 'positional' and 'named'.
 //
-//go:linkname Getcallargs py.getcallargs
-func Getcallargs(func_ *py.Object, __llgo_va_list ...interface{}) *py.Object
+//go:linkname Getcallargs py.inspect.getcallargs
+func Getcallargs(func_ *py.Object, args ...interface{}) *py.Object
 
 // Get the mapping of free variables to their current values.
 //
@@ -503,7 +501,7 @@ func Getcallargs(func_ *py.Object, __llgo_va_list ...interface{}) *py.Object
 // and builtin references as seen by the body of the function. A final
 // set of unbound names that could not be resolved is also provided.
 //
-//go:linkname Getclosurevars py.getclosurevars
+//go:linkname Getclosurevars py.inspect.getclosurevars
 func Getclosurevars(func_ *py.Object) *py.Object
 
 // Get information about a frame or traceback object.
@@ -514,12 +512,12 @@ func Getclosurevars(func_ *py.Object) *py.Object
 //	The optional second argument specifies the number of lines of context
 //	to return, which are centered around the current line.
 //
-//go:linkname Getframeinfo py.getframeinfo
+//go:linkname Getframeinfo py.inspect.getframeinfo
 func Getframeinfo(frame *py.Object, context *py.Object) *py.Object
 
 // Get the line number from a frame object, allowing for optimization.
 //
-//go:linkname Getlineno py.getlineno
+//go:linkname Getlineno py.inspect.getlineno
 func Getlineno(frame *py.Object) *py.Object
 
 // Get a list of records for a frame and all higher (calling) frames.
@@ -527,7 +525,7 @@ func Getlineno(frame *py.Object) *py.Object
 //	Each record contains a frame object, filename, line number, function
 //	name, a list of lines of context, and index within the context.
 //
-//go:linkname Getouterframes py.getouterframes
+//go:linkname Getouterframes py.inspect.getouterframes
 func Getouterframes(frame *py.Object, context *py.Object) *py.Object
 
 // Get a list of records for a traceback's frame and all lower frames.
@@ -535,22 +533,22 @@ func Getouterframes(frame *py.Object, context *py.Object) *py.Object
 //	Each record contains a frame object, filename, line number, function
 //	name, a list of lines of context, and index within the context.
 //
-//go:linkname Getinnerframes py.getinnerframes
+//go:linkname Getinnerframes py.inspect.getinnerframes
 func Getinnerframes(tb *py.Object, context *py.Object) *py.Object
 
 // Return the frame of the caller or None if this is not possible.
 //
-//go:linkname Currentframe py.currentframe
+//go:linkname Currentframe py.inspect.currentframe
 func Currentframe() *py.Object
 
 // Return a list of records for the stack above the caller's frame.
 //
-//go:linkname Stack py.stack
+//go:linkname Stack py.inspect.stack
 func Stack(context *py.Object) *py.Object
 
 // Return a list of records for the stack below the current exception.
 //
-//go:linkname Trace py.trace
+//go:linkname Trace py.inspect.trace
 func Trace(context *py.Object) *py.Object
 
 // Get current state of a generator-iterator.
@@ -561,7 +559,7 @@ func Trace(context *py.Object) *py.Object
 //	  GEN_SUSPENDED: Currently suspended at a yield expression.
 //	  GEN_CLOSED: Execution has completed.
 //
-//go:linkname Getgeneratorstate py.getgeneratorstate
+//go:linkname Getgeneratorstate py.inspect.getgeneratorstate
 func Getgeneratorstate(generator *py.Object) *py.Object
 
 // Get the mapping of generator local variables to their current values.
@@ -569,7 +567,7 @@ func Getgeneratorstate(generator *py.Object) *py.Object
 // A dict is returned, with the keys the local variable names and values the
 // bound values.
 //
-//go:linkname Getgeneratorlocals py.getgeneratorlocals
+//go:linkname Getgeneratorlocals py.inspect.getgeneratorlocals
 func Getgeneratorlocals(generator *py.Object) *py.Object
 
 // Get current state of a coroutine object.
@@ -580,7 +578,7 @@ func Getgeneratorlocals(generator *py.Object) *py.Object
 //	  CORO_SUSPENDED: Currently suspended at an await expression.
 //	  CORO_CLOSED: Execution has completed.
 //
-//go:linkname Getcoroutinestate py.getcoroutinestate
+//go:linkname Getcoroutinestate py.inspect.getcoroutinestate
 func Getcoroutinestate(coroutine *py.Object) *py.Object
 
 // Get the mapping of coroutine local variables to their current values.
@@ -588,7 +586,7 @@ func Getcoroutinestate(coroutine *py.Object) *py.Object
 // A dict is returned, with the keys the local variable names and values the
 // bound values.
 //
-//go:linkname Getcoroutinelocals py.getcoroutinelocals
+//go:linkname Getcoroutinelocals py.inspect.getcoroutinelocals
 func Getcoroutinelocals(coroutine *py.Object) *py.Object
 
 // Get current state of an asynchronous generator object.
@@ -599,7 +597,7 @@ func Getcoroutinelocals(coroutine *py.Object) *py.Object
 //	  AGEN_SUSPENDED: Currently suspended at a yield expression.
 //	  AGEN_CLOSED: Execution has completed.
 //
-//go:linkname Getasyncgenstate py.getasyncgenstate
+//go:linkname Getasyncgenstate py.inspect.getasyncgenstate
 func Getasyncgenstate(agen *py.Object) *py.Object
 
 // Get the mapping of asynchronous generator local variables to their current
@@ -608,10 +606,10 @@ func Getasyncgenstate(agen *py.Object) *py.Object
 // A dict is returned, with the keys the local variable names and values the
 // bound values.
 //
-//go:linkname Getasyncgenlocals py.getasyncgenlocals
+//go:linkname Getasyncgenlocals py.inspect.getasyncgenlocals
 func Getasyncgenlocals(agen *py.Object) *py.Object
 
 // Get a signature object for the passed callable.
 //
-//go:linkname Signature py.signature
+//go:linkname Signature py.inspect.signature
 func Signature(obj *py.Object) *py.Object

@@ -1,3 +1,5 @@
+//go:build llgo
+
 #if defined(_WIN32) && defined(__clang__) && __clang_major__ < 20
 // The current Visual Studio STL rejects older Clang releases by default.
 // Legacy Clang consumers may still select the STL's documented compatibility

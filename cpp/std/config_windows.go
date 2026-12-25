@@ -18,6 +18,4 @@
 
 package std
 
-// clang++ selects the MSVC C++ runtime through its target defaults. Passing the
-// Unix "c++" library name would instead ask lld-link for a nonexistent c++.lib.
-const LLGoPackage = "link"
+// clang++ selects the MSVC C++ runtime through its target defaults.

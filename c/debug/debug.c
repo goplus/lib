@@ -1,3 +1,7 @@
+//go:build llgo
+
+#if !defined(_WIN32)
+
 #if defined(__linux__)
 #define UNW_LOCAL_ONLY
 #ifndef _GNU_SOURCE
@@ -39,3 +43,5 @@ void llgo_stacktrace(int skip, void *ctx, int (*fn)(void *ctx, void *pc, void *o
         }
     }
 }
+
+#endif

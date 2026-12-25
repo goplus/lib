@@ -25,17 +25,17 @@ import (
 // https://docs.python.org/3/library/functions.html
 // https://docs.python.org/3/library/constants.html
 
-//go:linkname Abs py.abs
+//go:linkname Abs py.builtins.abs
 func Abs(x *py.Object) *py.Object
 
 // getattr(object, name)
 //
-//go:linkname GetAttr py.getattr
+//go:linkname GetAttr py.builtins.getattr
 func GetAttr(object, name *py.Object) *py.Object
 
 // getattr(object, name, default)
 //
-//go:linkname GetAttrEx py.getattr
+//go:linkname GetAttrEx py.builtins.getattr
 func GetAttrEx(object, name, default_ *py.Object) *py.Object
 
 // max(iterable, *, key=None)
@@ -46,24 +46,24 @@ func GetAttrEx(object, name, default_ *py.Object) *py.Object
 // item in the iterable is returned. If two or more positional arguments are
 // provided, the largest of the positional arguments is returned.
 //
-//go:linkname Max py.max
-func Max(__llgo_va_list ...any) *py.Object
+//go:linkname Max py.builtins.max
+func Max(args ...any) *py.Object
 
 // min(iterable, *, key=None)
 // min(iterable, *, default, key=None)
 // min(arg1, arg2, *args, key=None)
 //
-//go:linkname Min py.min
-func Min(__llgo_va_list ...any) *py.Object
+//go:linkname Min py.builtins.min
+func Min(args ...any) *py.Object
 
 // iter(object)
 //
-//go:linkname Iter py.iter
+//go:linkname Iter py.builtins.iter
 func Iter(object *py.Object) *py.Object
 
 // next(iterator)
 //
-//go:linkname Next py.next
+//go:linkname Next py.builtins.next
 func Next(iterator *py.Object) *py.Object
 
 // next(iterator, default)
@@ -72,12 +72,12 @@ func Next(iterator *py.Object) *py.Object
 // If default is given, it is returned if the iterator is exhausted, otherwise
 // StopIteration is raised.
 //
-//go:linkname NextEx py.next
+//go:linkname NextEx py.builtins.next
 func NextEx(iterator, default_ *py.Object) *py.Object
 
 // awaitable anext(async_iterator)
 //
-//go:linkname Anext py.anext
+//go:linkname Anext py.builtins.anext
 func Anext(asyncIterator *py.Object) *py.Object
 
 // awaitable anext(async_iterator, default)
@@ -92,17 +92,17 @@ func Anext(asyncIterator *py.Object) *py.Object
 // it is returned if the iterator is exhausted, otherwise StopAsyncIteration is
 // raised.
 //
-//go:linkname AnextEx py.anext
+//go:linkname AnextEx py.builtins.anext
 func AnextEx(asyncIterator, default_ *py.Object) *py.Object
 
 // iter(object, sentinel)
 //
-//go:linkname IterEx py.iter
+//go:linkname IterEx py.builtins.iter
 func IterEx(callable, sentinel *py.Object) *py.Object
 
 // vars()
 //
-//go:linkname Vars py.vars
+//go:linkname Vars py.builtins.vars
 func Vars() *py.Object
 
 // vars(object)
@@ -112,17 +112,17 @@ func Vars() *py.Object
 //
 // See https://docs.python.org/3/library/functions.html#vars
 //
-//go:linkname VarsEx py.vars
+//go:linkname VarsEx py.builtins.vars
 func VarsEx(object *py.Object) *py.Object
 
 // dir()
 //
-//go:linkname Dir py.dir
+//go:linkname Dir py.builtins.dir
 func Dir() *py.Object
 
 // dir(object)
 //
-//go:linkname DirEx py.dir
+//go:linkname DirEx py.builtins.dir
 func DirEx(object *py.Object) *py.Object
 
 // Invoke the built-in help system. (This function is intended for interactive
@@ -136,12 +136,12 @@ func DirEx(object *py.Object) *py.Object
 // help(), it means that the parameters prior to the slash are positional-only. For
 // more info, see the FAQ entry on positional-only parameters.
 //
-//go:linkname Help py.help
+//go:linkname Help py.builtins.help
 func Help(object *py.Object)
 
 // breakpoint(*args, **kws)
 //
 // See https://docs.python.org/3/library/functions.html#breakpoint
 //
-//go:linkname Breakpoint py.breakpoint
-func Breakpoint(__llgo_va_list ...any)
+//go:linkname Breakpoint py.builtins.breakpoint
+func Breakpoint(args ...any)

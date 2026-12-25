@@ -1,3 +1,5 @@
+//go:build llgo
+
 // https://github.com/tidwall/neco
 //
 // Copyright 2024 Joshua J Baker. All rights reserved.

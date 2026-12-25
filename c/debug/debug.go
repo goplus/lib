@@ -1,18 +1,9 @@
 package debug
 
-/*
-#cgo linux LDFLAGS: -lunwind
-*/
-import "C"
 import (
 	"unsafe"
 
 	"github.com/goplus/lib/c"
-)
-
-const (
-	LLGoPackage = "link"
-	LLGoFiles   = "_wrap/debug.c"
 )
 
 type Info struct {
@@ -28,8 +19,11 @@ func Address() unsafe.Pointer
 //go:linkname Addrinfo C.llgo_addrinfo
 func Addrinfo(addr unsafe.Pointer, info *Info) c.Int
 
+//llgo:cdecl
+type stacktraceFunc func(ctx, pc, offset, sp unsafe.Pointer, name *c.Char) c.Int
+
 //go:linkname stacktrace C.llgo_stacktrace
-func stacktrace(skip c.Int, ctx unsafe.Pointer, fn func(ctx, pc, offset, sp unsafe.Pointer, name *c.Char) c.Int)
+func stacktrace(skip c.Int, ctx unsafe.Pointer, fn stacktraceFunc)
 
 type Frame struct {
 	PC     uintptr

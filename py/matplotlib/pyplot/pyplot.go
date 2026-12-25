@@ -16,7 +16,11 @@
 
 package pyplot
 
-import "github.com/goplus/lib/py"
+import (
+	_ "unsafe"
 
-//llgo:linkname Style py.style
+	"github.com/goplus/lib/py"
+)
+
+//go:linkname Style py.matplotlib.pyplot.style
 var Style *py.Object

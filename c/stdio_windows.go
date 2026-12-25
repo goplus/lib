@@ -20,12 +20,6 @@ package c
 
 import _ "unsafe"
 
-// Standard-stream pointers require package initialization; declaration-only
-// and link-only packages intentionally skip init functions. The LLGo Windows
-// linker supplies legacy_stdio_definitions.lib for the out-of-line formatted
-// stdio symbols shared with the other platforms.
-const LLGoPackage = true
-
 // The Universal CRT exposes standard streams through __acrt_iob_func rather
 // than the Unix stdin/stdout/stderr data symbols.
 

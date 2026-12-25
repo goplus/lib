@@ -25,10 +25,6 @@ import (
 )
 
 const (
-	LLGoPackage = true
-)
-
-const (
 	AF_UNSPEC          = 0       // unspecified
 	AF_UNIX            = 1       // local to host (pipes)
 	AF_LOCAL           = AF_UNIX // backward compatibility

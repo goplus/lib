@@ -1,3 +1,7 @@
+//go:build llgo
+
+#if !defined(_WIN32)
+
 #include <sys/types.h>
 
 int llgo_FD_ISSET(int n, fd_set *fd) {
@@ -11,3 +15,5 @@ void llgo_FD_SET(int n, fd_set *fd) {
 void llgo_FD_ZERO(fd_set *fd) {
     FD_ZERO(fd);
 }
+
+#endif

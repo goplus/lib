@@ -6,8 +6,6 @@ import (
 	"github.com/goplus/lib/py"
 )
 
-const LLGoPackage = "py.numpy"
-
 // Show libraries and system information on which NumPy was built
 // and is being used
 //
@@ -36,7 +34,7 @@ const LLGoPackage = "py.numpy"
 //  1. The `'stdout'` mode will give more readable
 //     output if “pyyaml“ is installed
 //
-//go:linkname ShowConfig py.show_config
+//go:linkname ShowConfig py.numpy.show_config
 func ShowConfig(mode *py.Object) *py.Object
 
 // Check if the array is Fortran contiguous but *not* C contiguous.
@@ -108,7 +106,7 @@ func ShowConfig(mode *py.Object) *py.Object
 // >>> np.isfortran(np.array([1, 2], order='F'))
 // False
 //
-//go:linkname Isfortran py.isfortran
+//go:linkname Isfortran py.numpy.isfortran
 func Isfortran(a *py.Object) *py.Object
 
 // Return an array representing the indices of a grid.
@@ -204,7 +202,7 @@ func Isfortran(a *py.Object) *py.Object
 // >>> j        # column indices
 // array([[0, 1, 2]])
 //
-//go:linkname Indices py.indices
+//go:linkname Indices py.numpy.indices
 func Indices(dimensions *py.Object, dtype *py.Object, sparse *py.Object) *py.Object
 
 // Construct an array by executing a function over each coordinate.
@@ -283,7 +281,7 @@ func Indices(dimensions *py.Object, dtype *py.Object, sparse *py.Object) *py.Obj
 //	[1, 2, 3],
 //	[2, 3, 4]])
 //
-//go:linkname Fromfunction py.fromfunction
+//go:linkname Fromfunction py.numpy.fromfunction
 func Fromfunction(function *py.Object, shape *py.Object) *py.Object
 
 // Returns True if the type of `element` is a scalar type.
@@ -360,7 +358,7 @@ func Fromfunction(function *py.Object, shape *py.Object) *py.Object
 // >>> np.isscalar(Number())
 // True
 //
-//go:linkname Isscalar py.isscalar
+//go:linkname Isscalar py.numpy.isscalar
 func Isscalar(element *py.Object) *py.Object
 
 // Return the binary representation of the input number as a string.
@@ -438,7 +436,7 @@ func Isscalar(element *py.Object) *py.Object
 // >>> np.binary_repr(-3, width=5)
 // '11101'
 //
-//go:linkname BinaryRepr py.binary_repr
+//go:linkname BinaryRepr py.numpy.binary_repr
 func BinaryRepr(num *py.Object, width *py.Object) *py.Object
 
 // Return a string representation of a number in the given base system.
@@ -482,7 +480,7 @@ func BinaryRepr(num *py.Object, width *py.Object) *py.Object
 // >>> np.base_repr(32, base=16)
 // '20'
 //
-//go:linkname BaseRepr py.base_repr
+//go:linkname BaseRepr py.numpy.base_repr
 func BaseRepr(number *py.Object, base *py.Object, padding *py.Object) *py.Object
 
 // Return a new array of given shape and type, filled with ones.
@@ -546,7 +544,7 @@ func BaseRepr(number *py.Object, base *py.Object, padding *py.Object) *py.Object
 //
 //	[1.,  1.]])
 //
-//go:linkname Ones py.ones
+//go:linkname Ones py.numpy.ones
 func Ones(shape *py.Object, dtype *py.Object, order *py.Object) *py.Object
 
 // Return the identity array.
@@ -589,7 +587,7 @@ func Ones(shape *py.Object, dtype *py.Object, order *py.Object) *py.Object
 //	[0.,  1.,  0.],
 //	[0.,  0.,  1.]])
 //
-//go:linkname Identity py.identity
+//go:linkname Identity py.numpy.identity
 func Identity(n *py.Object, dtype *py.Object) *py.Object
 
 // invert(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
@@ -701,8 +699,8 @@ func Identity(n *py.Object, dtype *py.Object) *py.Object
 // >>> ~x1
 // array([False,  True])
 //
-//go:linkname BitwiseNot py.bitwise_not
-func BitwiseNot(__llgo_va_list ...interface{}) *py.Object
+//go:linkname BitwiseNot py.numpy.bitwise_not
+func BitwiseNot(args ...interface{}) *py.Object
 
 // Return a new array of given shape and type, filled with `fill_value`.
 //
@@ -766,7 +764,7 @@ func BitwiseNot(__llgo_va_list ...interface{}) *py.Object
 //
 //	[1, 2]])
 //
-//go:linkname Full py.full
+//go:linkname Full py.numpy.full
 func Full(shape *py.Object, fillValue *py.Object, dtype *py.Object, order *py.Object) *py.Object
 
 // matmul(x1, x2, /, out=None, *, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj, axes, axis])
@@ -909,8 +907,8 @@ func Full(shape *py.Object, fillValue *py.Object, dtype *py.Object, order *py.Ob
 //
 // .. versionadded:: 1.10.0
 //
-//go:linkname Matmul py.matmul
-func Matmul(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Matmul py.numpy.matmul
+func Matmul(args ...interface{}) *py.Object
 
 // absolute(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -983,8 +981,8 @@ func Matmul(__llgo_va_list ...interface{}) *py.Object
 // >>> abs(x)
 // array([1.2, 1.2])
 //
-//go:linkname Absolute py.absolute
-func Absolute(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Absolute py.numpy.absolute
+func Absolute(args ...interface{}) *py.Object
 
 // add(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1052,8 +1050,8 @@ func Absolute(__llgo_va_list ...interface{}) *py.Object
 //	[ 3.,  5.,  7.],
 //	[ 6.,  8., 10.]])
 //
-//go:linkname Add py.add
-func Add(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Add py.numpy.add
+func Add(args ...interface{}) *py.Object
 
 // arccos(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1138,8 +1136,8 @@ func Add(__llgo_va_list ...interface{}) *py.Object
 // >>> plt.axis('tight')
 // >>> plt.show()
 //
-//go:linkname Arccos py.arccos
-func Arccos(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Arccos py.numpy.arccos
+func Arccos(args ...interface{}) *py.Object
 
 // arccosh(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1216,8 +1214,8 @@ func Arccos(__llgo_va_list ...interface{}) *py.Object
 // >>> np.arccosh(1)
 // 0.0
 //
-//go:linkname Arccosh py.arccosh
-func Arccosh(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Arccosh py.numpy.arccosh
+func Arccosh(args ...interface{}) *py.Object
 
 // arcsin(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1293,8 +1291,8 @@ func Arccosh(__llgo_va_list ...interface{}) *py.Object
 // >>> np.arcsin(0)
 // 0.0
 //
-//go:linkname Arcsin py.arcsin
-func Arcsin(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Arcsin py.numpy.arcsin
+func Arcsin(args ...interface{}) *py.Object
 
 // arcsinh(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1366,8 +1364,8 @@ func Arcsin(__llgo_va_list ...interface{}) *py.Object
 // >>> np.arcsinh(np.array([np.e, 10.0]))
 // array([ 1.72538256,  2.99822295])
 //
-//go:linkname Arcsinh py.arcsinh
-func Arcsinh(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Arcsinh py.numpy.arcsinh
+func Arcsinh(args ...interface{}) *py.Object
 
 // arctan(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1455,8 +1453,8 @@ func Arcsinh(__llgo_va_list ...interface{}) *py.Object
 // >>> plt.axis('tight')
 // >>> plt.show()
 //
-//go:linkname Arctan py.arctan
-func Arctan(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Arctan py.numpy.arctan
+func Arctan(args ...interface{}) *py.Object
 
 // arctan2(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1562,8 +1560,8 @@ func Arctan(__llgo_va_list ...interface{}) *py.Object
 // >>> np.arctan2([0., 0., np.inf], [+0., -0., np.inf])
 // array([0.        , 3.14159265, 0.78539816])
 //
-//go:linkname Arctan2 py.arctan2
-func Arctan2(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Arctan2 py.numpy.arctan2
+func Arctan2(args ...interface{}) *py.Object
 
 // arctanh(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1639,8 +1637,8 @@ func Arctan2(__llgo_va_list ...interface{}) *py.Object
 // >>> np.arctanh([0, -0.5])
 // array([ 0.        , -0.54930614])
 //
-//go:linkname Arctanh py.arctanh
-func Arctanh(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Arctanh py.numpy.arctanh
+func Arctanh(args ...interface{}) *py.Object
 
 // bitwise_and(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1726,8 +1724,8 @@ func Arctanh(__llgo_va_list ...interface{}) *py.Object
 // >>> x1 & x2
 // array([ 2,  4, 16])
 //
-//go:linkname BitwiseAnd py.bitwise_and
-func BitwiseAnd(__llgo_va_list ...interface{}) *py.Object
+//go:linkname BitwiseAnd py.numpy.bitwise_and
+func BitwiseAnd(args ...interface{}) *py.Object
 
 // bitwise_or(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1818,8 +1816,8 @@ func BitwiseAnd(__llgo_va_list ...interface{}) *py.Object
 // >>> x1 | x2
 // array([  6,   5, 255])
 //
-//go:linkname BitwiseOr py.bitwise_or
-func BitwiseOr(__llgo_va_list ...interface{}) *py.Object
+//go:linkname BitwiseOr py.numpy.bitwise_or
+func BitwiseOr(args ...interface{}) *py.Object
 
 // bitwise_xor(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1903,8 +1901,8 @@ func BitwiseOr(__llgo_va_list ...interface{}) *py.Object
 // >>> x1 ^ x2
 // array([ True, False])
 //
-//go:linkname BitwiseXor py.bitwise_xor
-func BitwiseXor(__llgo_va_list ...interface{}) *py.Object
+//go:linkname BitwiseXor py.numpy.bitwise_xor
+func BitwiseXor(args ...interface{}) *py.Object
 
 // cbrt(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1953,8 +1951,8 @@ func BitwiseXor(__llgo_va_list ...interface{}) *py.Object
 // >>> np.cbrt([1,8,27])
 // array([ 1.,  2.,  3.])
 //
-//go:linkname Cbrt py.cbrt
-func Cbrt(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Cbrt py.numpy.cbrt
+func Cbrt(args ...interface{}) *py.Object
 
 // ceil(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2007,8 +2005,8 @@ func Cbrt(__llgo_va_list ...interface{}) *py.Object
 // >>> np.ceil(a)
 // array([-1., -1., -0.,  1.,  2.,  2.,  2.])
 //
-//go:linkname Ceil py.ceil
-func Ceil(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Ceil py.numpy.ceil
+func Ceil(args ...interface{}) *py.Object
 
 // conjugate(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2069,8 +2067,8 @@ func Ceil(__llgo_va_list ...interface{}) *py.Object
 //
 //	[ 0.-0.j,  1.-1.j]])
 //
-//go:linkname Conj py.conj
-func Conj(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Conj py.numpy.conj
+func Conj(args ...interface{}) *py.Object
 
 // conjugate(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2131,8 +2129,8 @@ func Conj(__llgo_va_list ...interface{}) *py.Object
 //
 //	[ 0.-0.j,  1.-1.j]])
 //
-//go:linkname Conjugate py.conjugate
-func Conjugate(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Conjugate py.numpy.conjugate
+func Conjugate(args ...interface{}) *py.Object
 
 // copysign(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2194,8 +2192,8 @@ func Conjugate(__llgo_va_list ...interface{}) *py.Object
 // >>> np.copysign([-1, 0, 1], np.arange(3)-1)
 // array([-1.,  0.,  1.])
 //
-//go:linkname Copysign py.copysign
-func Copysign(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Copysign py.numpy.copysign
+func Copysign(args ...interface{}) *py.Object
 
 // cos(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2264,8 +2262,8 @@ func Copysign(__llgo_va_list ...interface{}) *py.Object
 //
 // ValueError: operands could not be broadcast together with shapes (3,3) (2,2)
 //
-//go:linkname Cos py.cos
-func Cos(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Cos py.numpy.cos
+func Cos(args ...interface{}) *py.Object
 
 // cosh(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2319,8 +2317,8 @@ func Cos(__llgo_va_list ...interface{}) *py.Object
 // >>> plt.plot(x, np.cosh(x))
 // >>> plt.show()
 //
-//go:linkname Cosh py.cosh
-func Cosh(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Cosh py.numpy.cosh
+func Cosh(args ...interface{}) *py.Object
 
 // deg2rad(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2376,8 +2374,8 @@ func Cosh(__llgo_va_list ...interface{}) *py.Object
 // >>> np.deg2rad(180)
 // 3.1415926535897931
 //
-//go:linkname Deg2rad py.deg2rad
-func Deg2rad(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Deg2rad py.numpy.deg2rad
+func Deg2rad(args ...interface{}) *py.Object
 
 // degrees(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2437,8 +2435,8 @@ func Deg2rad(__llgo_va_list ...interface{}) *py.Object
 // >>> np.all(r == out)
 // True
 //
-//go:linkname Degrees py.degrees
-func Degrees(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Degrees py.numpy.degrees
+func Degrees(args ...interface{}) *py.Object
 
 // divide(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2520,8 +2518,8 @@ func Degrees(__llgo_va_list ...interface{}) *py.Object
 //	[1.5, 2. , 2.5],
 //	[3. , 3.5, 4. ]])
 //
-//go:linkname Divide py.divide
-func Divide(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Divide py.numpy.divide
+func Divide(args ...interface{}) *py.Object
 
 // divmod(x1, x2[, out1, out2], / [, out=(None, None)], *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2598,8 +2596,8 @@ func Divide(__llgo_va_list ...interface{}) *py.Object
 // >>> divmod(x, 3)
 // (array([0, 0, 0, 1, 1]), array([0, 1, 2, 0, 1]))
 //
-//go:linkname Divmod py.divmod
-func Divmod(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Divmod py.numpy.divmod
+func Divmod(args ...interface{}) *py.Object
 
 // equal(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2665,8 +2663,8 @@ func Divmod(__llgo_va_list ...interface{}) *py.Object
 // >>> a == b
 // array([ True,  True, False])
 //
-//go:linkname Equal py.equal
-func Equal(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Equal py.numpy.equal
+func Equal(args ...interface{}) *py.Object
 
 // exp(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2756,8 +2754,8 @@ func Equal(__llgo_va_list ...interface{}) *py.Object
 // >>> plt.title('Phase (angle) of exp(x)')
 // >>> plt.show()
 //
-//go:linkname Exp py.exp
-func Exp(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Exp py.numpy.exp
+func Exp(args ...interface{}) *py.Object
 
 // exp2(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2810,8 +2808,8 @@ func Exp(__llgo_va_list ...interface{}) *py.Object
 // >>> np.exp2([2, 3])
 // array([ 4.,  8.])
 //
-//go:linkname Exp2 py.exp2
-func Exp2(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Exp2 py.numpy.exp2
+func Exp2(args ...interface{}) *py.Object
 
 // expm1(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2871,8 +2869,8 @@ func Exp2(__llgo_va_list ...interface{}) *py.Object
 // >>> np.exp(1e-10) - 1
 // 1.000000082740371e-10
 //
-//go:linkname Expm1 py.expm1
-func Expm1(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Expm1 py.numpy.expm1
+func Expm1(args ...interface{}) *py.Object
 
 // fabs(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2928,8 +2926,8 @@ func Expm1(__llgo_va_list ...interface{}) *py.Object
 // >>> np.fabs([-1.2, 1.2])
 // array([ 1.2,  1.2])
 //
-//go:linkname Fabs py.fabs
-func Fabs(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Fabs py.numpy.fabs
+func Fabs(args ...interface{}) *py.Object
 
 // floor(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2989,8 +2987,8 @@ func Fabs(__llgo_va_list ...interface{}) *py.Object
 // >>> np.floor(a)
 // array([-2., -2., -1.,  0.,  1.,  1.,  2.])
 //
-//go:linkname Floor py.floor
-func Floor(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Floor py.numpy.floor
+func Floor(args ...interface{}) *py.Object
 
 // floor_divide(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3061,8 +3059,8 @@ func Floor(__llgo_va_list ...interface{}) *py.Object
 // >>> x1 // 2.5
 // array([0., 0., 1., 1.])
 //
-//go:linkname FloorDivide py.floor_divide
-func FloorDivide(__llgo_va_list ...interface{}) *py.Object
+//go:linkname FloorDivide py.numpy.floor_divide
+func FloorDivide(args ...interface{}) *py.Object
 
 // float_power(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3169,8 +3167,8 @@ func FloorDivide(__llgo_va_list ...interface{}) *py.Object
 // >>> np.float_power(x3, 1.5, dtype=complex)
 // array([-1.83697020e-16-1.j, -1.46957616e-15-8.j])
 //
-//go:linkname FloatPower py.float_power
-func FloatPower(__llgo_va_list ...interface{}) *py.Object
+//go:linkname FloatPower py.numpy.float_power
+func FloatPower(args ...interface{}) *py.Object
 
 // fmax(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3259,8 +3257,8 @@ func FloatPower(__llgo_va_list ...interface{}) *py.Object
 // >>> np.fmax([np.nan, 0, np.nan],[0, np.nan, np.nan])
 // array([ 0.,  0., nan])
 //
-//go:linkname Fmax py.fmax
-func Fmax(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Fmax py.numpy.fmax
+func Fmax(args ...interface{}) *py.Object
 
 // fmin(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3349,8 +3347,8 @@ func Fmax(__llgo_va_list ...interface{}) *py.Object
 // >>> np.fmin([np.nan, 0, np.nan],[0, np.nan, np.nan])
 // array([ 0.,  0., nan])
 //
-//go:linkname Fmin py.fmin
-func Fmin(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Fmin py.numpy.fmin
+func Fmin(args ...interface{}) *py.Object
 
 // fmod(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3436,8 +3434,8 @@ func Fmin(__llgo_va_list ...interface{}) *py.Object
 //	[-1,  0],
 //	[ 1,  0]])
 //
-//go:linkname Fmod py.fmod
-func Fmod(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Fmod py.numpy.fmod
+func Fmod(args ...interface{}) *py.Object
 
 // frexp(x[, out1, out2], / [, out=(None, None)], *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3516,8 +3514,8 @@ func Fmod(__llgo_va_list ...interface{}) *py.Object
 // >>> y1 * 2**y2
 // array([ 0.,  1.,  2.,  3.,  4.,  5.,  6.,  7.,  8.])
 //
-//go:linkname Frexp py.frexp
-func Frexp(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Frexp py.numpy.frexp
+func Frexp(args ...interface{}) *py.Object
 
 // gcd(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3551,8 +3549,8 @@ func Frexp(__llgo_va_list ...interface{}) *py.Object
 // >>> np.gcd(np.arange(6), 20)
 // array([20,  1,  2,  1,  4,  5])
 //
-//go:linkname Gcd py.gcd
-func Gcd(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Gcd py.numpy.gcd
+func Gcd(args ...interface{}) *py.Object
 
 // heaviside(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3623,8 +3621,8 @@ func Gcd(__llgo_va_list ...interface{}) *py.Object
 // >>> np.heaviside([-1.5, 0, 2.0], 1)
 // array([ 0.,  1.,  1.])
 //
-//go:linkname Heaviside py.heaviside
-func Heaviside(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Heaviside py.numpy.heaviside
+func Heaviside(args ...interface{}) *py.Object
 
 // hypot(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3687,8 +3685,8 @@ func Heaviside(__llgo_va_list ...interface{}) *py.Object
 //	[ 5.,  5.,  5.],
 //	[ 5.,  5.,  5.]])
 //
-//go:linkname Hypot py.hypot
-func Hypot(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Hypot py.numpy.hypot
+func Hypot(args ...interface{}) *py.Object
 
 // invert(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3799,8 +3797,8 @@ func Hypot(__llgo_va_list ...interface{}) *py.Object
 // >>> ~x1
 // array([False,  True])
 //
-//go:linkname Invert py.invert
-func Invert(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Invert py.numpy.invert
+func Invert(args ...interface{}) *py.Object
 
 // isfinite(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3881,8 +3879,8 @@ func Invert(__llgo_va_list ...interface{}) *py.Object
 // >>> y
 // array([0, 1, 0])
 //
-//go:linkname Isfinite py.isfinite
-func Isfinite(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Isfinite py.numpy.isfinite
+func Isfinite(args ...interface{}) *py.Object
 
 // isinf(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3956,8 +3954,8 @@ func Isfinite(__llgo_va_list ...interface{}) *py.Object
 // >>> y
 // array([1, 0, 1])
 //
-//go:linkname Isinf py.isinf
-func Isinf(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Isinf py.numpy.isinf
+func Isinf(args ...interface{}) *py.Object
 
 // isnan(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4015,8 +4013,8 @@ func Isinf(__llgo_va_list ...interface{}) *py.Object
 // >>> np.isnan([np.log(-1.),1.,np.log(0)])
 // array([ True, False, False])
 //
-//go:linkname Isnan py.isnan
-func Isnan(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Isnan py.numpy.isnan
+func Isnan(args ...interface{}) *py.Object
 
 // isnat(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4071,8 +4069,8 @@ func Isnan(__llgo_va_list ...interface{}) *py.Object
 // >>> np.isnat(np.array(["NaT", "2016-01-01"], dtype="datetime64[ns]"))
 // array([ True, False])
 //
-//go:linkname Isnat py.isnat
-func Isnat(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Isnat py.numpy.isnat
+func Isnat(args ...interface{}) *py.Object
 
 // lcm(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4108,8 +4106,8 @@ func Isnat(__llgo_va_list ...interface{}) *py.Object
 // >>> np.lcm(np.arange(6), 20)
 // array([ 0, 20, 20, 60, 20, 20])
 //
-//go:linkname Lcm py.lcm
-func Lcm(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Lcm py.numpy.lcm
+func Lcm(args ...interface{}) *py.Object
 
 // ldexp(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4178,8 +4176,8 @@ func Lcm(__llgo_va_list ...interface{}) *py.Object
 // >>> np.ldexp(*np.frexp(x))
 // array([ 0.,  1.,  2.,  3.,  4.,  5.])
 //
-//go:linkname Ldexp py.ldexp
-func Ldexp(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Ldexp py.numpy.ldexp
+func Ldexp(args ...interface{}) *py.Object
 
 // left_shift(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4267,8 +4265,8 @@ func Ldexp(__llgo_va_list ...interface{}) *py.Object
 // >>> x1 << x2
 // array([10, 20, 40])
 //
-//go:linkname LeftShift py.left_shift
-func LeftShift(__llgo_va_list ...interface{}) *py.Object
+//go:linkname LeftShift py.numpy.left_shift
+func LeftShift(args ...interface{}) *py.Object
 
 // less(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4327,8 +4325,8 @@ func LeftShift(__llgo_va_list ...interface{}) *py.Object
 // >>> a < b
 // array([ True, False])
 //
-//go:linkname Less py.less
-func Less(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Less py.numpy.less
+func Less(args ...interface{}) *py.Object
 
 // less_equal(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4388,8 +4386,8 @@ func Less(__llgo_va_list ...interface{}) *py.Object
 // >>> a <= b
 // array([False,  True,  True])
 //
-//go:linkname LessEqual py.less_equal
-func LessEqual(__llgo_va_list ...interface{}) *py.Object
+//go:linkname LessEqual py.numpy.less_equal
+func LessEqual(args ...interface{}) *py.Object
 
 // log(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4470,8 +4468,8 @@ func LessEqual(__llgo_va_list ...interface{}) *py.Object
 // >>> np.log([1, np.e, np.e**2, 0])
 // array([  0.,   1.,   2., -Inf])
 //
-//go:linkname Log py.log
-func Log(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Log py.numpy.log
+func Log(args ...interface{}) *py.Object
 
 // log10(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4549,8 +4547,8 @@ func Log(__llgo_va_list ...interface{}) *py.Object
 // >>> np.log10([1e-15, -3.])
 // array([-15.,  nan])
 //
-//go:linkname Log10 py.log10
-func Log10(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Log10 py.numpy.log10
+func Log10(args ...interface{}) *py.Object
 
 // log1p(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4630,8 +4628,8 @@ func Log10(__llgo_va_list ...interface{}) *py.Object
 // >>> np.log(1 + 1e-99)
 // 0.0
 //
-//go:linkname Log1p py.log1p
-func Log1p(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Log1p py.numpy.log1p
+func Log1p(args ...interface{}) *py.Object
 
 // log2(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4706,8 +4704,8 @@ func Log1p(__llgo_va_list ...interface{}) *py.Object
 // >>> np.log2(xi)
 // array([ 0.+2.26618007j,  0.+0.j        ,  1.+0.j        ,  2.+2.26618007j])
 //
-//go:linkname Log2 py.log2
-func Log2(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Log2 py.numpy.log2
+func Log2(args ...interface{}) *py.Object
 
 // logaddexp(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4773,8 +4771,8 @@ func Log2(__llgo_va_list ...interface{}) *py.Object
 // >>> np.exp(prob12)
 // 3.5000000000000057e-50
 //
-//go:linkname Logaddexp py.logaddexp
-func Logaddexp(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Logaddexp py.numpy.logaddexp
+func Logaddexp(args ...interface{}) *py.Object
 
 // logaddexp2(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4840,8 +4838,8 @@ func Logaddexp(__llgo_va_list ...interface{}) *py.Object
 // >>> 2**prob12
 // 3.4999999999999914e-50
 //
-//go:linkname Logaddexp2 py.logaddexp2
-func Logaddexp2(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Logaddexp2 py.numpy.logaddexp2
+func Logaddexp2(args ...interface{}) *py.Object
 
 // logical_and(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4908,8 +4906,8 @@ func Logaddexp2(__llgo_va_list ...interface{}) *py.Object
 // >>> a & b
 // array([False, False])
 //
-//go:linkname LogicalAnd py.logical_and
-func LogicalAnd(__llgo_va_list ...interface{}) *py.Object
+//go:linkname LogicalAnd py.numpy.logical_and
+func LogicalAnd(args ...interface{}) *py.Object
 
 // logical_not(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4965,8 +4963,8 @@ func LogicalAnd(__llgo_va_list ...interface{}) *py.Object
 // >>> np.logical_not(x<3)
 // array([False, False, False,  True,  True])
 //
-//go:linkname LogicalNot py.logical_not
-func LogicalNot(__llgo_va_list ...interface{}) *py.Object
+//go:linkname LogicalNot py.numpy.logical_not
+func LogicalNot(args ...interface{}) *py.Object
 
 // logical_or(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5033,8 +5031,8 @@ func LogicalNot(__llgo_va_list ...interface{}) *py.Object
 // >>> a | b
 // array([ True, False])
 //
-//go:linkname LogicalOr py.logical_or
-func LogicalOr(__llgo_va_list ...interface{}) *py.Object
+//go:linkname LogicalOr py.numpy.logical_or
+func LogicalOr(args ...interface{}) *py.Object
 
 // logical_xor(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5099,8 +5097,8 @@ func LogicalOr(__llgo_va_list ...interface{}) *py.Object
 //
 //	[False,  True]])
 //
-//go:linkname LogicalXor py.logical_xor
-func LogicalXor(__llgo_va_list ...interface{}) *py.Object
+//go:linkname LogicalXor py.numpy.logical_xor
+func LogicalXor(args ...interface{}) *py.Object
 
 // maximum(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5190,8 +5188,8 @@ func LogicalXor(__llgo_va_list ...interface{}) *py.Object
 // >>> np.maximum(np.Inf, 1)
 // inf
 //
-//go:linkname Maximum py.maximum
-func Maximum(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Maximum py.numpy.maximum
+func Maximum(args ...interface{}) *py.Object
 
 // minimum(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5281,8 +5279,8 @@ func Maximum(__llgo_va_list ...interface{}) *py.Object
 // >>> np.minimum(-np.Inf, 1)
 // -inf
 //
-//go:linkname Minimum py.minimum
-func Minimum(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Minimum py.numpy.minimum
+func Minimum(args ...interface{}) *py.Object
 
 // remainder(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5370,8 +5368,8 @@ func Minimum(__llgo_va_list ...interface{}) *py.Object
 // >>> x1 % 5
 // array([0, 1, 2, 3, 4, 0, 1])
 //
-//go:linkname Mod py.mod
-func Mod(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Mod py.numpy.mod
+func Mod(args ...interface{}) *py.Object
 
 // modf(x[, out1, out2], / [, out=(None, None)], *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5436,8 +5434,8 @@ func Mod(__llgo_va_list ...interface{}) *py.Object
 // >>> np.modf(-0.5)
 // (-0.5, -0)
 //
-//go:linkname Modf py.modf
-func Modf(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Modf py.numpy.modf
+func Modf(args ...interface{}) *py.Object
 
 // multiply(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5507,8 +5505,8 @@ func Modf(__llgo_va_list ...interface{}) *py.Object
 //	[  0.,   4.,  10.],
 //	[  0.,   7.,  16.]])
 //
-//go:linkname Multiply py.multiply
-func Multiply(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Multiply py.numpy.multiply
+func Multiply(args ...interface{}) *py.Object
 
 // negative(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5560,8 +5558,8 @@ func Multiply(__llgo_va_list ...interface{}) *py.Object
 // >>> -x1
 // array([-1.,  1.])
 //
-//go:linkname Negative py.negative
-func Negative(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Negative py.numpy.negative
+func Negative(args ...interface{}) *py.Object
 
 // nextafter(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5615,8 +5613,8 @@ func Negative(__llgo_va_list ...interface{}) *py.Object
 // >>> np.nextafter([1, 2], [2, 1]) == [eps + 1, 2 - eps]
 // array([ True,  True])
 //
-//go:linkname Nextafter py.nextafter
-func Nextafter(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Nextafter py.numpy.nextafter
+func Nextafter(args ...interface{}) *py.Object
 
 // not_equal(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5680,8 +5678,8 @@ func Nextafter(__llgo_va_list ...interface{}) *py.Object
 // >>> a != b
 // array([False,  True])
 //
-//go:linkname NotEqual py.not_equal
-func NotEqual(__llgo_va_list ...interface{}) *py.Object
+//go:linkname NotEqual py.numpy.not_equal
+func NotEqual(args ...interface{}) *py.Object
 
 // positive(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5721,8 +5719,8 @@ func NotEqual(__llgo_va_list ...interface{}) *py.Object
 // >>> +x1
 // array([ 1., -1.])
 //
-//go:linkname Positive py.positive
-func Positive(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Positive py.numpy.positive
+func Positive(args ...interface{}) *py.Object
 
 // power(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5834,8 +5832,8 @@ func Positive(__llgo_va_list ...interface{}) *py.Object
 // >>> np.power(x3, 1.5, dtype=complex)
 // array([-1.83697020e-16-1.j, -1.46957616e-15-8.j])
 //
-//go:linkname Power py.power
-func Power(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Power py.numpy.power
+func Power(args ...interface{}) *py.Object
 
 // rad2deg(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5891,8 +5889,8 @@ func Power(__llgo_va_list ...interface{}) *py.Object
 // >>> np.rad2deg(np.pi/2)
 // 90.0
 //
-//go:linkname Rad2deg py.rad2deg
-func Rad2deg(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Rad2deg py.numpy.rad2deg
+func Rad2deg(args ...interface{}) *py.Object
 
 // radians(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5952,8 +5950,8 @@ func Rad2deg(__llgo_va_list ...interface{}) *py.Object
 // >>> ret is out
 // True
 //
-//go:linkname Radians py.radians
-func Radians(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Radians py.numpy.radians
+func Radians(args ...interface{}) *py.Object
 
 // reciprocal(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6012,8 +6010,8 @@ func Radians(__llgo_va_list ...interface{}) *py.Object
 // >>> np.reciprocal([1, 2., 3.33])
 // array([ 1.       ,  0.5      ,  0.3003003])
 //
-//go:linkname Reciprocal py.reciprocal
-func Reciprocal(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Reciprocal py.numpy.reciprocal
+func Reciprocal(args ...interface{}) *py.Object
 
 // remainder(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6101,8 +6099,8 @@ func Reciprocal(__llgo_va_list ...interface{}) *py.Object
 // >>> x1 % 5
 // array([0, 1, 2, 3, 4, 0, 1])
 //
-//go:linkname Remainder py.remainder
-func Remainder(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Remainder py.numpy.remainder
+func Remainder(args ...interface{}) *py.Object
 
 // right_shift(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6179,8 +6177,8 @@ func Remainder(__llgo_va_list ...interface{}) *py.Object
 // >>> x1 >> x2
 // array([5, 2, 1])
 //
-//go:linkname RightShift py.right_shift
-func RightShift(__llgo_va_list ...interface{}) *py.Object
+//go:linkname RightShift py.numpy.right_shift
+func RightShift(args ...interface{}) *py.Object
 
 // rint(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6236,8 +6234,8 @@ func RightShift(__llgo_va_list ...interface{}) *py.Object
 // >>> np.rint(a)
 // array([-2., -2., -0.,  0.,  2.,  2.,  2.])
 //
-//go:linkname Rint py.rint
-func Rint(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Rint py.numpy.rint
+func Rint(args ...interface{}) *py.Object
 
 // sign(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6300,8 +6298,8 @@ func Rint(__llgo_va_list ...interface{}) *py.Object
 // >>> np.sign(5-2j)
 // (1+0j)
 //
-//go:linkname Sign py.sign
-func Sign(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Sign py.numpy.sign
+func Sign(args ...interface{}) *py.Object
 
 // signbit(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6348,8 +6346,8 @@ func Sign(__llgo_va_list ...interface{}) *py.Object
 // >>> np.signbit(np.array([1, -2.3, 2.1]))
 // array([False,  True, False])
 //
-//go:linkname Signbit py.signbit
-func Signbit(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Signbit py.numpy.signbit
+func Signbit(args ...interface{}) *py.Object
 
 // sin(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6429,8 +6427,8 @@ func Signbit(__llgo_va_list ...interface{}) *py.Object
 // >>> plt.axis('tight')
 // >>> plt.show()
 //
-//go:linkname Sin py.sin
-func Sin(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Sin py.numpy.sin
+func Sin(args ...interface{}) *py.Object
 
 // sinh(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6507,8 +6505,8 @@ func Sin(__llgo_va_list ...interface{}) *py.Object
 //
 // ValueError: operands could not be broadcast together with shapes (3,3) (2,2)
 //
-//go:linkname Sinh py.sinh
-func Sinh(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Sinh py.numpy.sinh
+func Sinh(args ...interface{}) *py.Object
 
 // spacing(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6562,8 +6560,8 @@ func Sinh(__llgo_va_list ...interface{}) *py.Object
 // >>> np.spacing(1) == np.finfo(np.float64).eps
 // True
 //
-//go:linkname Spacing py.spacing
-func Spacing(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Spacing py.numpy.spacing
+func Spacing(args ...interface{}) *py.Object
 
 // sqrt(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6633,8 +6631,8 @@ func Spacing(__llgo_va_list ...interface{}) *py.Object
 // >>> np.sqrt([4, -1, np.inf])
 // array([ 2., nan, inf])
 //
-//go:linkname Sqrt py.sqrt
-func Sqrt(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Sqrt py.numpy.sqrt
+func Sqrt(args ...interface{}) *py.Object
 
 // square(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6685,8 +6683,8 @@ func Sqrt(__llgo_va_list ...interface{}) *py.Object
 // >>> np.square([-1j, 1])
 // array([-1.-0.j,  1.+0.j])
 //
-//go:linkname Square py.square
-func Square(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Square py.numpy.square
+func Square(args ...interface{}) *py.Object
 
 // subtract(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6756,8 +6754,8 @@ func Square(__llgo_va_list ...interface{}) *py.Object
 //	[3., 3., 3.],
 //	[6., 6., 6.]])
 //
-//go:linkname Subtract py.subtract
-func Subtract(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Subtract py.numpy.subtract
+func Subtract(args ...interface{}) *py.Object
 
 // tan(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6830,8 +6828,8 @@ func Subtract(__llgo_va_list ...interface{}) *py.Object
 //
 // ValueError: operands could not be broadcast together with shapes (3,3) (2,2)
 //
-//go:linkname Tan py.tan
-func Tan(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Tan py.numpy.tan
+func Tan(args ...interface{}) *py.Object
 
 // tanh(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6909,8 +6907,8 @@ func Tan(__llgo_va_list ...interface{}) *py.Object
 //
 // ValueError: operands could not be broadcast together with shapes (3,3) (2,2)
 //
-//go:linkname Tanh py.tanh
-func Tanh(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Tanh py.numpy.tanh
+func Tanh(args ...interface{}) *py.Object
 
 // divide(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6992,8 +6990,8 @@ func Tanh(__llgo_va_list ...interface{}) *py.Object
 //	[1.5, 2. , 2.5],
 //	[3. , 3.5, 4. ]])
 //
-//go:linkname TrueDivide py.true_divide
-func TrueDivide(__llgo_va_list ...interface{}) *py.Object
+//go:linkname TrueDivide py.numpy.true_divide
+func TrueDivide(args ...interface{}) *py.Object
 
 // trunc(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -7051,8 +7049,8 @@ func TrueDivide(__llgo_va_list ...interface{}) *py.Object
 // >>> np.trunc(a)
 // array([-1., -1., -0.,  0.,  1.,  1.,  2.])
 //
-//go:linkname Trunc py.trunc
-func Trunc(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Trunc py.numpy.trunc
+func Trunc(args ...interface{}) *py.Object
 
 // Return the scalar dtype or NumPy equivalent of Python type of an object.
 //
@@ -7093,7 +7091,7 @@ func Trunc(__llgo_va_list ...interface{}) *py.Object
 // >>> np.obj2sctype(1, default=list)
 // <class 'list'>
 //
-//go:linkname Obj2sctype py.obj2sctype
+//go:linkname Obj2sctype py.numpy.obj2sctype
 func Obj2sctype(rep *py.Object, default_ *py.Object) *py.Object
 
 // Return the string representation of a scalar dtype.
@@ -7138,7 +7136,7 @@ func Obj2sctype(rep *py.Object, default_ *py.Object) *py.Object
 // >>> np.sctype2char(list)
 // 'O'
 //
-//go:linkname Sctype2char py.sctype2char
+//go:linkname Sctype2char py.numpy.sctype2char
 func Sctype2char(sctype *py.Object) *py.Object
 
 // Return the scalar type of highest precision of the same kind as the input.
@@ -7178,7 +7176,7 @@ func Sctype2char(sctype *py.Object) *py.Object
 // >>> np.maximum_sctype('f4')
 // <class 'numpy.float128'> # may vary
 //
-//go:linkname MaximumSctype py.maximum_sctype
+//go:linkname MaximumSctype py.numpy.maximum_sctype
 func MaximumSctype(t *py.Object) *py.Object
 
 // Determines whether the given object represents a scalar data-type.
@@ -7214,7 +7212,7 @@ func MaximumSctype(t *py.Object) *py.Object
 // >>> np.issctype(np.dtype('str'))
 // True
 //
-//go:linkname Issctype py.issctype
+//go:linkname Issctype py.numpy.issctype
 func Issctype(rep *py.Object) *py.Object
 
 // Determine common type following standard coercion rules.
@@ -7279,7 +7277,7 @@ func Issctype(rep *py.Object) *py.Object
 // >>> np.find_common_type(['f4', 'f4', 'i4'], ['c8'])
 // dtype('complex128')
 //
-//go:linkname FindCommonType py.find_common_type
+//go:linkname FindCommonType py.numpy.find_common_type
 func FindCommonType(arrayTypes *py.Object, scalarTypes *py.Object) *py.Object
 
 // Returns True if first argument is a typecode lower/equal in type hierarchy.
@@ -7338,7 +7336,7 @@ func FindCommonType(arrayTypes *py.Object, scalarTypes *py.Object) *py.Object
 // >>> np.issubdtype('i4', np.signedinteger)
 // True
 //
-//go:linkname Issubdtype py.issubdtype
+//go:linkname Issubdtype py.numpy.issubdtype
 func Issubdtype(arg1 *py.Object, arg2 *py.Object) *py.Object
 
 // Set a Python function to be used when pretty printing arrays.
@@ -7392,7 +7390,7 @@ func Issubdtype(arg1 *py.Object, arg2 *py.Object) *py.Object
 // >>> x.__repr__()
 // 'array([0, 1, 2, 3])'
 //
-//go:linkname SetStringFunction py.set_string_function
+//go:linkname SetStringFunction py.numpy.set_string_function
 func SetStringFunction(f *py.Object, repr *py.Object) *py.Object
 
 // Set printing options.
@@ -7571,7 +7569,7 @@ func SetStringFunction(f *py.Object, repr *py.Object) *py.Object
 // ...     np.linspace(0, 10, 10)
 // array([ 0.  ,  1.11,  2.22, ...,  7.78,  8.89, 10.  ])
 //
-//go:linkname SetPrintoptions py.set_printoptions
+//go:linkname SetPrintoptions py.numpy.set_printoptions
 func SetPrintoptions(precision *py.Object, threshold *py.Object, edgeitems *py.Object, linewidth *py.Object, suppress *py.Object, nanstr *py.Object, infstr *py.Object, formatter *py.Object, sign *py.Object, floatmode *py.Object) *py.Object
 
 // Return the current print options.
@@ -7598,7 +7596,7 @@ func SetPrintoptions(precision *py.Object, threshold *py.Object, edgeitems *py.O
 // --------
 // set_printoptions, printoptions, set_string_function
 //
-//go:linkname GetPrintoptions py.get_printoptions
+//go:linkname GetPrintoptions py.numpy.get_printoptions
 func GetPrintoptions() *py.Object
 
 // Context manager for setting print options.
@@ -7624,8 +7622,8 @@ func GetPrintoptions() *py.Object
 //	--------
 //	set_printoptions, get_printoptions
 //
-//go:linkname Printoptions py.printoptions
-func Printoptions(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Printoptions py.numpy.printoptions
+func Printoptions(args ...interface{}) *py.Object
 
 // Format a floating-point scalar as a decimal string in positional notation.
 //
@@ -7717,7 +7715,7 @@ func Printoptions(__llgo_va_list ...interface{}) *py.Object
 // >>> np.format_float_positional(np.float16(0.3), unique=False, precision=10)
 // '0.3000488281'
 //
-//go:linkname FormatFloatPositional py.format_float_positional
+//go:linkname FormatFloatPositional py.numpy.format_float_positional
 func FormatFloatPositional(x *py.Object, precision *py.Object, unique *py.Object, fractional *py.Object, trim *py.Object, sign *py.Object, padLeft *py.Object, padRight *py.Object, minDigits *py.Object) *py.Object
 
 // Format a floating-point scalar as a decimal string in scientific notation.
@@ -7800,7 +7798,7 @@ func FormatFloatPositional(x *py.Object, precision *py.Object, unique *py.Object
 // >>> np.format_float_scientific(s, exp_digits=4)
 // '1.23e+0024'
 //
-//go:linkname FormatFloatScientific py.format_float_scientific
+//go:linkname FormatFloatScientific py.numpy.format_float_scientific
 func FormatFloatScientific(x *py.Object, precision *py.Object, unique *py.Object, trim *py.Object, sign *py.Object, padLeft *py.Object, expDigits *py.Object, minDigits *py.Object) *py.Object
 
 // Return an ndarray of the provided type that satisfies requirements.
@@ -7885,7 +7883,7 @@ func FormatFloatScientific(x *py.Object, precision *py.Object, unique *py.Object
 //	ALIGNED : True
 //	WRITEBACKIFCOPY : False
 //
-//go:linkname Require py.require
+//go:linkname Require py.numpy.require
 func Require(a *py.Object, dtype *py.Object, requirements *py.Object) *py.Object
 
 // Set how floating-point errors are handled.
@@ -7972,7 +7970,7 @@ func Require(a *py.Object, dtype *py.Object, requirements *py.Object) *py.Object
 // >>> np.int16(32000) * np.int16(3)
 // 30464
 //
-//go:linkname Seterr py.seterr
+//go:linkname Seterr py.numpy.seterr
 func Seterr(all *py.Object, divide *py.Object, over *py.Object, under *py.Object, invalid *py.Object) *py.Object
 
 // Get the current way of handling floating-point errors.
@@ -8008,7 +8006,7 @@ func Seterr(all *py.Object, divide *py.Object, over *py.Object, under *py.Object
 // >>> np.arange(3.) / np.arange(3.)
 // array([nan,  1.,  1.])
 //
-//go:linkname Geterr py.geterr
+//go:linkname Geterr py.numpy.geterr
 func Geterr() *py.Object
 
 // Set the size of the buffer used in ufuncs.
@@ -8019,7 +8017,7 @@ func Geterr() *py.Object
 //
 //	Size of buffer.
 //
-//go:linkname Setbufsize py.setbufsize
+//go:linkname Setbufsize py.numpy.setbufsize
 func Setbufsize(size *py.Object) *py.Object
 
 // Return the size of the buffer used in ufuncs.
@@ -8030,7 +8028,7 @@ func Setbufsize(size *py.Object) *py.Object
 //
 //	Size of ufunc buffer in bytes.
 //
-//go:linkname Getbufsize py.getbufsize
+//go:linkname Getbufsize py.numpy.getbufsize
 func Getbufsize() *py.Object
 
 // Set the floating-point error callback function or log object.
@@ -8113,7 +8111,7 @@ func Getbufsize() *py.Object
 // >>> np.seterr(**save_err)
 // {'divide': 'log', 'over': 'log', 'under': 'log', 'invalid': 'log'}
 //
-//go:linkname Seterrcall py.seterrcall
+//go:linkname Seterrcall py.numpy.seterrcall
 func Seterrcall(func_ *py.Object) *py.Object
 
 // Return the current callback function used on floating-point errors.
@@ -8156,7 +8154,7 @@ func Seterrcall(func_ *py.Object) *py.Object
 // >>> cur_handler is err_handler
 // True
 //
-//go:linkname Geterrcall py.geterrcall
+//go:linkname Geterrcall py.numpy.geterrcall
 func Geterrcall() *py.Object
 
 // Return a description for the given data type code.
@@ -8207,7 +8205,7 @@ func Geterrcall() *py.Object
 // l  :  long integer
 // q  :  long long integer
 //
-//go:linkname Typename py.typename
+//go:linkname Typename py.numpy.typename
 func Typename(char *py.Object) *py.Object
 
 // Return the character for the minimum-size type to which given types can
@@ -8256,7 +8254,7 @@ func Typename(char *py.Object) *py.Object
 // >>> np.mintypecode('abceh', default='G')
 // 'G'
 //
-//go:linkname Mintypecode py.mintypecode
+//go:linkname Mintypecode py.numpy.mintypecode
 func Mintypecode(typechars *py.Object, typeset *py.Object, default_ *py.Object) *py.Object
 
 // Return the indices to access the main diagonal of an array.
@@ -8326,7 +8324,7 @@ func Mintypecode(typechars *py.Object, typeset *py.Object, default_ *py.Object) 
 //	[[0, 0],
 //	 [0, 1]]])
 //
-//go:linkname DiagIndices py.diag_indices
+//go:linkname DiagIndices py.numpy.diag_indices
 func DiagIndices(n *py.Object, ndim *py.Object) *py.Object
 
 // Check whether or not an object can be iterated over.
@@ -8364,7 +8362,7 @@ func DiagIndices(n *py.Object, ndim *py.Object) *py.Object
 //	>>> np.iterable(a)
 //	False
 //
-//go:linkname Iterable py.iterable
+//go:linkname Iterable py.numpy.iterable
 func Iterable(y *py.Object) *py.Object
 
 // Display a message on a device.
@@ -8402,7 +8400,7 @@ func Iterable(y *py.Object) *py.Object
 // >>> buf.getvalue()
 // '"Display" in a file\n'
 //
-//go:linkname Disp py.disp
+//go:linkname Disp py.numpy.disp
 func Disp(mesg *py.Object, device *py.Object, linefeed *py.Object) *py.Object
 
 // Convert the input to an array, checking for NaNs or Infs.
@@ -8466,7 +8464,7 @@ func Disp(mesg *py.Object, device *py.Object, linefeed *py.Object) *py.Object
 //	...
 //	ValueError
 //
-//go:linkname AsarrayChkfinite py.asarray_chkfinite
+//go:linkname AsarrayChkfinite py.numpy.asarray_chkfinite
 func AsarrayChkfinite(a *py.Object, dtype *py.Object, order *py.Object) *py.Object
 
 // Return the Hamming window.
@@ -8568,7 +8566,7 @@ func AsarrayChkfinite(a *py.Object, dtype *py.Object, order *py.Object) *py.Obje
 // ...
 // >>> plt.show()
 //
-//go:linkname Hamming py.hamming
+//go:linkname Hamming py.numpy.hamming
 func Hamming(M *py.Object) *py.Object
 
 // Return the Hanning window.
@@ -8674,7 +8672,7 @@ func Hamming(M *py.Object) *py.Object
 // ...
 // >>> plt.show()
 //
-//go:linkname Hanning py.hanning
+//go:linkname Hanning py.numpy.hanning
 func Hanning(M *py.Object) *py.Object
 
 // Return the Bartlett window.
@@ -8786,7 +8784,7 @@ func Hanning(M *py.Object) *py.Object
 // >>> _ = plt.axis('tight')
 // >>> plt.show()
 //
-//go:linkname Bartlett py.bartlett
+//go:linkname Bartlett py.numpy.bartlett
 func Bartlett(M *py.Object) *py.Object
 
 // Return the Blackman window.
@@ -8880,7 +8878,7 @@ func Bartlett(M *py.Object) *py.Object
 // >>> _ = plt.axis('tight')
 // >>> plt.show()
 //
-//go:linkname Blackman py.blackman
+//go:linkname Blackman py.numpy.blackman
 func Blackman(M *py.Object) *py.Object
 
 // Return the Kaiser window.
@@ -9010,7 +9008,7 @@ func Blackman(M *py.Object) *py.Object
 // (-0.5, 0.5, -100.0, ...) # may vary
 // >>> plt.show()
 //
-//go:linkname Kaiser py.kaiser
+//go:linkname Kaiser py.numpy.kaiser
 func Kaiser(M *py.Object, beta *py.Object) *py.Object
 
 // Add documentation to an existing object, typically one defined in C
@@ -9064,15 +9062,15 @@ func Kaiser(M *py.Object, beta *py.Object) *py.Object
 //
 // If possible it should be avoided.
 //
-//go:linkname AddNewdoc py.add_newdoc
+//go:linkname AddNewdoc py.numpy.add_newdoc
 func AddNewdoc(place *py.Object, obj *py.Object, doc *py.Object, warnOnPython *py.Object) *py.Object
 
 // Find the wrapper for the array with the highest priority.
 //
 //	In case of ties, leftmost wins. If no wrapper is found, return None
 //
-//go:linkname GetArrayWrap py.get_array_wrap
-func GetArrayWrap(__llgo_va_list ...interface{}) *py.Object
+//go:linkname GetArrayWrap py.numpy.get_array_wrap
+func GetArrayWrap(args ...interface{}) *py.Object
 
 // Broadcast the input shapes into a single shape.
 //
@@ -9113,8 +9111,8 @@ func GetArrayWrap(__llgo_va_list ...interface{}) *py.Object
 // >>> np.broadcast_shapes((6, 7), (5, 6, 1), (7,), (5, 1, 7))
 // (5, 6, 7)
 //
-//go:linkname BroadcastShapes py.broadcast_shapes
-func BroadcastShapes(__llgo_va_list ...interface{}) *py.Object
+//go:linkname BroadcastShapes py.numpy.broadcast_shapes
+func BroadcastShapes(args ...interface{}) *py.Object
 
 // Return a 2-D array with ones on the diagonal and zeros elsewhere.
 //
@@ -9180,7 +9178,7 @@ func BroadcastShapes(__llgo_va_list ...interface{}) *py.Object
 //	[0.,  0.,  1.],
 //	[0.,  0.,  0.]])
 //
-//go:linkname Eye py.eye
+//go:linkname Eye py.numpy.eye
 func Eye(N *py.Object, M *py.Object, k *py.Object, dtype *py.Object, order *py.Object) *py.Object
 
 // An array with ones at and below the given diagonal and zeros elsewhere.
@@ -9237,7 +9235,7 @@ func Eye(N *py.Object, M *py.Object, k *py.Object, dtype *py.Object, order *py.O
 //	[1.,  0.,  0.,  0.,  0.],
 //	[1.,  1.,  0.,  0.,  0.]])
 //
-//go:linkname Tri py.tri
+//go:linkname Tri py.numpy.tri
 func Tri(N *py.Object, M *py.Object, k *py.Object, dtype *py.Object) *py.Object
 
 // Return the indices to access (n, n) arrays, given a masking function.
@@ -9310,7 +9308,7 @@ func Tri(N *py.Object, M *py.Object, k *py.Object, dtype *py.Object) *py.Object
 // >>> a[iu1]
 // array([1, 2, 5])
 //
-//go:linkname MaskIndices py.mask_indices
+//go:linkname MaskIndices py.numpy.mask_indices
 func MaskIndices(n *py.Object, maskFunc *py.Object, k *py.Object) *py.Object
 
 // Return the indices for the lower-triangle of an (n, m) array.
@@ -9395,7 +9393,7 @@ func MaskIndices(n *py.Object, maskFunc *py.Object, k *py.Object) *py.Object
 //	[-10, -10, -10, -10],
 //	[-10, -10, -10, -10]])
 //
-//go:linkname TrilIndices py.tril_indices
+//go:linkname TrilIndices py.numpy.tril_indices
 func TrilIndices(n *py.Object, k *py.Object, m *py.Object) *py.Object
 
 // Return the indices for the upper-triangle of an (n, m) array.
@@ -9482,7 +9480,7 @@ func TrilIndices(n *py.Object, k *py.Object, m *py.Object) *py.Object
 //	[  8,   9,  -1,  -1],
 //	[ 12,  13,  14,  -1]])
 //
-//go:linkname TriuIndices py.triu_indices
+//go:linkname TriuIndices py.numpy.triu_indices
 func TriuIndices(n *py.Object, k *py.Object, m *py.Object) *py.Object
 
 // Determine if a class is a subclass of a second class.
@@ -9521,7 +9519,7 @@ func TriuIndices(n *py.Object, k *py.Object, m *py.Object) *py.Object
 // >>> np.issubclass_(np.float64, float)
 // True
 //
-//go:linkname Issubclass py.issubclass_
+//go:linkname Issubclass py.numpy.issubclass_
 func Issubclass(arg1 *py.Object, arg2 *py.Object) *py.Object
 
 // Determine if the first argument is a subclass of the second argument.
@@ -9551,7 +9549,7 @@ func Issubclass(arg1 *py.Object, arg2 *py.Object) *py.Object
 // >>> np.issubsctype(np.array([1]), float)
 // False
 //
-//go:linkname Issubsctype py.issubsctype
+//go:linkname Issubsctype py.numpy.issubsctype
 func Issubsctype(arg1 *py.Object, arg2 *py.Object) *py.Object
 
 // Issues a DeprecationWarning, adds warning to `old_name`'s
@@ -9599,8 +9597,8 @@ func Issubsctype(arg1 *py.Object, arg2 *py.Object) *py.Object
 // >>> olduint(6)
 // 6
 //
-//go:linkname Deprecate py.deprecate
-func Deprecate(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Deprecate py.numpy.deprecate
+func Deprecate(args ...interface{}) *py.Object
 
 // Deprecates a function and includes the deprecation in its docstring.
 //
@@ -9624,7 +9622,7 @@ func Deprecate(__llgo_va_list ...interface{}) *py.Object
 // -------
 // obj : object
 //
-//go:linkname DeprecateWithDoc py.deprecate_with_doc
+//go:linkname DeprecateWithDoc py.numpy.deprecate_with_doc
 func DeprecateWithDoc(msg *py.Object) *py.Object
 
 // Return the directory that contains the NumPy \*.h header files.
@@ -9642,7 +9640,7 @@ func DeprecateWithDoc(msg *py.Object) *py.Object
 //	        include_dirs=[np.get_include()])
 //	...
 //
-//go:linkname GetInclude py.get_include
+//go:linkname GetInclude py.numpy.get_include
 func GetInclude() *py.Object
 
 // Get help information for an array, function, class, or module.
@@ -9722,7 +9720,7 @@ func GetInclude() *py.Object
 // byteswap:  False
 // type: complex64
 //
-//go:linkname Info py.info
+//go:linkname Info py.numpy.info
 func Info(object *py.Object, maxwidth *py.Object, output *py.Object, toplevel *py.Object) *py.Object
 
 // Print or write to a file the source code for a NumPy object.
@@ -9765,7 +9763,7 @@ func Info(object *py.Object, maxwidth *py.Object, output *py.Object, toplevel *p
 // >>> np.source(np.array)                         #doctest: +SKIP
 // Not available for this object.
 //
-//go:linkname Source py.source
+//go:linkname Source py.numpy.source
 func Source(object *py.Object, output *py.Object) *py.Object
 
 // Print the NumPy arrays in the given dictionary.
@@ -9811,7 +9809,7 @@ func Source(object *py.Object, output *py.Object) *py.Object
 // y               3                24               float64
 // Upper bound on total bytes  =       40
 //
-//go:linkname Who py.who
+//go:linkname Who py.numpy.who
 func Who(vardict *py.Object) *py.Object
 
 // Do a keyword search on docstrings.
@@ -9871,7 +9869,7 @@ func Who(vardict *py.Object) *py.Object
 //
 // ...
 //
-//go:linkname Lookfor py.lookfor
+//go:linkname Lookfor py.numpy.lookfor
 func Lookfor(what *py.Object, module *py.Object, importModules *py.Object, regenerate *py.Object, output *py.Object) *py.Object
 
 // Returns pointers to the end-points of an array.
@@ -9905,7 +9903,7 @@ func Lookfor(what *py.Object, module *py.Object, importModules *py.Object, regen
 // >>> high - low == I.size*I.itemsize
 // True
 //
-//go:linkname ByteBounds py.byte_bounds
+//go:linkname ByteBounds py.numpy.byte_bounds
 func ByteBounds(a *py.Object) *py.Object
 
 // Protected string evaluation.
@@ -9961,7 +9959,7 @@ func ByteBounds(a *py.Object) *py.Object
 //
 // ValueError: malformed node or string: <_ast.Call object at 0x...>
 //
-//go:linkname SafeEval py.safe_eval
+//go:linkname SafeEval py.numpy.safe_eval
 func SafeEval(source *py.Object) *py.Object
 
 // Print information about various resources in the system
@@ -9981,7 +9979,7 @@ func SafeEval(source *py.Object) *py.Object
 //  2. SIMD related information is derived from “__cpu_features__“,
 //     “__cpu_baseline__“ and “__cpu_dispatch__“
 //
-//go:linkname ShowRuntime py.show_runtime
+//go:linkname ShowRuntime py.numpy.show_runtime
 func ShowRuntime() *py.Object
 
 // Load data from a text file.
@@ -10264,7 +10262,7 @@ func ShowRuntime() *py.Object
 //	[ 3.,  9.],
 //	[ 4., 16.]])
 //
-//go:linkname Loadtxt py.loadtxt
+//go:linkname Loadtxt py.numpy.loadtxt
 func Loadtxt(fname *py.Object, dtype *py.Object, comments *py.Object, delimiter *py.Object, converters *py.Object, skiprows *py.Object, usecols *py.Object, unpack *py.Object, ndmin *py.Object, encoding *py.Object, maxRows *py.Object) *py.Object
 
 // Load data from a text file, with missing values handled as specified.
@@ -10513,7 +10511,7 @@ func Loadtxt(fname *py.Object, dtype *py.Object, comments *py.Object, delimiter 
 //
 //	dtype=[('f0', 'S12'), ('f1', 'S12')])
 //
-//go:linkname Genfromtxt py.genfromtxt
+//go:linkname Genfromtxt py.numpy.genfromtxt
 func Genfromtxt(fname *py.Object, dtype *py.Object, comments *py.Object, delimiter *py.Object, skipHeader *py.Object, skipFooter *py.Object, converters *py.Object, missingValues *py.Object, fillingValues *py.Object, usecols *py.Object, names *py.Object, excludelist *py.Object, deletechars *py.Object, replaceSpace *py.Object, autostrip *py.Object, caseSensitive *py.Object, defaultfmt *py.Object, unpack *py.Object, usemask *py.Object, loose *py.Object, invalidRaise *py.Object, maxRows *py.Object, encoding *py.Object) *py.Object
 
 // Load ASCII data from a file and return it in a record array.
@@ -10534,7 +10532,7 @@ func Genfromtxt(fname *py.Object, dtype *py.Object, comments *py.Object, delimit
 // By default, `dtype` is None, which means that the data-type of the output
 // array will be determined from the data.
 //
-//go:linkname Recfromtxt py.recfromtxt
+//go:linkname Recfromtxt py.numpy.recfromtxt
 func Recfromtxt(fname *py.Object) *py.Object
 
 // Load ASCII data stored in a comma-separated file.
@@ -10556,7 +10554,7 @@ func Recfromtxt(fname *py.Object) *py.Object
 // By default, `dtype` is None, which means that the data-type of the output
 // array will be determined from the data.
 //
-//go:linkname Recfromcsv py.recfromcsv
+//go:linkname Recfromcsv py.numpy.recfromcsv
 func Recfromcsv(fname *py.Object) *py.Object
 
 // Load arrays or pickled objects from “.npy“, “.npz“ or pickled files.
@@ -10704,7 +10702,7 @@ func Recfromcsv(fname *py.Object) *py.Object
 // >>> X[1, :]
 // memmap([4, 5, 6])
 //
-//go:linkname Load py.load
+//go:linkname Load py.numpy.load
 func Load(file *py.Object, mmapMode *py.Object, allowPickle *py.Object, fixImports *py.Object, encoding *py.Object) *py.Object
 
 // Construct an array from a text file, using regular expression parsing.
@@ -10776,7 +10774,7 @@ func Load(file *py.Object, mmapMode *py.Object, allowPickle *py.Object, fixImpor
 // >>> output['num']
 // array([1312, 1534,  444])
 //
-//go:linkname Fromregex py.fromregex
+//go:linkname Fromregex py.numpy.fromregex
 func Fromregex(file *py.Object, regexp *py.Object, dtype *py.Object, encoding *py.Object) *py.Object
 
 // Build a matrix object from a string, nested sequence, or array.
@@ -10841,7 +10839,7 @@ func Fromregex(file *py.Object, regexp *py.Object, dtype *py.Object, encoding *p
 //	[3, 4, 7, 8],
 //	[5, 6, 9, 0]])
 //
-//go:linkname Bmat py.bmat
+//go:linkname Bmat py.numpy.bmat
 func Bmat(obj *py.Object, ldict *py.Object, gdict *py.Object) *py.Object
 
 // Interpret the input as a matrix.
@@ -10878,7 +10876,7 @@ func Bmat(obj *py.Object, ldict *py.Object, gdict *py.Object) *py.Object
 //
 //	[3, 4]])
 //
-//go:linkname Mat py.mat
+//go:linkname Mat py.numpy.mat
 func Mat(data *py.Object, dtype *py.Object) *py.Object
 
 // Interpret the input as a matrix.
@@ -10915,7 +10913,7 @@ func Mat(data *py.Object, dtype *py.Object) *py.Object
 //
 //	[3, 4]])
 //
-//go:linkname Asmatrix py.asmatrix
+//go:linkname Asmatrix py.numpy.asmatrix
 func Asmatrix(data *py.Object, dtype *py.Object) *py.Object
 
 // absolute(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
@@ -10989,5 +10987,5 @@ func Asmatrix(data *py.Object, dtype *py.Object) *py.Object
 // >>> abs(x)
 // array([1.2, 1.2])
 //
-//go:linkname Abs py.abs
-func Abs(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Abs py.numpy.abs
+func Abs(args ...interface{}) *py.Object

@@ -20,9 +20,5 @@ import (
 	_ "unsafe"
 )
 
-const (
-	LLGoPackage = "link: c++"
-)
-
 //go:linkname ThrowCppException C.throwCppException
 func ThrowCppException()

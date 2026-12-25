@@ -16,21 +16,20 @@
 
 package bitcast
 
-import _ "unsafe"
+import "math"
 
-const (
-	LLGoFiles   = "_cast/cast.c"
-	LLGoPackage = "link"
-)
+func ToFloat64(v uintptr) float64 {
+	return math.Float64frombits(uint64(v))
+}
 
-//go:linkname ToFloat64 C.llgoToFloat64
-func ToFloat64(v uintptr) float64
+func ToFloat32(v uintptr) float32 {
+	return math.Float32frombits(uint32(v))
+}
 
-//go:linkname ToFloat32 C.llgoToFloat32
-func ToFloat32(v uintptr) float32
+func FromFloat64(v float64) uintptr {
+	return uintptr(math.Float64bits(v))
+}
 
-//go:linkname FromFloat64 C.llgoFromFloat64
-func FromFloat64(v float64) uintptr
-
-//go:linkname FromFloat32 C.llgoFromFloat32
-func FromFloat32(v float32) uintptr
+func FromFloat32(v float32) uintptr {
+	return uintptr(math.Float32bits(v))
+}

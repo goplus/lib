@@ -9,8 +9,6 @@ import (
 	_ "unsafe"
 )
 
-const LLGoFiles = "_wrap/types.c"
-
 //go:linkname SizeBytes C.lib_ctypes_size_bytes
 func SizeBytes() c.Uint
 

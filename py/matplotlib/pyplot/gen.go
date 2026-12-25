@@ -6,8 +6,6 @@ import (
 	"github.com/goplus/lib/py"
 )
 
-const LLGoPackage = "py.matplotlib.pyplot"
-
 // Cast a value to a type.
 //
 //	This returns the value unchanged.  To the type checker this
@@ -15,7 +13,7 @@ const LLGoPackage = "py.matplotlib.pyplot"
 //	runtime we intentionally don't check anything (we want this
 //	to be as fast as possible).
 //
-//go:linkname Cast py.cast
+//go:linkname Cast py.matplotlib.pyplot.cast
 func Cast(typ *py.Object, val *py.Object) *py.Object
 
 // Decorator for overloaded functions/methods.
@@ -48,7 +46,7 @@ func Cast(typ *py.Object, val *py.Object) *py.Object
 //	The overloads for a function can be retrieved at runtime using the
 //	get_overloads() function.
 //
-//go:linkname Overload py.overload
+//go:linkname Overload py.matplotlib.pyplot.overload
 func Overload(func_ *py.Object) *py.Object
 
 // Create a new `Cycler` object from a single positional argument,
@@ -92,8 +90,8 @@ func Overload(func_ *py.Object) *py.Object
 //
 //	New `Cycler` for the given property
 //
-//go:linkname Cycler py.cycler
-func Cycler(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Cycler py.matplotlib.pyplot.cycler
+func Cycler(args ...interface{}) *py.Object
 
 // Return the name of the current backend.
 //
@@ -101,12 +99,12 @@ func Cycler(__llgo_va_list ...interface{}) *py.Object
 // --------
 // matplotlib.use
 //
-//go:linkname GetBackend py.get_backend
+//go:linkname GetBackend py.matplotlib.pyplot.get_backend
 func GetBackend() *py.Object
 
 // Set whether to redraw after every plotting command (e.g. `.pyplot.xlabel`).
 //
-//go:linkname Interactive py.interactive
+//go:linkname Interactive py.matplotlib.pyplot.interactive
 func Interactive(b *py.Object) *py.Object
 
 // Calculate the width and height for a figure with a specified aspect ratio.
@@ -156,12 +154,12 @@ func Interactive(b *py.Object) *py.Object
 //	ax = fig.add_axes([0.1, 0.1, 0.8, 0.8])
 //	ax.imshow(A, **kwargs)
 //
-//go:linkname Figaspect py.figaspect
+//go:linkname Figaspect py.matplotlib.pyplot.figaspect
 func Figaspect(arg *py.Object) *py.Object
 
 // Return the names of the available scales.
 //
-//go:linkname GetScaleNames py.get_scale_names
+//go:linkname GetScaleNames py.matplotlib.pyplot.get_scale_names
 func GetScaleNames() *py.Object
 
 // [*Deprecated*] Add a colormap to the set recognized by :func:`get_cmap`.
@@ -198,7 +196,7 @@ func GetScaleNames() *py.Object
 //
 //	Use ``matplotlib.colormaps.register(name)`` instead.
 //
-//go:linkname RegisterCmap py.register_cmap
+//go:linkname RegisterCmap py.matplotlib.pyplot.register_cmap
 func RegisterCmap(name *py.Object, cmap *py.Object) *py.Object
 
 // Connect to the display hook of the current shell.
@@ -209,18 +207,18 @@ func RegisterCmap(name *py.Object, cmap *py.Object) *py.Object
 //
 // This works both with IPython and with vanilla python shells.
 //
-//go:linkname InstallReplDisplayhook py.install_repl_displayhook
+//go:linkname InstallReplDisplayhook py.matplotlib.pyplot.install_repl_displayhook
 func InstallReplDisplayhook() *py.Object
 
 // Disconnect from the display hook of the current shell.
 //
-//go:linkname UninstallReplDisplayhook py.uninstall_repl_displayhook
+//go:linkname UninstallReplDisplayhook py.matplotlib.pyplot.uninstall_repl_displayhook
 func UninstallReplDisplayhook() *py.Object
 
 // Redraw all stale managed figures, or, if *force* is True, all managed
 // figures.
 //
-//go:linkname DrawAll py.draw_all
+//go:linkname DrawAll py.matplotlib.pyplot.draw_all
 func DrawAll(force *py.Object) *py.Object
 
 // Configure Matplotlib's logging levels.
@@ -251,8 +249,8 @@ func DrawAll(force *py.Object) *py.Object
 // to Matplotlib's root handler; this handler is reused every time and this
 // function simply manipulates the logger and handler's level.
 //
-//go:linkname SetLoglevel py.set_loglevel
-func SetLoglevel(__llgo_va_list ...interface{}) *py.Object
+//go:linkname SetLoglevel py.matplotlib.pyplot.set_loglevel
+func SetLoglevel(args ...interface{}) *py.Object
 
 // Find artist objects.
 //
@@ -279,7 +277,7 @@ func SetLoglevel(__llgo_va_list ...interface{}) *py.Object
 // -------
 // list of `.Artist`
 //
-//go:linkname Findobj py.findobj
+//go:linkname Findobj py.matplotlib.pyplot.findobj
 func Findobj(o *py.Object, match *py.Object, includeSelf *py.Object) *py.Object
 
 // Set the pyplot backend.
@@ -297,13 +295,13 @@ func Findobj(o *py.Object, match *py.Object, includeSelf *py.Object) *py.Object
 //
 //	The case-insensitive name of the backend to use.
 //
-//go:linkname SwitchBackend py.switch_backend
+//go:linkname SwitchBackend py.matplotlib.pyplot.switch_backend
 func SwitchBackend(newbackend *py.Object) *py.Object
 
 // Create a new figure manager instance.
 //
-//go:linkname NewFigureManager py.new_figure_manager
-func NewFigureManager(__llgo_va_list ...interface{}) *py.Object
+//go:linkname NewFigureManager py.matplotlib.pyplot.new_figure_manager
+func NewFigureManager(args ...interface{}) *py.Object
 
 // Redraw the current figure if in interactive mode.
 //
@@ -312,8 +310,8 @@ func NewFigureManager(__llgo_va_list ...interface{}) *py.Object
 //	End users will typically not have to call this function because the
 //	the interactive mode takes care of this.
 //
-//go:linkname DrawIfInteractive py.draw_if_interactive
-func DrawIfInteractive(__llgo_va_list ...interface{}) *py.Object
+//go:linkname DrawIfInteractive py.matplotlib.pyplot.draw_if_interactive
+func DrawIfInteractive(args ...interface{}) *py.Object
 
 // Display all open figures.
 //
@@ -360,8 +358,8 @@ func DrawIfInteractive(__llgo_va_list ...interface{}) *py.Object
 // the end of every cell by default. Thus, you usually don't have to call it
 // explicitly there.
 //
-//go:linkname Show py.show
-func Show(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Show py.matplotlib.pyplot.show
+func Show(args ...interface{}) *py.Object
 
 // Return whether plots are updated after every plotting command.
 //
@@ -388,7 +386,7 @@ func Show(__llgo_va_list ...interface{}) *py.Object
 // show : Show all figures (and maybe block).
 // pause : Show all figures, and block for a time.
 //
-//go:linkname Isinteractive py.isinteractive
+//go:linkname Isinteractive py.matplotlib.pyplot.isinteractive
 func Isinteractive() *py.Object
 
 // Disable interactive mode.
@@ -422,7 +420,7 @@ func Isinteractive() *py.Object
 // `~contextlib.ExitStack` object, which is not intended to be stored or
 // accessed by the user.
 //
-//go:linkname Ioff py.ioff
+//go:linkname Ioff py.matplotlib.pyplot.ioff
 func Ioff() *py.Object
 
 // Enable interactive mode.
@@ -456,7 +454,7 @@ func Ioff() *py.Object
 // `~contextlib.ExitStack` object, which is not intended to be stored or
 // accessed by the user.
 //
-//go:linkname Ion py.ion
+//go:linkname Ion py.matplotlib.pyplot.ion
 func Ion() *py.Object
 
 // Run the GUI event loop for *interval* seconds.
@@ -474,7 +472,7 @@ func Ion() *py.Object
 // matplotlib.animation : Proper animations
 // show : Show all figures and optional block until all figures are closed.
 //
-//go:linkname Pause py.pause
+//go:linkname Pause py.matplotlib.pyplot.pause
 func Pause(interval *py.Object) *py.Object
 
 // Set the current `.rcParams`.  *group* is the grouping for the rc, e.g.,
@@ -527,7 +525,7 @@ func Pause(interval *py.Object) *py.Object
 // “rcParams.update({"lines.linewidth": 2, ...})“ (but “rcParams.update“
 // does not support abbreviations or grouping).
 //
-//go:linkname Rc py.rc
+//go:linkname Rc py.matplotlib.pyplot.rc
 func Rc(group *py.Object) *py.Object
 
 // Return a context manager for temporarily changing rcParams.
@@ -574,7 +572,7 @@ func Rc(group *py.Object) *py.Object
 //	    mpl.rcParams['lines.linewidth'] = 5
 //	    plt.plot(x, y)
 //
-//go:linkname RcContext py.rc_context
+//go:linkname RcContext py.matplotlib.pyplot.rc_context
 func RcContext(rc *py.Object, fname *py.Object) *py.Object
 
 // Restore the `.rcParams` from Matplotlib's internal default style.
@@ -594,7 +592,7 @@ func RcContext(rc *py.Object, fname *py.Object) *py.Object
 //	Use a specific style file.  Call ``style.use('default')`` to restore
 //	the default style.
 //
-//go:linkname Rcdefaults py.rcdefaults
+//go:linkname Rcdefaults py.matplotlib.pyplot.rcdefaults
 func Rcdefaults() *py.Object
 
 // Return the value of an `.Artist`'s *property*, or print all of them.
@@ -625,8 +623,8 @@ func Rcdefaults() *py.Object
 // --------
 // setp
 //
-//go:linkname Getp py.getp
-func Getp(obj *py.Object, __llgo_va_list ...interface{}) *py.Object
+//go:linkname Getp py.matplotlib.pyplot.getp
+func Getp(obj *py.Object, args ...interface{}) *py.Object
 
 // Return the value of an `.Artist`'s *property*, or print all of them.
 //
@@ -656,8 +654,8 @@ func Getp(obj *py.Object, __llgo_va_list ...interface{}) *py.Object
 // --------
 // setp
 //
-//go:linkname Get py.get
-func Get(obj *py.Object, __llgo_va_list ...interface{}) *py.Object
+//go:linkname Get py.matplotlib.pyplot.get
+func Get(obj *py.Object, args ...interface{}) *py.Object
 
 // Set one or more properties on an `.Artist`, or list allowed values.
 //
@@ -718,8 +716,8 @@ func Get(obj *py.Object, __llgo_va_list ...interface{}) *py.Object
 // --------
 // getp
 //
-//go:linkname Setp py.setp
-func Setp(obj *py.Object, __llgo_va_list ...interface{}) *py.Object
+//go:linkname Setp py.matplotlib.pyplot.setp
+func Setp(obj *py.Object, args ...interface{}) *py.Object
 
 // Turn on `xkcd <https://xkcd.com/>`_ sketch-style drawing mode.
 //
@@ -758,7 +756,7 @@ func Setp(obj *py.Object, __llgo_va_list ...interface{}) *py.Object
 //	# This figure will be in regular style
 //	fig2 = plt.figure()
 //
-//go:linkname Xkcd py.xkcd
+//go:linkname Xkcd py.matplotlib.pyplot.xkcd
 func Xkcd(scale *py.Object, length *py.Object, randomness *py.Object) *py.Object
 
 // Create a new figure, or activate an existing figure.
@@ -870,7 +868,7 @@ func Xkcd(scale *py.Object, length *py.Object, randomness *py.Object) *py.Object
 // `~matplotlib.rcParams` defines the default values, which can be modified
 // in the matplotlibrc file.
 //
-//go:linkname Figure py.figure
+//go:linkname Figure py.matplotlib.pyplot.figure
 func Figure(num *py.Object, figsize *py.Object, dpi *py.Object) *py.Object
 
 // Get the current figure.
@@ -880,7 +878,7 @@ func Figure(num *py.Object, figsize *py.Object, dpi *py.Object) *py.Object
 // figure on the pyplot figure stack, check whether `~.pyplot.get_fignums()`
 // is empty.)
 //
-//go:linkname Gcf py.gcf
+//go:linkname Gcf py.matplotlib.pyplot.gcf
 func Gcf() *py.Object
 
 // Return whether the figure with the given id exists.
@@ -895,17 +893,17 @@ func Gcf() *py.Object
 //	bool
 //	    Whether or not a figure with id *num* exists.
 //
-//go:linkname FignumExists py.fignum_exists
+//go:linkname FignumExists py.matplotlib.pyplot.fignum_exists
 func FignumExists(num *py.Object) *py.Object
 
 // Return a list of existing figure numbers.
 //
-//go:linkname GetFignums py.get_fignums
+//go:linkname GetFignums py.matplotlib.pyplot.get_fignums
 func GetFignums() *py.Object
 
 // Return a list of existing figure labels.
 //
-//go:linkname GetFiglabels py.get_figlabels
+//go:linkname GetFiglabels py.matplotlib.pyplot.get_figlabels
 func GetFiglabels() *py.Object
 
 // Return the figure manager of the current figure.
@@ -920,7 +918,7 @@ func GetFiglabels() *py.Object
 // -------
 // `.FigureManagerBase` or backend-dependent subclass thereof
 //
-//go:linkname GetCurrentFigManager py.get_current_fig_manager
+//go:linkname GetCurrentFigManager py.matplotlib.pyplot.get_current_fig_manager
 func GetCurrentFigManager() *py.Object
 
 // Bind function *func* to event *s*.
@@ -984,7 +982,7 @@ func GetCurrentFigManager() *py.Object
 //
 //	cid = canvas.mpl_connect('button_press_event', on_press)
 //
-//go:linkname Connect py.connect
+//go:linkname Connect py.matplotlib.pyplot.connect
 func Connect(s *py.Object, func_ *py.Object) *py.Object
 
 // Disconnect the callback with id *cid*.
@@ -997,7 +995,7 @@ func Connect(s *py.Object, func_ *py.Object) *py.Object
 //	# ... later
 //	canvas.mpl_disconnect(cid)
 //
-//go:linkname Disconnect py.disconnect
+//go:linkname Disconnect py.matplotlib.pyplot.disconnect
 func Disconnect(cid *py.Object) *py.Object
 
 // Close a figure window.
@@ -1014,12 +1012,12 @@ func Disconnect(cid *py.Object) *py.Object
 //	- ``str``: a figure name
 //	- 'all': all figures
 //
-//go:linkname Close py.close
+//go:linkname Close py.matplotlib.pyplot.close
 func Close(fig *py.Object) *py.Object
 
 // Clear the current figure.
 //
-//go:linkname Clf py.clf
+//go:linkname Clf py.matplotlib.pyplot.clf
 func Clf() *py.Object
 
 // Redraw the current figure.
@@ -1037,7 +1035,7 @@ func Clf() *py.Object
 // .FigureCanvasBase.draw_idle
 // .FigureCanvasBase.draw
 //
-//go:linkname Draw py.draw
+//go:linkname Draw py.matplotlib.pyplot.draw
 func Draw() *py.Object
 
 // Save the current figure.
@@ -1169,8 +1167,8 @@ func Draw() *py.Object
 //	Additional keyword arguments that are passed to
 //	`PIL.Image.Image.save` when saving the figure.
 //
-//go:linkname Savefig py.savefig
-func Savefig(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Savefig py.matplotlib.pyplot.savefig
+func Savefig(args ...interface{}) *py.Object
 
 // Place a legend on the figure.
 //
@@ -1512,8 +1510,8 @@ func Savefig(__llgo_va_list ...interface{}) *py.Object
 // Some artists are not supported by this function.  See
 // :ref:`legend_guide` for details.
 //
-//go:linkname Figlegend py.figlegend
-func Figlegend(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Figlegend py.matplotlib.pyplot.figlegend
+func Figlegend(args ...interface{}) *py.Object
 
 // Add an Axes to the current figure and make it the current Axes.
 //
@@ -1646,22 +1644,22 @@ func Figlegend(__llgo_va_list ...interface{}) *py.Object
 //	# Creating a new Axes with specified dimensions and a grey background
 //	plt.axes((left, bottom, width, height), facecolor='grey')
 //
-//go:linkname Axes py.axes
+//go:linkname Axes py.matplotlib.pyplot.axes
 func Axes(arg *py.Object) *py.Object
 
 // Remove an `~.axes.Axes` (defaulting to the current axes) from its figure.
 //
-//go:linkname Delaxes py.delaxes
+//go:linkname Delaxes py.matplotlib.pyplot.delaxes
 func Delaxes(ax *py.Object) *py.Object
 
 // Set the current Axes to *ax* and the current Figure to the parent of *ax*.
 //
-//go:linkname Sca py.sca
+//go:linkname Sca py.matplotlib.pyplot.sca
 func Sca(ax *py.Object) *py.Object
 
 // Clear the current axes.
 //
-//go:linkname Cla py.cla
+//go:linkname Cla py.matplotlib.pyplot.cla
 func Cla() *py.Object
 
 // Add an Axes to the current figure or retrieve an existing Axes.
@@ -1851,8 +1849,8 @@ func Cla() *py.Object
 //	# make the first axes "current" again
 //	plt.subplot(221)
 //
-//go:linkname Subplot py.subplot
-func Subplot(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Subplot py.matplotlib.pyplot.subplot
+func Subplot(args ...interface{}) *py.Object
 
 // Create a figure and a set of subplots.
 //
@@ -2006,7 +2004,7 @@ func Subplot(__llgo_va_list ...interface{}) *py.Object
 //	# and clears it if it already exists.
 //	fig, ax = plt.subplots(num=10, clear=True)
 //
-//go:linkname Subplots py.subplots
+//go:linkname Subplots py.matplotlib.pyplot.subplots
 func Subplots(nrows *py.Object, ncols *py.Object) *py.Object
 
 // Build a layout of Axes based on ASCII art or nested lists.
@@ -2117,7 +2115,7 @@ func Subplots(nrows *py.Object, ncols *py.Object) *py.Object
 //	the axes is left-to-right and top-to-bottom of their position in the
 //	total layout.
 //
-//go:linkname SubplotMosaic py.subplot_mosaic
+//go:linkname SubplotMosaic py.matplotlib.pyplot.subplot_mosaic
 func SubplotMosaic(mosaic *py.Object) *py.Object
 
 // Create a subplot at a specific location inside a regular grid.
@@ -2168,7 +2166,7 @@ func SubplotMosaic(mosaic *py.Object) *py.Object
 //	gs = fig.add_gridspec(nrows, ncols)
 //	ax = fig.add_subplot(gs[row:row+rowspan, col:col+colspan])
 //
-//go:linkname Subplot2grid py.subplot2grid
+//go:linkname Subplot2grid py.matplotlib.pyplot.subplot2grid
 func Subplot2grid(shape *py.Object, loc *py.Object, rowspan *py.Object, colspan *py.Object, fig *py.Object) *py.Object
 
 // Make and return a second axes that shares the *x*-axis.  The new axes will
@@ -2179,7 +2177,7 @@ func Subplot2grid(shape *py.Object, loc *py.Object, rowspan *py.Object, colspan 
 // --------
 // :doc:`/gallery/subplots_axes_and_figures/two_scales`
 //
-//go:linkname Twinx py.twinx
+//go:linkname Twinx py.matplotlib.pyplot.twinx
 func Twinx(ax *py.Object) *py.Object
 
 // Make and return a second axes that shares the *y*-axis.  The new axes will
@@ -2190,7 +2188,7 @@ func Twinx(ax *py.Object) *py.Object
 // --------
 // :doc:`/gallery/subplots_axes_and_figures/two_scales`
 //
-//go:linkname Twiny py.twiny
+//go:linkname Twiny py.matplotlib.pyplot.twiny
 func Twiny(ax *py.Object) *py.Object
 
 // Launch a subplot tool window for a figure.
@@ -2199,7 +2197,7 @@ func Twiny(ax *py.Object) *py.Object
 // -------
 // `matplotlib.widgets.SubplotTool`
 //
-//go:linkname SubplotTool py.subplot_tool
+//go:linkname SubplotTool py.matplotlib.pyplot.subplot_tool
 func SubplotTool(targetfig *py.Object) *py.Object
 
 // Turn the axes box on or off on the current axes.
@@ -2216,7 +2214,7 @@ func SubplotTool(targetfig *py.Object) *py.Object
 // :meth:`matplotlib.axes.Axes.set_frame_on`
 // :meth:`matplotlib.axes.Axes.get_frame_on`
 //
-//go:linkname Box py.box
+//go:linkname Box py.matplotlib.pyplot.box
 func Box(on *py.Object) *py.Object
 
 // Get or set the x limits of the current axes.
@@ -2248,8 +2246,8 @@ func Box(on *py.Object) *py.Object
 // Calling this function with arguments is the pyplot equivalent of calling
 // `~.Axes.set_xlim` on the current axes. All arguments are passed though.
 //
-//go:linkname Xlim py.xlim
-func Xlim(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Xlim py.matplotlib.pyplot.xlim
+func Xlim(args ...interface{}) *py.Object
 
 // Get or set the y-limits of the current axes.
 //
@@ -2280,8 +2278,8 @@ func Xlim(__llgo_va_list ...interface{}) *py.Object
 // Calling this function with arguments is the pyplot equivalent of calling
 // `~.Axes.set_ylim` on the current axes. All arguments are passed though.
 //
-//go:linkname Ylim py.ylim
-func Ylim(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Ylim py.matplotlib.pyplot.ylim
+func Ylim(args ...interface{}) *py.Object
 
 // Get or set the current tick locations and labels of the x-axis.
 //
@@ -2334,7 +2332,7 @@ func Ylim(__llgo_va_list ...interface{}) *py.Object
 // ...        rotation=20)  # Set text labels and properties.
 // >>> xticks([])  # Disable xticks.
 //
-//go:linkname Xticks py.xticks
+//go:linkname Xticks py.matplotlib.pyplot.xticks
 func Xticks(ticks *py.Object, labels *py.Object) *py.Object
 
 // Get or set the current tick locations and labels of the y-axis.
@@ -2388,7 +2386,7 @@ func Xticks(ticks *py.Object, labels *py.Object) *py.Object
 // ...        rotation=45)  # Set text labels and properties.
 // >>> yticks([])  # Disable yticks.
 //
-//go:linkname Yticks py.yticks
+//go:linkname Yticks py.matplotlib.pyplot.yticks
 func Yticks(ticks *py.Object, labels *py.Object) *py.Object
 
 // Get or set the radial gridlines on the current polar plot.
@@ -2455,7 +2453,7 @@ func Yticks(ticks *py.Object, labels *py.Object) *py.Object
 //	# set the locations and labels of the radial gridlines
 //	lines, labels = rgrids( (0.25, 0.5, 1.0), ('Tom', 'Dick', 'Harry' ))
 //
-//go:linkname Rgrids py.rgrids
+//go:linkname Rgrids py.matplotlib.pyplot.rgrids
 func Rgrids(radii *py.Object, labels *py.Object, angle *py.Object, fmt *py.Object) *py.Object
 
 // Get or set the theta gridlines on the current polar plot.
@@ -2518,7 +2516,7 @@ func Rgrids(radii *py.Object, labels *py.Object, angle *py.Object, fmt *py.Objec
 //	# set the locations and labels of the angular gridlines
 //	lines, labels = thetagrids(range(45, 360, 90), ('NE', 'NW', 'SW', 'SE'))
 //
-//go:linkname Thetagrids py.thetagrids
+//go:linkname Thetagrids py.matplotlib.pyplot.thetagrids
 func Thetagrids(angles *py.Object, labels *py.Object, fmt *py.Object) *py.Object
 
 // [*Deprecated*] Get a sorted list of all of the plotting commands.
@@ -2527,7 +2525,7 @@ func Thetagrids(angles *py.Object, labels *py.Object, fmt *py.Object) *py.Object
 // -----
 // .. deprecated:: 3.7
 //
-//go:linkname GetPlotCommands py.get_plot_commands
+//go:linkname GetPlotCommands py.matplotlib.pyplot.get_plot_commands
 func GetPlotCommands() *py.Object
 
 // Add a colorbar to a plot.
@@ -2703,7 +2701,7 @@ func GetPlotCommands() *py.Object
 // with semi-transparent images (alpha < 1) and colorbar extensions;
 // therefore, this workaround is not used by default (see issue #1188).
 //
-//go:linkname Colorbar py.colorbar
+//go:linkname Colorbar py.matplotlib.pyplot.colorbar
 func Colorbar(mappable *py.Object, cax *py.Object, ax *py.Object) *py.Object
 
 // Set the color limits of the current image.
@@ -2717,7 +2715,7 @@ func Colorbar(mappable *py.Object, cax *py.Object, ax *py.Object) *py.Object
 //	for im in gca().get_images():
 //	    im.set_clim(0, 0.5)
 //
-//go:linkname Clim py.clim
+//go:linkname Clim py.matplotlib.pyplot.clim
 func Clim(vmin *py.Object, vmax *py.Object) *py.Object
 
 // Get a colormap instance, defaulting to rc values if *name* is None.
@@ -2739,7 +2737,7 @@ func Clim(vmin *py.Object, vmax *py.Object) *py.Object
 // -------
 // Colormap
 //
-//go:linkname GetCmap py.get_cmap
+//go:linkname GetCmap py.matplotlib.pyplot.get_cmap
 func GetCmap(name *py.Object, lut *py.Object) *py.Object
 
 // Set the default colormap, and applies it to the current image if any.
@@ -2756,7 +2754,7 @@ func GetCmap(name *py.Object, lut *py.Object) *py.Object
 // matplotlib.cm.register_cmap
 // matplotlib.cm.get_cmap
 //
-//go:linkname SetCmap py.set_cmap
+//go:linkname SetCmap py.matplotlib.pyplot.set_cmap
 func SetCmap(cmap *py.Object) *py.Object
 
 // Read an image from a file into an array.
@@ -2799,7 +2797,7 @@ func SetCmap(cmap *py.Object) *py.Object
 //	returned as int arrays, with a bit depth determined by the file's
 //	contents.
 //
-//go:linkname Imread py.imread
+//go:linkname Imread py.matplotlib.pyplot.imread
 func Imread(fname *py.Object, format *py.Object) *py.Object
 
 // Colormap and save an array as an image file.
@@ -2867,7 +2865,7 @@ func Imread(fname *py.Object, format *py.Object) *py.Object
 //	key is present, it completely overrides *metadata*, including the
 //	default 'Software' key.
 //
-//go:linkname Imsave py.imsave
+//go:linkname Imsave py.matplotlib.pyplot.imsave
 func Imsave(fname *py.Object, arr *py.Object) *py.Object
 
 // Display an array as a matrix in a new figure window.
@@ -2905,7 +2903,7 @@ func Imsave(fname *py.Object, arr *py.Object) *py.Object
 // ----------------
 // **kwargs : `~matplotlib.axes.Axes.imshow` arguments
 //
-//go:linkname Matshow py.matshow
+//go:linkname Matshow py.matplotlib.pyplot.matshow
 func Matshow(A *py.Object, fignum *py.Object) *py.Object
 
 // Make a polar plot.
@@ -2917,8 +2915,8 @@ func Matshow(A *py.Object, fignum *py.Object) *py.Object
 // Multiple *theta*, *r* arguments are supported, with format strings, as in
 // `plot`.
 //
-//go:linkname Polar py.polar
-func Polar(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Polar py.matplotlib.pyplot.polar
+func Polar(args ...interface{}) *py.Object
 
 // Add a non-resampled image to the figure.
 //
@@ -3016,7 +3014,7 @@ func Polar(__llgo_va_list ...interface{}) *py.Object
 //	f.figimage(data)
 //	plt.show()
 //
-//go:linkname Figimage py.figimage
+//go:linkname Figimage py.matplotlib.pyplot.figimage
 func Figimage(X *py.Object, xo *py.Object, yo *py.Object, alpha *py.Object, norm *py.Object, cmap *py.Object, vmin *py.Object, vmax *py.Object, origin *py.Object, resize *py.Object) *py.Object
 
 // Add text to figure.
@@ -3102,7 +3100,7 @@ func Figimage(X *py.Object, xo *py.Object, yo *py.Object, alpha *py.Object, norm
 // .Axes.text
 // .pyplot.text
 //
-//go:linkname Figtext py.figtext
+//go:linkname Figtext py.matplotlib.pyplot.figtext
 func Figtext(x *py.Object, y *py.Object, s *py.Object, fontdict *py.Object) *py.Object
 
 // Get the current Axes.
@@ -3113,7 +3111,7 @@ func Figtext(x *py.Object, y *py.Object, s *py.Object, fontdict *py.Object) *py.
 // whether there is currently a Figure on the pyplot figure stack, check
 // whether `.pyplot.get_fignums()` is empty.)
 //
-//go:linkname Gca py.gca
+//go:linkname Gca py.matplotlib.pyplot.gca
 func Gca() *py.Object
 
 // Get the current colorable artist.
@@ -3130,7 +3128,7 @@ func Gca() *py.Object
 // Historically, the only colorable artists were images; hence the name
 // “gci“ (get current image).
 //
-//go:linkname Gci py.gci
+//go:linkname Gci py.matplotlib.pyplot.gci
 func Gci() *py.Object
 
 // Blocking call to interact with a figure.
@@ -3189,7 +3187,7 @@ func Gci() *py.Object
 // terminates input and any other key (not already used by the window
 // manager) selects a point.
 //
-//go:linkname Ginput py.ginput
+//go:linkname Ginput py.matplotlib.pyplot.ginput
 func Ginput(n *py.Object, timeout *py.Object, showClicks *py.Object, mouseAdd *py.Object, mousePop *py.Object, mouseStop *py.Object) *py.Object
 
 // Adjust the subplot layout parameters.
@@ -3229,7 +3227,7 @@ func Ginput(n *py.Object, timeout *py.Object, showClicks *py.Object, mouseAdd *p
 //	The height of the padding between subplots,
 //	as a fraction of the average Axes height.
 //
-//go:linkname SubplotsAdjust py.subplots_adjust
+//go:linkname SubplotsAdjust py.matplotlib.pyplot.subplots_adjust
 func SubplotsAdjust(left *py.Object, bottom *py.Object, right *py.Object, top *py.Object, wspace *py.Object, hspace *py.Object) *py.Object
 
 // Add a centered suptitle to the figure.
@@ -3285,7 +3283,7 @@ func SubplotsAdjust(left *py.Object, bottom *py.Object, right *py.Object, top *p
 //
 //	Additional kwargs are `matplotlib.text.Text` properties.
 //
-//go:linkname Suptitle py.suptitle
+//go:linkname Suptitle py.matplotlib.pyplot.suptitle
 func Suptitle(t *py.Object) *py.Object
 
 // Adjust the padding between and around subplots.
@@ -3316,7 +3314,7 @@ func Suptitle(t *py.Object) *py.Object
 // .Figure.set_layout_engine
 // .pyplot.tight_layout
 //
-//go:linkname TightLayout py.tight_layout
+//go:linkname TightLayout py.matplotlib.pyplot.tight_layout
 func TightLayout() *py.Object
 
 // Blocking call to interact with the figure.
@@ -3325,7 +3323,7 @@ func TightLayout() *py.Object
 // mouse button was pressed and None if no input was given within
 // *timeout* seconds.  Negative values deactivate *timeout*.
 //
-//go:linkname Waitforbuttonpress py.waitforbuttonpress
+//go:linkname Waitforbuttonpress py.matplotlib.pyplot.waitforbuttonpress
 func Waitforbuttonpress(timeout *py.Object) *py.Object
 
 // Plot the autocorrelation of *x*.
@@ -3413,7 +3411,7 @@ func Waitforbuttonpress(timeout *py.Object) *py.Object
 // The cross correlation is performed with `numpy.correlate` with
 // “mode = "full"“.
 //
-//go:linkname Acorr py.acorr
+//go:linkname Acorr py.matplotlib.pyplot.acorr
 func Acorr(x *py.Object) *py.Object
 
 // Plot the angle spectrum.
@@ -3549,7 +3547,7 @@ func Acorr(x *py.Object) *py.Object
 //	Can plot the angle spectrum of segments within the signal in a
 //	colormap.
 //
-//go:linkname AngleSpectrum py.angle_spectrum
+//go:linkname AngleSpectrum py.matplotlib.pyplot.angle_spectrum
 func AngleSpectrum(x *py.Object, Fs *py.Object, Fc *py.Object, window *py.Object, padTo *py.Object, sides *py.Object) *py.Object
 
 // Annotate the point *xy* with text *text*.
@@ -3720,7 +3718,7 @@ func AngleSpectrum(x *py.Object, Fs *py.Object, Fc *py.Object, window *py.Object
 // --------
 // :ref:`plotting-guide-annotation`
 //
-//go:linkname Annotate py.annotate
+//go:linkname Annotate py.matplotlib.pyplot.annotate
 func Annotate(text *py.Object, xy *py.Object, xytext *py.Object, xycoords *py.Object, textcoords *py.Object, arrowprops *py.Object, annotationClip *py.Object) *py.Object
 
 // Add an arrow to the Axes.
@@ -3819,7 +3817,7 @@ func Annotate(text *py.Object, xy *py.Object, xytext *py.Object, xycoords *py.Ob
 // >>> ax.annotate("", xy=(0.5, 0.5), xytext=(0, 0),
 // ...             arrowprops=dict(arrowstyle="->"))
 //
-//go:linkname Arrow py.arrow
+//go:linkname Arrow py.matplotlib.pyplot.arrow
 func Arrow(x *py.Object, y *py.Object, dx *py.Object, dy *py.Object) *py.Object
 
 // Autoscale the axis view to the data (toggle).
@@ -3847,7 +3845,7 @@ func Arrow(x *py.Object, y *py.Object, dx *py.Object, dy *py.Object) *py.Object
 //	forwarded to `~.axes.Axes.autoscale_view` (regardless of
 //	its value); see the description of its behavior there.
 //
-//go:linkname Autoscale py.autoscale
+//go:linkname Autoscale py.matplotlib.pyplot.autoscale
 func Autoscale(enable *py.Object, axis *py.Object, tight *py.Object) *py.Object
 
 // Add a horizontal line across the Axes.
@@ -3945,7 +3943,7 @@ func Autoscale(enable *py.Object, axis *py.Object, tight *py.Object) *py.Object
 //
 //	    >>> axhline(y=.5, xmin=0.25, xmax=0.75)
 //
-//go:linkname Axhline py.axhline
+//go:linkname Axhline py.matplotlib.pyplot.axhline
 func Axhline(y *py.Object, xmin *py.Object, xmax *py.Object) *py.Object
 
 // Add a horizontal span (rectangle) across the Axes.
@@ -4023,7 +4021,7 @@ func Axhline(y *py.Object, xmin *py.Object, xmax *py.Object) *py.Object
 // --------
 // axvspan : Add a vertical span across the Axes.
 //
-//go:linkname Axhspan py.axhspan
+//go:linkname Axhspan py.matplotlib.pyplot.axhspan
 func Axhspan(ymin *py.Object, ymax *py.Object, xmin *py.Object, xmax *py.Object) *py.Object
 
 // Convenience method to get or set some axis properties.
@@ -4095,7 +4093,7 @@ func Axhspan(ymin *py.Object, ymax *py.Object, xmin *py.Object, xmax *py.Object)
 // For 3D axes, this method additionally takes *zmin*, *zmax* as
 // parameters and likewise returns them.
 //
-//go:linkname Axis py.axis
+//go:linkname Axis py.matplotlib.pyplot.axis
 func Axis(arg *py.Object) *py.Object
 
 // Add an infinitely long straight line.
@@ -4192,7 +4190,7 @@ func Axis(arg *py.Object) *py.Object
 //
 //	>>> axline((0, 0), (1, 1), linewidth=4, color='r')
 //
-//go:linkname Axline py.axline
+//go:linkname Axline py.matplotlib.pyplot.axline
 func Axline(xy1 *py.Object, xy2 *py.Object) *py.Object
 
 // Add a vertical line across the Axes.
@@ -4290,7 +4288,7 @@ func Axline(xy1 *py.Object, xy2 *py.Object) *py.Object
 //
 //	    >>> axvline(x=.5, ymin=0.25, ymax=0.75)
 //
-//go:linkname Axvline py.axvline
+//go:linkname Axvline py.matplotlib.pyplot.axvline
 func Axvline(x *py.Object, ymin *py.Object, ymax *py.Object) *py.Object
 
 // Add a vertical span (rectangle) across the Axes.
@@ -4375,7 +4373,7 @@ func Axvline(x *py.Object, ymin *py.Object, ymax *py.Object) *py.Object
 //
 // >>> axvspan(1.25, 1.55, facecolor='g', alpha=0.5)
 //
-//go:linkname Axvspan py.axvspan
+//go:linkname Axvspan py.matplotlib.pyplot.axvspan
 func Axvspan(xmin *py.Object, xmax *py.Object, ymin *py.Object, ymax *py.Object) *py.Object
 
 // Make a bar plot.
@@ -4548,7 +4546,7 @@ func Axvspan(xmin *py.Object, xmax *py.Object, ymin *py.Object, ymax *py.Object)
 // Stacked bars can be achieved by passing individual *bottom* values per
 // bar. See :doc:`/gallery/lines_bars_and_markers/bar_stacked`.
 //
-//go:linkname Bar py.bar
+//go:linkname Bar py.matplotlib.pyplot.bar
 func Bar(x *py.Object, height *py.Object, width *py.Object, bottom *py.Object) *py.Object
 
 // Plot a 2D field of barbs.
@@ -4741,8 +4739,8 @@ func Bar(x *py.Object, height *py.Object, width *py.Object, bottom *py.Object) *
 //	visible: bool
 //	zorder: float
 //
-//go:linkname Barbs py.barbs
-func Barbs(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Barbs py.matplotlib.pyplot.barbs
+func Barbs(args ...interface{}) *py.Object
 
 // Make a horizontal bar plot.
 //
@@ -4916,7 +4914,7 @@ func Barbs(__llgo_va_list ...interface{}) *py.Object
 // bar. See
 // :doc:`/gallery/lines_bars_and_markers/horizontal_barchart_distribution`.
 //
-//go:linkname Barh py.barh
+//go:linkname Barh py.matplotlib.pyplot.barh
 func Barh(y *py.Object, width *py.Object, height *py.Object, left *py.Object) *py.Object
 
 // Label a bar plot.
@@ -4975,7 +4973,7 @@ func Barh(y *py.Object, width *py.Object, height *py.Object, left *py.Object) *p
 //
 //	A list of `.Annotation` instances for the labels.
 //
-//go:linkname BarLabel py.bar_label
+//go:linkname BarLabel py.matplotlib.pyplot.bar_label
 func BarLabel(container *py.Object, labels *py.Object) *py.Object
 
 // Draw a box and whisker plot.
@@ -5203,7 +5201,7 @@ func BarLabel(container *py.Object, labels *py.Object) *py.Object
 // --------
 // violinplot : Draw an estimate of the probability density function.
 //
-//go:linkname Boxplot py.boxplot
+//go:linkname Boxplot py.matplotlib.pyplot.boxplot
 func Boxplot(x *py.Object, notch *py.Object, sym *py.Object, vert *py.Object, whis *py.Object, positions *py.Object, widths *py.Object, patchArtist *py.Object, bootstrap *py.Object, usermedians *py.Object, confIntervals *py.Object, meanline *py.Object, showmeans *py.Object, showcaps *py.Object, showbox *py.Object, showfliers *py.Object, boxprops *py.Object, labels *py.Object, flierprops *py.Object, medianprops *py.Object, meanprops *py.Object, capprops *py.Object, whiskerprops *py.Object, manageTicks *py.Object, autorange *py.Object, zorder *py.Object, capwidths *py.Object) *py.Object
 
 // Plot a horizontal sequence of rectangles.
@@ -5292,7 +5290,7 @@ func Boxplot(x *py.Object, notch *py.Object, sym *py.Object, vert *py.Object, wh
 //	visible: bool
 //	zorder: float
 //
-//go:linkname BrokenBarh py.broken_barh
+//go:linkname BrokenBarh py.matplotlib.pyplot.broken_barh
 func BrokenBarh(xranges *py.Object, yrange *py.Object) *py.Object
 
 // Label a contour plot.
@@ -5314,7 +5312,7 @@ func BrokenBarh(xranges *py.Object, yrange *py.Object) *py.Object
 //
 //	All other parameters are documented in `~.ContourLabeler.clabel`.
 //
-//go:linkname Clabel py.clabel
+//go:linkname Clabel py.matplotlib.pyplot.clabel
 func Clabel(CS *py.Object, levels *py.Object) *py.Object
 
 // Plot the coherence between *x* and *y*.
@@ -5462,7 +5460,7 @@ func Clabel(CS *py.Object, levels *py.Object) *py.Object
 // Bendat & Piersol -- Random Data: Analysis and Measurement Procedures,
 // John Wiley & Sons (1986)
 //
-//go:linkname Cohere py.cohere
+//go:linkname Cohere py.matplotlib.pyplot.cohere
 func Cohere(x *py.Object, y *py.Object, NFFT *py.Object, Fs *py.Object, Fc *py.Object, detrend *py.Object, window *py.Object, noverlap *py.Object, padTo *py.Object, sides *py.Object, scaleByFreq *py.Object) *py.Object
 
 // Plot contour lines.
@@ -5754,8 +5752,8 @@ func Cohere(x *py.Object, y *py.Object, NFFT *py.Object, Fs *py.Object, Fc *py.O
 //     compute contour locations.  More information can be found in
 //     `ContourPy documentation <https://contourpy.readthedocs.io>`_.
 //
-//go:linkname Contour py.contour
-func Contour(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Contour py.matplotlib.pyplot.contour
+func Contour(args ...interface{}) *py.Object
 
 // Plot filled contours.
 //
@@ -6046,8 +6044,8 @@ func Contour(__llgo_va_list ...interface{}) *py.Object
 //     compute contour locations.  More information can be found in
 //     `ContourPy documentation <https://contourpy.readthedocs.io>`_.
 //
-//go:linkname Contourf py.contourf
-func Contourf(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Contourf py.matplotlib.pyplot.contourf
+func Contourf(args ...interface{}) *py.Object
 
 // Plot the cross-spectral density.
 //
@@ -6224,7 +6222,7 @@ func Contourf(__llgo_va_list ...interface{}) *py.Object
 // Bendat & Piersol -- Random Data: Analysis and Measurement Procedures,
 // John Wiley & Sons (1986)
 //
-//go:linkname Csd py.csd
+//go:linkname Csd py.matplotlib.pyplot.csd
 func Csd(x *py.Object, y *py.Object, NFFT *py.Object, Fs *py.Object, Fc *py.Object, detrend *py.Object, window *py.Object, noverlap *py.Object, padTo *py.Object, sides *py.Object, scaleByFreq *py.Object, returnLine *py.Object) *py.Object
 
 // Compute and plot the empirical cumulative distribution function of *x*.
@@ -6338,7 +6336,7 @@ func Csd(x *py.Object, y *py.Object, NFFT *py.Object, Fs *py.Object, Fc *py.Obje
 // -inf or +inf (if they should be sorted at the beginning or the end of
 // the array).
 //
-//go:linkname Ecdf py.ecdf
+//go:linkname Ecdf py.matplotlib.pyplot.ecdf
 func Ecdf(x *py.Object, weights *py.Object) *py.Object
 
 // Plot y versus x as lines and/or markers with attached errorbars.
@@ -6531,7 +6529,7 @@ func Ecdf(x *py.Object, weights *py.Object) *py.Object
 //	ydata: 1D array
 //	zorder: float
 //
-//go:linkname Errorbar py.errorbar
+//go:linkname Errorbar py.matplotlib.pyplot.errorbar
 func Errorbar(x *py.Object, y *py.Object, yerr *py.Object, xerr *py.Object, fmt *py.Object, ecolor *py.Object, elinewidth *py.Object, capsize *py.Object, barsabove *py.Object, lolims *py.Object, uplims *py.Object, xlolims *py.Object, xuplims *py.Object, errorevery *py.Object, capthick *py.Object) *py.Object
 
 // Plot identical parallel lines at the given positions.
@@ -6650,7 +6648,7 @@ func Errorbar(x *py.Object, y *py.Object, yerr *py.Object, xerr *py.Object, fmt 
 // --------
 // .. plot:: gallery/lines_bars_and_markers/eventplot_demo.py
 //
-//go:linkname Eventplot py.eventplot
+//go:linkname Eventplot py.matplotlib.pyplot.eventplot
 func Eventplot(positions *py.Object, orientation *py.Object, lineoffsets *py.Object, linelengths *py.Object, linewidths *py.Object, colors *py.Object, alpha *py.Object, linestyles *py.Object) *py.Object
 
 // Plot filled polygons.
@@ -6696,8 +6694,8 @@ func Eventplot(positions *py.Object, orientation *py.Object, lineoffsets *py.Obj
 // Use :meth:`fill_between` if you would like to fill the region between
 // two curves.
 //
-//go:linkname Fill py.fill
-func Fill(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Fill py.matplotlib.pyplot.fill
+func Fill(args ...interface{}) *py.Object
 
 // Fill the area between two horizontal curves.
 //
@@ -6832,7 +6830,7 @@ func Fill(__llgo_va_list ...interface{}) *py.Object
 // fill_between : Fill between two sets of y-values.
 // fill_betweenx : Fill between two sets of x-values.
 //
-//go:linkname FillBetween py.fill_between
+//go:linkname FillBetween py.matplotlib.pyplot.fill_between
 func FillBetween(x *py.Object, y1 *py.Object, y2 *py.Object, where *py.Object, interpolate *py.Object, step *py.Object) *py.Object
 
 // Fill the area between two vertical curves.
@@ -6968,7 +6966,7 @@ func FillBetween(x *py.Object, y1 *py.Object, y2 *py.Object, where *py.Object, i
 // fill_between : Fill between two sets of y-values.
 // fill_betweenx : Fill between two sets of x-values.
 //
-//go:linkname FillBetweenx py.fill_betweenx
+//go:linkname FillBetweenx py.matplotlib.pyplot.fill_betweenx
 func FillBetweenx(y *py.Object, x1 *py.Object, x2 *py.Object, where *py.Object, step *py.Object, interpolate *py.Object) *py.Object
 
 // Configure the grid lines.
@@ -7052,7 +7050,7 @@ func FillBetweenx(y *py.Object, x1 *py.Object, x2 *py.Object, where *py.Object, 
 // use `.set_axisbelow` or, for more control, call the
 // `~.Artist.set_zorder` method of each axis.
 //
-//go:linkname Grid py.grid
+//go:linkname Grid py.matplotlib.pyplot.grid
 func Grid(visible *py.Object, which *py.Object, axis *py.Object) *py.Object
 
 // Make a 2D hexagonal binning plot of points *x*, *y*.
@@ -7290,7 +7288,7 @@ func Grid(visible *py.Object, which *py.Object, axis *py.Object) *py.Object
 // --------
 // hist2d : 2D histogram rectangular bins
 //
-//go:linkname Hexbin py.hexbin
+//go:linkname Hexbin py.matplotlib.pyplot.hexbin
 func Hexbin(x *py.Object, y *py.Object, C *py.Object, gridsize *py.Object, bins *py.Object, xscale *py.Object, yscale *py.Object, extent *py.Object, cmap *py.Object, norm *py.Object, vmin *py.Object, vmax *py.Object, alpha *py.Object, linewidths *py.Object, edgecolors *py.Object, reduceCFunction *py.Object, mincnt *py.Object, marginals *py.Object) *py.Object
 
 // Compute and plot a histogram.
@@ -7502,7 +7500,7 @@ func Hexbin(x *py.Object, y *py.Object, C *py.Object, gridsize *py.Object, bins 
 // (“plt.stairs(*np.histogram(data))“), or by setting *histtype* to
 // 'step' or 'stepfilled' rather than 'bar' or 'barstacked'.
 //
-//go:linkname Hist py.hist
+//go:linkname Hist py.matplotlib.pyplot.hist
 func Hist(x *py.Object, bins *py.Object, range_ *py.Object, density *py.Object, weights *py.Object, cumulative *py.Object, bottom *py.Object, histtype *py.Object, align *py.Object, orientation *py.Object, rwidth *py.Object, log *py.Object, color *py.Object, label *py.Object, stacked *py.Object) *py.Object
 
 // A stepwise constant function as a line with bounding edges
@@ -7550,7 +7548,7 @@ func Hist(x *py.Object, bins *py.Object, range_ *py.Object, density *py.Object, 
 //
 //	`~matplotlib.patches.StepPatch` properties
 //
-//go:linkname Stairs py.stairs
+//go:linkname Stairs py.matplotlib.pyplot.stairs
 func Stairs(values *py.Object, edges *py.Object) *py.Object
 
 // Make a 2D histogram plot.
@@ -7679,7 +7677,7 @@ func Stairs(values *py.Object, edges *py.Object) *py.Object
 //     in effect to gamma correction) can be accomplished with
 //     `.colors.PowerNorm`.
 //
-//go:linkname Hist2d py.hist2d
+//go:linkname Hist2d py.matplotlib.pyplot.hist2d
 func Hist2d(x *py.Object, y *py.Object, bins *py.Object, range_ *py.Object, density *py.Object, weights *py.Object, cmin *py.Object, cmax *py.Object) *py.Object
 
 // Plot horizontal lines at each *y* from *xmin* to *xmax*.
@@ -7721,7 +7719,7 @@ func Hist2d(x *py.Object, y *py.Object, bins *py.Object, range_ *py.Object, dens
 // vlines : vertical lines
 // axhline : horizontal line across the Axes
 //
-//go:linkname Hlines py.hlines
+//go:linkname Hlines py.matplotlib.pyplot.hlines
 func Hlines(y *py.Object, xmin *py.Object, xmax *py.Object, colors *py.Object, linestyles *py.Object, label *py.Object) *py.Object
 
 // Display data as an image, i.e., on a 2D regular raster.
@@ -7957,7 +7955,7 @@ func Hlines(y *py.Object, xmin *py.Object, xmax *py.Object, colors *py.Object, l
 // `~matplotlib.pyplot.imshow` expects RGB images adopting the straight
 // (unassociated) alpha representation.
 //
-//go:linkname Imshow py.imshow
+//go:linkname Imshow py.matplotlib.pyplot.imshow
 func Imshow(X *py.Object, cmap *py.Object, norm *py.Object) *py.Object
 
 // Place a legend on the Axes.
@@ -8304,8 +8302,8 @@ func Imshow(X *py.Object, cmap *py.Object, norm *py.Object) *py.Object
 // --------
 // .. plot:: gallery/text_labels_and_annotations/legend.py
 //
-//go:linkname Legend py.legend
-func Legend(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Legend py.matplotlib.pyplot.legend
+func Legend(args ...interface{}) *py.Object
 
 // Control behavior of major tick locators.
 //
@@ -8341,7 +8339,7 @@ func Legend(__llgo_va_list ...interface{}) *py.Object
 //
 //	ax.locator_params(tight=True, nbins=4)
 //
-//go:linkname LocatorParams py.locator_params
+//go:linkname LocatorParams py.matplotlib.pyplot.locator_params
 func LocatorParams(axis *py.Object, tight *py.Object) *py.Object
 
 // Make a plot with log scaling on both the x- and y-axis.
@@ -8388,8 +8386,8 @@ func LocatorParams(axis *py.Object, tight *py.Object) *py.Object
 //
 //	Objects representing the plotted data.
 //
-//go:linkname Loglog py.loglog
-func Loglog(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Loglog py.matplotlib.pyplot.loglog
+func Loglog(args ...interface{}) *py.Object
 
 // Plot the magnitude spectrum.
 //
@@ -8534,7 +8532,7 @@ func Loglog(__llgo_va_list ...interface{}) *py.Object
 //	Can plot the magnitude spectrum of segments within the signal in a
 //	colormap.
 //
-//go:linkname MagnitudeSpectrum py.magnitude_spectrum
+//go:linkname MagnitudeSpectrum py.matplotlib.pyplot.magnitude_spectrum
 func MagnitudeSpectrum(x *py.Object, Fs *py.Object, Fc *py.Object, window *py.Object, padTo *py.Object, sides *py.Object, scale *py.Object) *py.Object
 
 // Set or retrieve autoscaling margins.
@@ -8589,12 +8587,12 @@ func MagnitudeSpectrum(x *py.Object, Fs *py.Object, Fc *py.Object, window *py.Ob
 // margins to be set, set :attr:`use_sticky_edges` to `False`
 // before calling :meth:`margins`.
 //
-//go:linkname Margins py.margins
-func Margins(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Margins py.matplotlib.pyplot.margins
+func Margins(args ...interface{}) *py.Object
 
 // Remove minor ticks from the Axes.
 //
-//go:linkname MinorticksOff py.minorticks_off
+//go:linkname MinorticksOff py.matplotlib.pyplot.minorticks_off
 func MinorticksOff() *py.Object
 
 // Display minor ticks on the Axes.
@@ -8602,7 +8600,7 @@ func MinorticksOff() *py.Object
 // Displaying minor ticks may reduce performance; you may turn them off
 // using `minorticks_off()` if drawing speed is a problem.
 //
-//go:linkname MinorticksOn py.minorticks_on
+//go:linkname MinorticksOn py.matplotlib.pyplot.minorticks_on
 func MinorticksOn() *py.Object
 
 // Create a pseudocolor plot with a non-regular rectangular grid.
@@ -8823,8 +8821,8 @@ func MinorticksOn() *py.Object
 // *C* with shape (nrows, ncolumns) is plotted with the column number as
 // *X* and the row number as *Y*.
 //
-//go:linkname Pcolor py.pcolor
-func Pcolor(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Pcolor py.matplotlib.pyplot.pcolor
+func Pcolor(args ...interface{}) *py.Object
 
 // Create a pseudocolor plot with a non-regular rectangular grid.
 //
@@ -9079,8 +9077,8 @@ func Pcolor(__llgo_va_list ...interface{}) *py.Object
 // Another difference is the support of Gouraud shading in
 // `~.Axes.pcolormesh`, which is not available with `~.Axes.pcolor`.
 //
-//go:linkname Pcolormesh py.pcolormesh
-func Pcolormesh(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Pcolormesh py.matplotlib.pyplot.pcolormesh
+func Pcolormesh(args ...interface{}) *py.Object
 
 // Plot the phase spectrum.
 //
@@ -9215,7 +9213,7 @@ func Pcolormesh(__llgo_va_list ...interface{}) *py.Object
 //	Can plot the phase spectrum of segments within the signal in a
 //	colormap.
 //
-//go:linkname PhaseSpectrum py.phase_spectrum
+//go:linkname PhaseSpectrum py.matplotlib.pyplot.phase_spectrum
 func PhaseSpectrum(x *py.Object, Fs *py.Object, Fc *py.Object, window *py.Object, padTo *py.Object, sides *py.Object) *py.Object
 
 // Plot a pie chart.
@@ -9355,7 +9353,7 @@ func PhaseSpectrum(x *py.Object, Fs *py.Object, Fc *py.Object, window *py.Object
 // This method sets the aspect ratio of the axis to "equal".
 // The Axes aspect ratio can be controlled with `.Axes.set_aspect`.
 //
-//go:linkname Pie py.pie
+//go:linkname Pie py.matplotlib.pyplot.pie
 func Pie(x *py.Object, explode *py.Object, labels *py.Object, colors *py.Object, autopct *py.Object, pctdistance *py.Object, shadow *py.Object, labeldistance *py.Object, startangle *py.Object, radius *py.Object, counterclock *py.Object, wedgeprops *py.Object, textprops *py.Object, center *py.Object, frame *py.Object, rotatelabels *py.Object) *py.Object
 
 // Plot y versus x as lines and/or markers.
@@ -9646,8 +9644,8 @@ func Pie(x *py.Object, explode *py.Object, labels *py.Object, colors *py.Object,
 // additionally use any  `matplotlib.colors` spec, e.g. full names
 // (“'green'“) or hex strings (“'#008000'“).
 //
-//go:linkname Plot py.plot
-func Plot(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Plot py.matplotlib.pyplot.plot
+func Plot(args ...interface{}) *py.Object
 
 // [*Discouraged*] Plot coercing the axis to treat floats as dates.
 //
@@ -9774,7 +9772,7 @@ func Plot(__llgo_va_list ...interface{}) *py.Object
 // `.AutoDateFormatter` (if the tick formatter is not already set to a
 // `.DateFormatter` instance).
 //
-//go:linkname PlotDate py.plot_date
+//go:linkname PlotDate py.matplotlib.pyplot.plot_date
 func PlotDate(x *py.Object, y *py.Object, fmt *py.Object, tz *py.Object, xdate *py.Object, ydate *py.Object) *py.Object
 
 // Plot the power spectral density.
@@ -9962,7 +9960,7 @@ func PlotDate(x *py.Object, y *py.Object, fmt *py.Object, tz *py.Object, xdate *
 // Bendat & Piersol -- Random Data: Analysis and Measurement Procedures,
 // John Wiley & Sons (1986)
 //
-//go:linkname Psd py.psd
+//go:linkname Psd py.matplotlib.pyplot.psd
 func Psd(x *py.Object, NFFT *py.Object, Fs *py.Object, Fc *py.Object, detrend *py.Object, window *py.Object, noverlap *py.Object, padTo *py.Object, sides *py.Object, scaleByFreq *py.Object, returnLine *py.Object) *py.Object
 
 // Plot a 2D field of arrows.
@@ -10224,8 +10222,8 @@ func Psd(x *py.Object, NFFT *py.Object, Fs *py.Object, Fc *py.Object, detrend *p
 //     nodes (i.e. the ones connecting the head with the shaft) will protrude out
 //     of the head in forward direction so that the arrow head looks broken.
 //
-//go:linkname Quiver py.quiver
-func Quiver(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Quiver py.matplotlib.pyplot.quiver
+func Quiver(args ...interface{}) *py.Object
 
 // Add a key to a quiver plot.
 //
@@ -10296,7 +10294,7 @@ func Quiver(__llgo_va_list ...interface{}) *py.Object
 //	Any additional keyword arguments are used to override vector
 //	properties taken from *Q*.
 //
-//go:linkname Quiverkey py.quiverkey
+//go:linkname Quiverkey py.matplotlib.pyplot.quiverkey
 func Quiverkey(Q *py.Object, X *py.Object, Y *py.Object, U *py.Object, label *py.Object) *py.Object
 
 // A scatter plot of *y* vs. *x* with varying marker size and/or color.
@@ -10454,7 +10452,7 @@ func Quiverkey(Q *py.Object, X *py.Object, Y *py.Object, U *py.Object, label *py
 //     flattened. The exception is *c*, which will be flattened only if its
 //     size matches the size of *x* and *y*.
 //
-//go:linkname Scatter py.scatter
+//go:linkname Scatter py.matplotlib.pyplot.scatter
 func Scatter(x *py.Object, y *py.Object, s *py.Object, c *py.Object, marker *py.Object, cmap *py.Object, norm *py.Object, vmin *py.Object, vmax *py.Object, alpha *py.Object, linewidths *py.Object) *py.Object
 
 // Make a plot with log scaling on the x-axis.
@@ -10498,8 +10496,8 @@ func Scatter(x *py.Object, y *py.Object, s *py.Object, c *py.Object, marker *py.
 //
 //	Objects representing the plotted data.
 //
-//go:linkname Semilogx py.semilogx
-func Semilogx(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Semilogx py.matplotlib.pyplot.semilogx
+func Semilogx(args ...interface{}) *py.Object
 
 // Make a plot with log scaling on the y-axis.
 //
@@ -10542,8 +10540,8 @@ func Semilogx(__llgo_va_list ...interface{}) *py.Object
 //
 //	Objects representing the plotted data.
 //
-//go:linkname Semilogy py.semilogy
-func Semilogy(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Semilogy py.matplotlib.pyplot.semilogy
+func Semilogy(args ...interface{}) *py.Object
 
 // Plot a spectrogram.
 //
@@ -10707,7 +10705,7 @@ func Semilogy(__llgo_va_list ...interface{}) *py.Object
 // The parameters *detrend* and *scale_by_freq* do only apply when *mode*
 // is set to 'psd'.
 //
-//go:linkname Specgram py.specgram
+//go:linkname Specgram py.matplotlib.pyplot.specgram
 func Specgram(x *py.Object, NFFT *py.Object, Fs *py.Object, Fc *py.Object, detrend *py.Object, window *py.Object, noverlap *py.Object, cmap *py.Object, xextent *py.Object, padTo *py.Object, sides *py.Object, scaleByFreq *py.Object, mode *py.Object, scale *py.Object, vmin *py.Object, vmax *py.Object) *py.Object
 
 // Plot the sparsity pattern of a 2D array.
@@ -10834,7 +10832,7 @@ func Specgram(x *py.Object, NFFT *py.Object, Fs *py.Object, Fc *py.Object, detre
 //	ydata: 1D array
 //	zorder: float
 //
-//go:linkname Spy py.spy
+//go:linkname Spy py.matplotlib.pyplot.spy
 func Spy(Z *py.Object, precision *py.Object, marker *py.Object, markersize *py.Object, aspect *py.Object, origin *py.Object) *py.Object
 
 // Draw a stacked area plot.
@@ -10893,8 +10891,8 @@ func Spy(Z *py.Object, precision *py.Object, marker *py.Object, markersize *py.O
 //	A list of `.PolyCollection` instances, one for each element in the
 //	stacked area plot.
 //
-//go:linkname Stackplot py.stackplot
-func Stackplot(x *py.Object, __llgo_va_list ...interface{}) *py.Object
+//go:linkname Stackplot py.matplotlib.pyplot.stackplot
+func Stackplot(x *py.Object, args ...interface{}) *py.Object
 
 // Create a stem plot.
 //
@@ -10987,8 +10985,8 @@ func Stackplot(x *py.Object, __llgo_va_list ...interface{}) *py.Object
 //	`stem <https://www.mathworks.com/help/matlab/ref/stem.html>`_
 //	which inspired this method.
 //
-//go:linkname Stem py.stem
-func Stem(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Stem py.matplotlib.pyplot.stem
+func Stem(args ...interface{}) *py.Object
 
 // Make a step plot.
 //
@@ -11059,8 +11057,8 @@ func Stem(__llgo_va_list ...interface{}) *py.Object
 //
 //	Objects representing the plotted data.
 //
-//go:linkname Step py.step
-func Step(x *py.Object, y *py.Object, __llgo_va_list ...interface{}) *py.Object
+//go:linkname Step py.matplotlib.pyplot.step
+func Step(x *py.Object, y *py.Object, args ...interface{}) *py.Object
 
 // Draw streamlines of a vector flow.
 //
@@ -11162,7 +11160,7 @@ func Step(x *py.Object, y *py.Object, __llgo_va_list ...interface{}) *py.Object
 //	to the colormap, alpha, etc. for both lines and arrows, but these
 //	changes should be backward compatible.
 //
-//go:linkname Streamplot py.streamplot
+//go:linkname Streamplot py.matplotlib.pyplot.streamplot
 func Streamplot(x *py.Object, y *py.Object, u *py.Object, v *py.Object, density *py.Object, linewidth *py.Object, color *py.Object, cmap *py.Object, norm *py.Object, arrowsize *py.Object, arrowstyle *py.Object, minlength *py.Object, transform *py.Object, zorder *py.Object, startPoints *py.Object, maxlength *py.Object, integrationDirection *py.Object, brokenStreamlines *py.Object) *py.Object
 
 // Add a table to an `~.axes.Axes`.
@@ -11276,7 +11274,7 @@ func Streamplot(x *py.Object, y *py.Object, u *py.Object, v *py.Object, density 
 //	visible: bool
 //	zorder: float
 //
-//go:linkname Table py.table
+//go:linkname Table py.matplotlib.pyplot.table
 func Table(cellText *py.Object, cellColours *py.Object, cellLoc *py.Object, colWidths *py.Object, rowLabels *py.Object, rowColours *py.Object, rowLoc *py.Object, colLabels *py.Object, colColours *py.Object, colLoc *py.Object, loc *py.Object, bbox *py.Object, edges *py.Object) *py.Object
 
 // Add text to the Axes.
@@ -11391,7 +11389,7 @@ func Table(cellText *py.Object, cellColours *py.Object, cellLoc *py.Object, colW
 //
 //	>>> text(x, y, s, bbox=dict(facecolor='red', alpha=0.5))
 //
-//go:linkname Text py.text
+//go:linkname Text py.matplotlib.pyplot.text
 func Text(x *py.Object, y *py.Object, s *py.Object, fontdict *py.Object) *py.Object
 
 // Change the appearance of ticks, tick labels, and gridlines.
@@ -11495,7 +11493,7 @@ func Text(x *py.Object, y *py.Object, s *py.Object, fontdict *py.Object) *py.Obj
 // and with dimensions 6 points by 2 points.  Tick labels will
 // also be red.  Gridlines will be red and translucent.
 //
-//go:linkname TickParams py.tick_params
+//go:linkname TickParams py.matplotlib.pyplot.tick_params
 func TickParams(axis *py.Object) *py.Object
 
 // Configure the `.ScalarFormatter` used by default for linear Axes.
@@ -11547,7 +11545,7 @@ func TickParams(axis *py.Object) *py.Object
 //
 //	If the current formatter is not a `.ScalarFormatter`.
 //
-//go:linkname TicklabelFormat py.ticklabel_format
+//go:linkname TicklabelFormat py.matplotlib.pyplot.ticklabel_format
 func TicklabelFormat() *py.Object
 
 // Draw contour lines on an unstructured triangular grid.
@@ -11741,8 +11739,8 @@ func TicklabelFormat() *py.Object
 //	set of linestyles to be used. If this iterable is shorter than the
 //	number of contour levels it will be repeated as necessary.
 //
-//go:linkname Tricontour py.tricontour
-func Tricontour(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Tricontour py.matplotlib.pyplot.tricontour
+func Tricontour(args ...interface{}) *py.Object
 
 // Draw contour regions on an unstructured triangular grid.
 //
@@ -11931,8 +11929,8 @@ func Tricontour(__llgo_va_list ...interface{}) *py.Object
 // except for the lowest interval, which is closed on both sides (i.e. it
 // includes the lowest value).
 //
-//go:linkname Tricontourf py.tricontourf
-func Tricontourf(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Tricontourf py.matplotlib.pyplot.tricontourf
+func Tricontourf(args ...interface{}) *py.Object
 
 // Create a pseudocolor plot of an unstructured triangular grid.
 //
@@ -11994,8 +11992,8 @@ func Tricontourf(__llgo_va_list ...interface{}) *py.Object
 //
 //	All other parameters are the same as for `~.Axes.pcolor`.
 //
-//go:linkname Tripcolor py.tripcolor
-func Tripcolor(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Tripcolor py.matplotlib.pyplot.tripcolor
+func Tripcolor(args ...interface{}) *py.Object
 
 // Draw an unstructured triangular grid as lines and/or markers.
 //
@@ -12034,8 +12032,8 @@ func Tripcolor(__llgo_va_list ...interface{}) *py.Object
 //
 //	The drawn marker nodes.
 //
-//go:linkname Triplot py.triplot
-func Triplot(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Triplot py.matplotlib.pyplot.triplot
+func Triplot(args ...interface{}) *py.Object
 
 // Make a violin plot.
 //
@@ -12135,7 +12133,7 @@ func Triplot(__llgo_va_list ...interface{}) *py.Object
 //	  to identify the quantile values of each of the violin's
 //	  distribution.
 //
-//go:linkname Violinplot py.violinplot
+//go:linkname Violinplot py.matplotlib.pyplot.violinplot
 func Violinplot(dataset *py.Object, positions *py.Object, vert *py.Object, widths *py.Object, showmeans *py.Object, showextrema *py.Object, showmedians *py.Object, quantiles *py.Object, points *py.Object, bwMethod *py.Object) *py.Object
 
 // Plot vertical lines at each *x* from *ymin* to *ymax*.
@@ -12177,7 +12175,7 @@ func Violinplot(dataset *py.Object, positions *py.Object, vert *py.Object, width
 // hlines : horizontal lines
 // axvline : vertical line across the Axes
 //
-//go:linkname Vlines py.vlines
+//go:linkname Vlines py.matplotlib.pyplot.vlines
 func Vlines(x *py.Object, ymin *py.Object, ymax *py.Object, colors *py.Object, linestyles *py.Object, label *py.Object) *py.Object
 
 // Plot the cross correlation between *x* and *y*.
@@ -12269,7 +12267,7 @@ func Vlines(x *py.Object, ymin *py.Object, ymax *py.Object, colors *py.Object, l
 // The cross correlation is performed with `numpy.correlate` with
 // “mode = "full"“.
 //
-//go:linkname Xcorr py.xcorr
+//go:linkname Xcorr py.matplotlib.pyplot.xcorr
 func Xcorr(x *py.Object, y *py.Object, normed *py.Object, detrend *py.Object, usevlines *py.Object, maxlags *py.Object) *py.Object
 
 // Set the current image.
@@ -12278,7 +12276,7 @@ func Xcorr(x *py.Object, y *py.Object, normed *py.Object, detrend *py.Object, us
 // “pyplot.viridis“, and other functions such as `~.pyplot.clim`.  The
 // current image is an attribute of the current Axes.
 //
-//go:linkname Sci py.sci
+//go:linkname Sci py.matplotlib.pyplot.sci
 func Sci(im *py.Object) *py.Object
 
 // Set a title for the Axes.
@@ -12337,7 +12335,7 @@ func Sci(im *py.Object) *py.Object
 //	Other keyword arguments are text properties, see `.Text` for a list
 //	of valid text properties.
 //
-//go:linkname Title py.title
+//go:linkname Title py.matplotlib.pyplot.title
 func Title(label *py.Object, fontdict *py.Object, loc *py.Object, pad *py.Object) *py.Object
 
 // Set the label for the x-axis.
@@ -12368,7 +12366,7 @@ func Title(label *py.Object, fontdict *py.Object, loc *py.Object, pad *py.Object
 // --------
 // text : Documents the properties supported by `.Text`.
 //
-//go:linkname Xlabel py.xlabel
+//go:linkname Xlabel py.matplotlib.pyplot.xlabel
 func Xlabel(xlabel *py.Object, fontdict *py.Object, labelpad *py.Object) *py.Object
 
 // Set the label for the y-axis.
@@ -12399,7 +12397,7 @@ func Xlabel(xlabel *py.Object, fontdict *py.Object, labelpad *py.Object) *py.Obj
 // --------
 // text : Documents the properties supported by `.Text`.
 //
-//go:linkname Ylabel py.ylabel
+//go:linkname Ylabel py.matplotlib.pyplot.ylabel
 func Ylabel(ylabel *py.Object, fontdict *py.Object, labelpad *py.Object) *py.Object
 
 // Set the xaxis' scale.
@@ -12428,7 +12426,7 @@ func Ylabel(ylabel *py.Object, fontdict *py.Object, labelpad *py.Object) *py.Obj
 // `matplotlib.scale.register_scale`. These scales can then also
 // be used here.
 //
-//go:linkname Xscale py.xscale
+//go:linkname Xscale py.matplotlib.pyplot.xscale
 func Xscale(value *py.Object) *py.Object
 
 // Set the yaxis' scale.
@@ -12457,7 +12455,7 @@ func Xscale(value *py.Object) *py.Object
 // `matplotlib.scale.register_scale`. These scales can then also
 // be used here.
 //
-//go:linkname Yscale py.yscale
+//go:linkname Yscale py.matplotlib.pyplot.yscale
 func Yscale(value *py.Object) *py.Object
 
 // Set the colormap to 'autumn'.
@@ -12465,7 +12463,7 @@ func Yscale(value *py.Object) *py.Object
 // This changes the default colormap as well as the colormap of the current
 // image if there is one. See “help(colormaps)“ for more information.
 //
-//go:linkname Autumn py.autumn
+//go:linkname Autumn py.matplotlib.pyplot.autumn
 func Autumn() *py.Object
 
 // Set the colormap to 'bone'.
@@ -12473,7 +12471,7 @@ func Autumn() *py.Object
 // This changes the default colormap as well as the colormap of the current
 // image if there is one. See “help(colormaps)“ for more information.
 //
-//go:linkname Bone py.bone
+//go:linkname Bone py.matplotlib.pyplot.bone
 func Bone() *py.Object
 
 // Set the colormap to 'cool'.
@@ -12481,7 +12479,7 @@ func Bone() *py.Object
 // This changes the default colormap as well as the colormap of the current
 // image if there is one. See “help(colormaps)“ for more information.
 //
-//go:linkname Cool py.cool
+//go:linkname Cool py.matplotlib.pyplot.cool
 func Cool() *py.Object
 
 // Set the colormap to 'copper'.
@@ -12489,7 +12487,7 @@ func Cool() *py.Object
 // This changes the default colormap as well as the colormap of the current
 // image if there is one. See “help(colormaps)“ for more information.
 //
-//go:linkname Copper py.copper
+//go:linkname Copper py.matplotlib.pyplot.copper
 func Copper() *py.Object
 
 // Set the colormap to 'flag'.
@@ -12497,7 +12495,7 @@ func Copper() *py.Object
 // This changes the default colormap as well as the colormap of the current
 // image if there is one. See “help(colormaps)“ for more information.
 //
-//go:linkname Flag py.flag
+//go:linkname Flag py.matplotlib.pyplot.flag
 func Flag() *py.Object
 
 // Set the colormap to 'gray'.
@@ -12505,7 +12503,7 @@ func Flag() *py.Object
 // This changes the default colormap as well as the colormap of the current
 // image if there is one. See “help(colormaps)“ for more information.
 //
-//go:linkname Gray py.gray
+//go:linkname Gray py.matplotlib.pyplot.gray
 func Gray() *py.Object
 
 // Set the colormap to 'hot'.
@@ -12513,7 +12511,7 @@ func Gray() *py.Object
 // This changes the default colormap as well as the colormap of the current
 // image if there is one. See “help(colormaps)“ for more information.
 //
-//go:linkname Hot py.hot
+//go:linkname Hot py.matplotlib.pyplot.hot
 func Hot() *py.Object
 
 // Set the colormap to 'hsv'.
@@ -12521,7 +12519,7 @@ func Hot() *py.Object
 // This changes the default colormap as well as the colormap of the current
 // image if there is one. See “help(colormaps)“ for more information.
 //
-//go:linkname Hsv py.hsv
+//go:linkname Hsv py.matplotlib.pyplot.hsv
 func Hsv() *py.Object
 
 // Set the colormap to 'jet'.
@@ -12529,7 +12527,7 @@ func Hsv() *py.Object
 // This changes the default colormap as well as the colormap of the current
 // image if there is one. See “help(colormaps)“ for more information.
 //
-//go:linkname Jet py.jet
+//go:linkname Jet py.matplotlib.pyplot.jet
 func Jet() *py.Object
 
 // Set the colormap to 'pink'.
@@ -12537,7 +12535,7 @@ func Jet() *py.Object
 // This changes the default colormap as well as the colormap of the current
 // image if there is one. See “help(colormaps)“ for more information.
 //
-//go:linkname Pink py.pink
+//go:linkname Pink py.matplotlib.pyplot.pink
 func Pink() *py.Object
 
 // Set the colormap to 'prism'.
@@ -12545,7 +12543,7 @@ func Pink() *py.Object
 // This changes the default colormap as well as the colormap of the current
 // image if there is one. See “help(colormaps)“ for more information.
 //
-//go:linkname Prism py.prism
+//go:linkname Prism py.matplotlib.pyplot.prism
 func Prism() *py.Object
 
 // Set the colormap to 'spring'.
@@ -12553,7 +12551,7 @@ func Prism() *py.Object
 // This changes the default colormap as well as the colormap of the current
 // image if there is one. See “help(colormaps)“ for more information.
 //
-//go:linkname Spring py.spring
+//go:linkname Spring py.matplotlib.pyplot.spring
 func Spring() *py.Object
 
 // Set the colormap to 'summer'.
@@ -12561,7 +12559,7 @@ func Spring() *py.Object
 // This changes the default colormap as well as the colormap of the current
 // image if there is one. See “help(colormaps)“ for more information.
 //
-//go:linkname Summer py.summer
+//go:linkname Summer py.matplotlib.pyplot.summer
 func Summer() *py.Object
 
 // Set the colormap to 'winter'.
@@ -12569,7 +12567,7 @@ func Summer() *py.Object
 // This changes the default colormap as well as the colormap of the current
 // image if there is one. See “help(colormaps)“ for more information.
 //
-//go:linkname Winter py.winter
+//go:linkname Winter py.matplotlib.pyplot.winter
 func Winter() *py.Object
 
 // Set the colormap to 'magma'.
@@ -12577,7 +12575,7 @@ func Winter() *py.Object
 // This changes the default colormap as well as the colormap of the current
 // image if there is one. See “help(colormaps)“ for more information.
 //
-//go:linkname Magma py.magma
+//go:linkname Magma py.matplotlib.pyplot.magma
 func Magma() *py.Object
 
 // Set the colormap to 'inferno'.
@@ -12585,7 +12583,7 @@ func Magma() *py.Object
 // This changes the default colormap as well as the colormap of the current
 // image if there is one. See “help(colormaps)“ for more information.
 //
-//go:linkname Inferno py.inferno
+//go:linkname Inferno py.matplotlib.pyplot.inferno
 func Inferno() *py.Object
 
 // Set the colormap to 'plasma'.
@@ -12593,7 +12591,7 @@ func Inferno() *py.Object
 // This changes the default colormap as well as the colormap of the current
 // image if there is one. See “help(colormaps)“ for more information.
 //
-//go:linkname Plasma py.plasma
+//go:linkname Plasma py.matplotlib.pyplot.plasma
 func Plasma() *py.Object
 
 // Set the colormap to 'viridis'.
@@ -12601,7 +12599,7 @@ func Plasma() *py.Object
 // This changes the default colormap as well as the colormap of the current
 // image if there is one. See “help(colormaps)“ for more information.
 //
-//go:linkname Viridis py.viridis
+//go:linkname Viridis py.matplotlib.pyplot.viridis
 func Viridis() *py.Object
 
 // Set the colormap to 'nipy_spectral'.
@@ -12609,5 +12607,5 @@ func Viridis() *py.Object
 // This changes the default colormap as well as the colormap of the current
 // image if there is one. See “help(colormaps)“ for more information.
 //
-//go:linkname NipySpectral py.nipy_spectral
+//go:linkname NipySpectral py.matplotlib.pyplot.nipy_spectral
 func NipySpectral() *py.Object

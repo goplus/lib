@@ -1,3 +1,5 @@
+//go:build llgo
+
 #include <stdlib.h>
 #include <stdarg.h>
 #include <stdio.h>

@@ -6,8 +6,6 @@ import (
 	"github.com/goplus/lib/py"
 )
 
-const LLGoPackage = "py.os"
-
 // Perform a stat system call on the given path.
 //
 //	path
@@ -31,7 +29,7 @@ const LLGoPackage = "py.os"
 //
 //	an open file descriptor.
 //
-//go:linkname Stat py.stat
+//go:linkname Stat py.os.stat
 func Stat(path *py.Object) *py.Object
 
 // Use the real uid/gid to test for access to a path.
@@ -63,7 +61,7 @@ func Stat(path *py.Object) *py.Object
 //	routine can be used in a suid/sgid environment to test if the invoking user
 //	has the specified access to the path.
 //
-//go:linkname Access py.access
+//go:linkname Access py.os.access
 func Access(path *py.Object, mode *py.Object) *py.Object
 
 // Return the name of the terminal device connected to 'fd'.
@@ -71,7 +69,7 @@ func Access(path *py.Object, mode *py.Object) *py.Object
 //	fd
 //	  Integer file descriptor handle.
 //
-//go:linkname Ttyname py.ttyname
+//go:linkname Ttyname py.os.ttyname
 func Ttyname(fd *py.Object) *py.Object
 
 // Change the current working directory to the specified path.
@@ -81,7 +79,7 @@ func Ttyname(fd *py.Object) *py.Object
 //
 //	If this functionality is unavailable, using it raises an exception.
 //
-//go:linkname Chdir py.chdir
+//go:linkname Chdir py.os.chdir
 func Chdir(path *py.Object) *py.Object
 
 // Set file flags.
@@ -94,7 +92,7 @@ func Chdir(path *py.Object) *py.Object
 // follow_symlinks may not be implemented on your platform.  If it is
 // unavailable, using it will raise a NotImplementedError.
 //
-//go:linkname Chflags py.chflags
+//go:linkname Chflags py.os.chflags
 func Chflags(path *py.Object, flags *py.Object, followSymlinks *py.Object) *py.Object
 
 // Change the access permissions of a file.
@@ -125,7 +123,7 @@ func Chflags(path *py.Object, flags *py.Object, followSymlinks *py.Object) *py.O
 //
 //	If they are unavailable, using them will raise a NotImplementedError.
 //
-//go:linkname Chmod py.chmod
+//go:linkname Chmod py.os.chmod
 func Chmod(path *py.Object, mode *py.Object) *py.Object
 
 // Change the access permissions of the file given by file descriptor fd.
@@ -140,7 +138,7 @@ func Chmod(path *py.Object, mode *py.Object) *py.Object
 //
 // Equivalent to os.chmod(fd, mode).
 //
-//go:linkname Fchmod py.fchmod
+//go:linkname Fchmod py.os.fchmod
 func Fchmod(fd *py.Object, mode *py.Object) *py.Object
 
 // Change the access permissions of a file, without following symbolic links.
@@ -148,7 +146,7 @@ func Fchmod(fd *py.Object, mode *py.Object) *py.Object
 // If path is a symlink, this affects the link itself rather than the target.
 // Equivalent to chmod(path, mode, follow_symlinks=False)."
 //
-//go:linkname Lchmod py.lchmod
+//go:linkname Lchmod py.os.lchmod
 func Lchmod(path *py.Object, mode *py.Object) *py.Object
 
 // Change the owner and group id of path to the numeric uid and gid.\
@@ -186,14 +184,14 @@ func Lchmod(path *py.Object, mode *py.Object) *py.Object
 //
 //	If they are unavailable, using them will raise a NotImplementedError.
 //
-//go:linkname Chown py.chown
+//go:linkname Chown py.os.chown
 func Chown(path *py.Object, uid *py.Object, gid *py.Object) *py.Object
 
 // Change the owner and group id of the file specified by file descriptor.
 //
 // Equivalent to os.chown(fd, uid, gid).
 //
-//go:linkname Fchown py.fchown
+//go:linkname Fchown py.os.fchown
 func Fchown(fd *py.Object, uid *py.Object, gid *py.Object) *py.Object
 
 // Change the owner and group id of path to the numeric uid and gid.
@@ -201,7 +199,7 @@ func Fchown(fd *py.Object, uid *py.Object, gid *py.Object) *py.Object
 // This function will not follow symbolic links.
 // Equivalent to os.chown(path, uid, gid, follow_symlinks=False).
 //
-//go:linkname Lchown py.lchown
+//go:linkname Lchown py.os.lchown
 func Lchown(path *py.Object, uid *py.Object, gid *py.Object) *py.Object
 
 // Set file flags.
@@ -209,27 +207,27 @@ func Lchown(path *py.Object, uid *py.Object, gid *py.Object) *py.Object
 // This function will not follow symbolic links.
 // Equivalent to chflags(path, flags, follow_symlinks=False).
 //
-//go:linkname Lchflags py.lchflags
+//go:linkname Lchflags py.os.lchflags
 func Lchflags(path *py.Object, flags *py.Object) *py.Object
 
 // Change root directory to path.
 //
-//go:linkname Chroot py.chroot
+//go:linkname Chroot py.os.chroot
 func Chroot(path *py.Object) *py.Object
 
 // Return the name of the controlling terminal for this process.
 //
-//go:linkname Ctermid py.ctermid
+//go:linkname Ctermid py.os.ctermid
 func Ctermid() *py.Object
 
 // Return a unicode string representing the current working directory.
 //
-//go:linkname Getcwd py.getcwd
+//go:linkname Getcwd py.os.getcwd
 func Getcwd() *py.Object
 
 // Return a bytes string representing the current working directory.
 //
-//go:linkname Getcwdb py.getcwdb
+//go:linkname Getcwdb py.os.getcwdb
 func Getcwdb() *py.Object
 
 // Create a hard link to a file.
@@ -249,7 +247,7 @@ func Getcwdb() *py.Object
 //	platform.  If they are unavailable, using them will raise a
 //	NotImplementedError.
 //
-//go:linkname Link py.link
+//go:linkname Link py.os.link
 func Link(src *py.Object, dst *py.Object) *py.Object
 
 // Return a list containing the names of the files in the directory.
@@ -268,7 +266,7 @@ func Link(src *py.Object, dst *py.Object) *py.Object
 // The list is in arbitrary order.  It does not include the special
 // entries '.' and '..' even if they are present in the directory.
 //
-//go:linkname Listdir py.listdir
+//go:linkname Listdir py.os.listdir
 func Listdir(path *py.Object) *py.Object
 
 // Perform a stat system call on the given path, without following symbolic links.
@@ -276,7 +274,7 @@ func Listdir(path *py.Object) *py.Object
 // Like stat(), but do not follow symbolic links.
 // Equivalent to stat(path, follow_symlinks=False).
 //
-//go:linkname Lstat py.lstat
+//go:linkname Lstat py.os.lstat
 func Lstat(path *py.Object) *py.Object
 
 // Create a directory.
@@ -292,22 +290,22 @@ func Lstat(path *py.Object) *py.Object
 // The mode argument is ignored on Windows. Where it is used, the current umask
 // value is first masked out.
 //
-//go:linkname Mkdir py.mkdir
+//go:linkname Mkdir py.os.mkdir
 func Mkdir(path *py.Object, mode *py.Object) *py.Object
 
 // Add increment to the priority of process and return the new priority.
 //
-//go:linkname Nice py.nice
+//go:linkname Nice py.os.nice
 func Nice(increment *py.Object) *py.Object
 
 // Return program scheduling priority.
 //
-//go:linkname Getpriority py.getpriority
+//go:linkname Getpriority py.os.getpriority
 func Getpriority(which *py.Object, who *py.Object) *py.Object
 
 // Set program scheduling priority.
 //
-//go:linkname Setpriority py.setpriority
+//go:linkname Setpriority py.os.setpriority
 func Setpriority(which *py.Object, who *py.Object, priority *py.Object) *py.Object
 
 // Remove a directory.
@@ -320,7 +318,7 @@ func Setpriority(which *py.Object, who *py.Object, priority *py.Object) *py.Obje
 //
 //	If it is unavailable, using it will raise a NotImplementedError.
 //
-//go:linkname Rmdir py.rmdir
+//go:linkname Rmdir py.os.rmdir
 func Rmdir(path *py.Object) *py.Object
 
 // Create a symbolic link pointing to src named dst.
@@ -339,17 +337,17 @@ func Rmdir(path *py.Object) *py.Object
 //
 //	If it is unavailable, using it will raise a NotImplementedError.
 //
-//go:linkname Symlink py.symlink
+//go:linkname Symlink py.os.symlink
 func Symlink(src *py.Object, dst *py.Object, targetIsDirectory *py.Object) *py.Object
 
 // Execute the command in a subshell.
 //
-//go:linkname System py.system
+//go:linkname System py.os.system
 func System(command *py.Object) *py.Object
 
 // Set the current numeric umask and return the previous umask.
 //
-//go:linkname Umask py.umask
+//go:linkname Umask py.os.umask
 func Umask(mask *py.Object) *py.Object
 
 // Return an object identifying the current operating system.
@@ -358,7 +356,7 @@ func Umask(mask *py.Object) *py.Object
 //
 //	(sysname, nodename, release, version, machine)
 //
-//go:linkname Uname py.uname
+//go:linkname Uname py.os.uname
 func Uname() *py.Object
 
 // Remove a file (same as remove()).
@@ -371,7 +369,7 @@ func Uname() *py.Object
 //
 //	If it is unavailable, using it will raise a NotImplementedError.
 //
-//go:linkname Unlink py.unlink
+//go:linkname Unlink py.os.unlink
 func Unlink(path *py.Object) *py.Object
 
 // Remove a file (same as unlink()).
@@ -384,7 +382,7 @@ func Unlink(path *py.Object) *py.Object
 //
 //	If it is unavailable, using it will raise a NotImplementedError.
 //
-//go:linkname Remove py.remove
+//go:linkname Remove py.os.remove
 func Remove(path *py.Object) *py.Object
 
 // Return a collection containing process timing information.
@@ -395,7 +393,7 @@ func Remove(path *py.Object) *py.Object
 //
 // All fields are floating point numbers.
 //
-//go:linkname Times py.times
+//go:linkname Times py.os.times
 func Times() *py.Object
 
 // Execute an executable path with arguments, replacing current process.
@@ -405,7 +403,7 @@ func Times() *py.Object
 //	argv
 //	  Tuple or list of strings.
 //
-//go:linkname Execv py.execv
+//go:linkname Execv py.os.execv
 func Execv(path *py.Object, argv *py.Object) *py.Object
 
 // Execute an executable path with arguments, replacing current process.
@@ -417,24 +415,24 @@ func Execv(path *py.Object, argv *py.Object) *py.Object
 //	env
 //	  Dictionary of strings mapping to strings.
 //
-//go:linkname Execve py.execve
+//go:linkname Execve py.os.execve
 func Execve(path *py.Object, argv *py.Object, env *py.Object) *py.Object
 
 // Fork a child process.
 //
 // Return 0 to child process and PID of child to parent process.
 //
-//go:linkname Fork py.fork
+//go:linkname Fork py.os.fork
 func Fork() *py.Object
 
 // Get the minimum scheduling priority for policy.
 //
-//go:linkname SchedGetPriorityMin py.sched_get_priority_min
+//go:linkname SchedGetPriorityMin py.os.sched_get_priority_min
 func SchedGetPriorityMin(policy *py.Object) *py.Object
 
 // Voluntarily relinquish the CPU.
 //
-//go:linkname SchedYield py.sched_yield
+//go:linkname SchedYield py.os.sched_yield
 func SchedYield() *py.Object
 
 // Open a pseudo-terminal.
@@ -442,7 +440,7 @@ func SchedYield() *py.Object
 // Return a tuple of (master_fd, slave_fd) containing open file descriptors
 // for both the master and slave ends.
 //
-//go:linkname Openpty py.openpty
+//go:linkname Openpty py.os.openpty
 func Openpty() *py.Object
 
 // Prepare the tty of which fd is a file descriptor for a new login session.
@@ -451,7 +449,7 @@ func Openpty() *py.Object
 // controlling tty, the stdin, the stdout, and the stderr of the
 // calling process; close fd.
 //
-//go:linkname LoginTty py.login_tty
+//go:linkname LoginTty py.os.login_tty
 func LoginTty(fd *py.Object) *py.Object
 
 // Fork a new process with a new pseudo-terminal as controlling tty.
@@ -461,22 +459,22 @@ func LoginTty(fd *py.Object) *py.Object
 // and pid of child to the parent process.
 // To both, return fd of newly opened pseudo-terminal.
 //
-//go:linkname Forkpty py.forkpty
+//go:linkname Forkpty py.os.forkpty
 func Forkpty() *py.Object
 
 // Return the current process's effective group id.
 //
-//go:linkname Getegid py.getegid
+//go:linkname Getegid py.os.getegid
 func Getegid() *py.Object
 
 // Return the current process's effective user id.
 //
-//go:linkname Geteuid py.geteuid
+//go:linkname Geteuid py.os.geteuid
 func Geteuid() *py.Object
 
 // Return the current process's group id.
 //
-//go:linkname Getgid py.getgid
+//go:linkname Getgid py.os.getgid
 func Getgid() *py.Object
 
 // Returns a list of groups to which a user belongs.
@@ -486,22 +484,22 @@ func Getgid() *py.Object
 //	group
 //	  base group id of the user
 //
-//go:linkname Getgrouplist py.getgrouplist
+//go:linkname Getgrouplist py.os.getgrouplist
 func Getgrouplist(user *py.Object, group *py.Object) *py.Object
 
 // Return list of supplemental group IDs for the process.
 //
-//go:linkname Getgroups py.getgroups
+//go:linkname Getgroups py.os.getgroups
 func Getgroups() *py.Object
 
 // Return the current process id.
 //
-//go:linkname Getpid py.getpid
+//go:linkname Getpid py.os.getpid
 func Getpid() *py.Object
 
 // Return the current process group id.
 //
-//go:linkname Getpgrp py.getpgrp
+//go:linkname Getpgrp py.os.getpgrp
 func Getpgrp() *py.Object
 
 // Return the parent's process id.
@@ -509,62 +507,62 @@ func Getpgrp() *py.Object
 // If the parent process has already exited, Windows machines will still
 // return its id; others systems will return the id of the 'init' process (1).
 //
-//go:linkname Getppid py.getppid
+//go:linkname Getppid py.os.getppid
 func Getppid() *py.Object
 
 // Return the current process's user id.
 //
-//go:linkname Getuid py.getuid
+//go:linkname Getuid py.os.getuid
 func Getuid() *py.Object
 
 // Return the actual login name.
 //
-//go:linkname Getlogin py.getlogin
+//go:linkname Getlogin py.os.getlogin
 func Getlogin() *py.Object
 
 // Kill a process with a signal.
 //
-//go:linkname Kill py.kill
+//go:linkname Kill py.os.kill
 func Kill(pid *py.Object, signal *py.Object) *py.Object
 
 // Kill a process group with a signal.
 //
-//go:linkname Killpg py.killpg
+//go:linkname Killpg py.os.killpg
 func Killpg(pgid *py.Object, signal *py.Object) *py.Object
 
 // Set the current process's user id.
 //
-//go:linkname Setuid py.setuid
+//go:linkname Setuid py.os.setuid
 func Setuid(uid *py.Object) *py.Object
 
 // Set the current process's effective user id.
 //
-//go:linkname Seteuid py.seteuid
+//go:linkname Seteuid py.os.seteuid
 func Seteuid(euid *py.Object) *py.Object
 
 // Set the current process's real and effective user ids.
 //
-//go:linkname Setreuid py.setreuid
+//go:linkname Setreuid py.os.setreuid
 func Setreuid(ruid *py.Object, euid *py.Object) *py.Object
 
 // Set the current process's group id.
 //
-//go:linkname Setgid py.setgid
+//go:linkname Setgid py.os.setgid
 func Setgid(gid *py.Object) *py.Object
 
 // Set the current process's effective group id.
 //
-//go:linkname Setegid py.setegid
+//go:linkname Setegid py.os.setegid
 func Setegid(egid *py.Object) *py.Object
 
 // Set the current process's real and effective group ids.
 //
-//go:linkname Setregid py.setregid
+//go:linkname Setregid py.os.setregid
 func Setregid(rgid *py.Object, egid *py.Object) *py.Object
 
 // Set the groups of the current process to list.
 //
-//go:linkname Setgroups py.setgroups
+//go:linkname Setgroups py.os.setgroups
 func Setgroups(groups *py.Object) *py.Object
 
 // Initialize the group access list.
@@ -573,17 +571,17 @@ func Setgroups(groups *py.Object) *py.Object
 // the groups of which the specified username is a member, plus the specified
 // group id.
 //
-//go:linkname Initgroups py.initgroups
+//go:linkname Initgroups py.os.initgroups
 func Initgroups(username *py.Object, gid *py.Object) *py.Object
 
 // Call the system call getpgid(), and return the result.
 //
-//go:linkname Getpgid py.getpgid
+//go:linkname Getpgid py.os.getpgid
 func Getpgid(pid *py.Object) *py.Object
 
 // Make the current process the leader of its process group.
 //
-//go:linkname Setpgrp py.setpgrp
+//go:linkname Setpgrp py.os.setpgrp
 func Setpgrp() *py.Object
 
 // Wait for completion of a child process.
@@ -592,7 +590,7 @@ func Setpgrp() *py.Object
 //
 //	(pid, status)
 //
-//go:linkname Wait py.wait
+//go:linkname Wait py.os.wait
 func Wait() *py.Object
 
 // Wait for completion of a child process.
@@ -601,7 +599,7 @@ func Wait() *py.Object
 //
 //	(pid, status, rusage)
 //
-//go:linkname Wait3 py.wait3
+//go:linkname Wait3 py.os.wait3
 func Wait3(options *py.Object) *py.Object
 
 // Wait for completion of a specific child process.
@@ -610,7 +608,7 @@ func Wait3(options *py.Object) *py.Object
 //
 //	(pid, status, rusage)
 //
-//go:linkname Wait4 py.wait4
+//go:linkname Wait4 py.os.wait4
 func Wait4(pid *py.Object, options *py.Object) *py.Object
 
 // Wait for completion of a given child process.
@@ -621,32 +619,32 @@ func Wait4(pid *py.Object, options *py.Object) *py.Object
 //
 // The options argument is ignored on Windows.
 //
-//go:linkname Waitpid py.waitpid
+//go:linkname Waitpid py.os.waitpid
 func Waitpid(pid *py.Object, options *py.Object) *py.Object
 
 // Call the system call getsid(pid) and return the result.
 //
-//go:linkname Getsid py.getsid
+//go:linkname Getsid py.os.getsid
 func Getsid(pid *py.Object) *py.Object
 
 // Call the system call setsid().
 //
-//go:linkname Setsid py.setsid
+//go:linkname Setsid py.os.setsid
 func Setsid() *py.Object
 
 // Call the system call setpgid(pid, pgrp).
 //
-//go:linkname Setpgid py.setpgid
+//go:linkname Setpgid py.os.setpgid
 func Setpgid(pid *py.Object, pgrp *py.Object) *py.Object
 
 // Return the process group associated with the terminal specified by fd.
 //
-//go:linkname Tcgetpgrp py.tcgetpgrp
+//go:linkname Tcgetpgrp py.os.tcgetpgrp
 func Tcgetpgrp(fd *py.Object) *py.Object
 
 // Set the process group associated with the terminal specified by fd.
 //
-//go:linkname Tcsetpgrp py.tcsetpgrp
+//go:linkname Tcsetpgrp py.os.tcsetpgrp
 func Tcsetpgrp(fd *py.Object, pgid *py.Object) *py.Object
 
 // Open a file for low level IO.  Returns a file descriptor (integer).
@@ -659,17 +657,17 @@ func Tcsetpgrp(fd *py.Object, pgid *py.Object) *py.Object
 //
 //	If it is unavailable, using it will raise a NotImplementedError.
 //
-//go:linkname Open py.open
+//go:linkname Open py.os.open
 func Open(path *py.Object, flags *py.Object, mode *py.Object) *py.Object
 
 // Close a file descriptor.
 //
-//go:linkname Close py.close
+//go:linkname Close py.os.close
 func Close(fd *py.Object) *py.Object
 
 // Closes all file descriptors in [fd_low, fd_high), ignoring errors.
 //
-//go:linkname Closerange py.closerange
+//go:linkname Closerange py.os.closerange
 func Closerange(fdLow *py.Object, fdHigh *py.Object) *py.Object
 
 // Return a string describing the encoding of a terminal's file descriptor.
@@ -677,17 +675,17 @@ func Closerange(fdLow *py.Object, fdHigh *py.Object) *py.Object
 // The file descriptor must be attached to a terminal.
 // If the device is not a terminal, return None.
 //
-//go:linkname DeviceEncoding py.device_encoding
+//go:linkname DeviceEncoding py.os.device_encoding
 func DeviceEncoding(fd *py.Object) *py.Object
 
 // Return a duplicate of a file descriptor.
 //
-//go:linkname Dup py.dup
+//go:linkname Dup py.os.dup
 func Dup(fd *py.Object) *py.Object
 
 // Duplicate file descriptor.
 //
-//go:linkname Dup2 py.dup2
+//go:linkname Dup2 py.os.dup2
 func Dup2(fd *py.Object, fd2 *py.Object, inheritable *py.Object) *py.Object
 
 // Apply, test or remove a POSIX lock on an open file descriptor.
@@ -699,7 +697,7 @@ func Dup2(fd *py.Object, fd2 *py.Object, inheritable *py.Object) *py.Object
 //	length
 //	  The number of bytes to lock, starting at the current position.
 //
-//go:linkname Lockf py.lockf
+//go:linkname Lockf py.os.lockf
 func Lockf(fd *py.Object, command *py.Object, length *py.Object) *py.Object
 
 // Set the position of a file descriptor.  Return the new position.
@@ -716,12 +714,12 @@ func Lockf(fd *py.Object, command *py.Object, length *py.Object) *py.Object
 //
 // The return value is the number of bytes relative to the beginning of the file.
 //
-//go:linkname Lseek py.lseek
+//go:linkname Lseek py.os.lseek
 func Lseek(fd *py.Object, position *py.Object, whence *py.Object) *py.Object
 
 // Read from a file descriptor.  Returns a bytes object.
 //
-//go:linkname Read py.read
+//go:linkname Read py.os.read
 func Read(fd *py.Object, length *py.Object) *py.Object
 
 // Read from a file descriptor fd into an iterable of buffers.
@@ -734,7 +732,7 @@ func Read(fd *py.Object, length *py.Object) *py.Object
 // readv returns the total number of bytes read,
 // which may be less than the total capacity of all the buffers.
 //
-//go:linkname Readv py.readv
+//go:linkname Readv py.os.readv
 func Readv(fd *py.Object, buffers *py.Object) *py.Object
 
 // Read a number of bytes from a file descriptor starting at a particular offset.
@@ -742,7 +740,7 @@ func Readv(fd *py.Object, buffers *py.Object) *py.Object
 // Read length bytes from file descriptor fd, starting at offset bytes from
 // the beginning of the file.  The file offset remains unchanged.
 //
-//go:linkname Pread py.pread
+//go:linkname Pread py.os.pread
 func Pread(fd *py.Object, length *py.Object, offset *py.Object) *py.Object
 
 // Reads from a file descriptor into a number of mutable bytes-like objects.
@@ -761,12 +759,12 @@ func Pread(fd *py.Object, length *py.Object, offset *py.Object) *py.Object
 //
 // Using non-zero flags requires Linux 4.6 or newer.
 //
-//go:linkname Preadv py.preadv
+//go:linkname Preadv py.os.preadv
 func Preadv(fd *py.Object, buffers *py.Object, offset *py.Object, flags *py.Object) *py.Object
 
 // Write a bytes object to a file descriptor.
 //
-//go:linkname Write py.write
+//go:linkname Write py.os.write
 func Write(fd *py.Object, data *py.Object) *py.Object
 
 // Iterate over buffers, and write the contents of each to a file descriptor.
@@ -774,7 +772,7 @@ func Write(fd *py.Object, data *py.Object) *py.Object
 // Returns the total number of bytes written.
 // buffers must be a sequence of bytes-like objects.
 //
-//go:linkname Writev py.writev
+//go:linkname Writev py.os.writev
 func Writev(fd *py.Object, buffers *py.Object) *py.Object
 
 // Write bytes to a file descriptor starting at a particular offset.
@@ -783,7 +781,7 @@ func Writev(fd *py.Object, buffers *py.Object) *py.Object
 // the file.  Returns the number of bytes writte.  Does not change the
 // current file offset.
 //
-//go:linkname Pwrite py.pwrite
+//go:linkname Pwrite py.os.pwrite
 func Pwrite(fd *py.Object, buffer *py.Object, offset *py.Object) *py.Object
 
 // Writes the contents of bytes-like objects to a file descriptor at a given offset.
@@ -803,12 +801,12 @@ func Pwrite(fd *py.Object, buffer *py.Object, offset *py.Object) *py.Object
 //
 // Using non-zero flags requires Linux 4.7 or newer.
 //
-//go:linkname Pwritev py.pwritev
+//go:linkname Pwritev py.os.pwritev
 func Pwritev(fd *py.Object, buffers *py.Object, offset *py.Object, flags *py.Object) *py.Object
 
 // Copy count bytes from file descriptor in_fd to file descriptor out_fd.
 //
-//go:linkname Sendfile py.sendfile
+//go:linkname Sendfile py.os.sendfile
 func Sendfile(outFd *py.Object, inFd *py.Object, offset *py.Object, count *py.Object, headers *py.Object, trailers *py.Object, flags *py.Object) *py.Object
 
 // Perform a stat system call on the given file descriptor.
@@ -816,7 +814,7 @@ func Sendfile(outFd *py.Object, inFd *py.Object, offset *py.Object, count *py.Ob
 // Like stat(), but for an open file descriptor.
 // Equivalent to os.stat(fd).
 //
-//go:linkname Fstat py.fstat
+//go:linkname Fstat py.os.fstat
 func Fstat(fd *py.Object) *py.Object
 
 // Return True if the fd is connected to a terminal.
@@ -824,7 +822,7 @@ func Fstat(fd *py.Object) *py.Object
 // Return True if the file descriptor is an open file descriptor
 // connected to the slave end of a terminal.
 //
-//go:linkname Isatty py.isatty
+//go:linkname Isatty py.os.isatty
 func Isatty(fd *py.Object) *py.Object
 
 // Create a pipe.
@@ -833,7 +831,7 @@ func Isatty(fd *py.Object) *py.Object
 //
 //	(read_fd, write_fd)
 //
-//go:linkname Pipe py.pipe
+//go:linkname Pipe py.os.pipe
 func Pipe() *py.Object
 
 // Create a "fifo" (a POSIX named pipe).
@@ -846,7 +844,7 @@ func Pipe() *py.Object
 //
 //	If it is unavailable, using it will raise a NotImplementedError.
 //
-//go:linkname Mkfifo py.mkfifo
+//go:linkname Mkfifo py.os.mkfifo
 func Mkfifo(path *py.Object, mode *py.Object) *py.Object
 
 // Create a node in the file system.
@@ -866,27 +864,27 @@ func Mkfifo(path *py.Object, mode *py.Object) *py.Object
 //
 //	If it is unavailable, using it will raise a NotImplementedError.
 //
-//go:linkname Mknod py.mknod
+//go:linkname Mknod py.os.mknod
 func Mknod(path *py.Object, mode *py.Object, device *py.Object) *py.Object
 
 // Extracts a device major number from a raw device number.
 //
-//go:linkname Major py.major
+//go:linkname Major py.os.major
 func Major(device *py.Object) *py.Object
 
 // Extracts a device minor number from a raw device number.
 //
-//go:linkname Minor py.minor
+//go:linkname Minor py.os.minor
 func Minor(device *py.Object) *py.Object
 
 // Composes a raw device number from the major and minor device numbers.
 //
-//go:linkname Makedev py.makedev
+//go:linkname Makedev py.os.makedev
 func Makedev(major *py.Object, minor *py.Object) *py.Object
 
 // Truncate a file, specified by file descriptor, to a specific length.
 //
-//go:linkname Ftruncate py.ftruncate
+//go:linkname Ftruncate py.os.ftruncate
 func Ftruncate(fd *py.Object, length *py.Object) *py.Object
 
 // Truncate a file, specified by path, to a specific length.
@@ -895,22 +893,22 @@ func Ftruncate(fd *py.Object, length *py.Object) *py.Object
 //
 //	If this functionality is unavailable, using it raises an exception.
 //
-//go:linkname Truncate py.truncate
+//go:linkname Truncate py.os.truncate
 func Truncate(path *py.Object, length *py.Object) *py.Object
 
 // Change or add an environment variable.
 //
-//go:linkname Putenv py.putenv
+//go:linkname Putenv py.os.putenv
 func Putenv(name *py.Object, value *py.Object) *py.Object
 
 // Delete an environment variable.
 //
-//go:linkname Unsetenv py.unsetenv
+//go:linkname Unsetenv py.os.unsetenv
 func Unsetenv(name *py.Object) *py.Object
 
 // Translate an error code to a message string.
 //
-//go:linkname Strerror py.strerror
+//go:linkname Strerror py.os.strerror
 func Strerror(code *py.Object) *py.Object
 
 // Change to the directory of the given file descriptor.
@@ -918,22 +916,22 @@ func Strerror(code *py.Object) *py.Object
 // fd must be opened on a directory, not a file.
 // Equivalent to os.chdir(fd).
 //
-//go:linkname Fchdir py.fchdir
+//go:linkname Fchdir py.os.fchdir
 func Fchdir(fd *py.Object) *py.Object
 
 // Force write of fd to disk.
 //
-//go:linkname Fsync py.fsync
+//go:linkname Fsync py.os.fsync
 func Fsync(fd *py.Object) *py.Object
 
 // Force write of everything to disk.
 //
-//go:linkname Sync py.sync
+//go:linkname Sync py.os.sync
 func Sync() *py.Object
 
 // Return True if the process returning status was dumped to a core file.
 //
-//go:linkname WCOREDUMP py.WCOREDUMP
+//go:linkname WCOREDUMP py.os.WCOREDUMP
 func WCOREDUMP(status *py.Object) *py.Object
 
 // Return True if a particular process was continued from a job control stop.
@@ -941,44 +939,44 @@ func WCOREDUMP(status *py.Object) *py.Object
 // Return True if the process returning status was continued from a
 // job control stop.
 //
-//go:linkname WIFCONTINUED py.WIFCONTINUED
+//go:linkname WIFCONTINUED py.os.WIFCONTINUED
 func WIFCONTINUED(status *py.Object) *py.Object
 
 // Return True if the process returning status was stopped.
 //
-//go:linkname WIFSTOPPED py.WIFSTOPPED
+//go:linkname WIFSTOPPED py.os.WIFSTOPPED
 func WIFSTOPPED(status *py.Object) *py.Object
 
 // Return True if the process returning status was terminated by a signal.
 //
-//go:linkname WIFSIGNALED py.WIFSIGNALED
+//go:linkname WIFSIGNALED py.os.WIFSIGNALED
 func WIFSIGNALED(status *py.Object) *py.Object
 
 // Return True if the process returning status exited via the exit() system call.
 //
-//go:linkname WIFEXITED py.WIFEXITED
+//go:linkname WIFEXITED py.os.WIFEXITED
 func WIFEXITED(status *py.Object) *py.Object
 
 // Return the process return code from status.
 //
-//go:linkname WEXITSTATUS py.WEXITSTATUS
+//go:linkname WEXITSTATUS py.os.WEXITSTATUS
 func WEXITSTATUS(status *py.Object) *py.Object
 
 // Return the signal that terminated the process that provided the status value.
 //
-//go:linkname WTERMSIG py.WTERMSIG
+//go:linkname WTERMSIG py.os.WTERMSIG
 func WTERMSIG(status *py.Object) *py.Object
 
 // Return the signal that stopped the process that provided the status value.
 //
-//go:linkname WSTOPSIG py.WSTOPSIG
+//go:linkname WSTOPSIG py.os.WSTOPSIG
 func WSTOPSIG(status *py.Object) *py.Object
 
 // Perform an fstatvfs system call on the given fd.
 //
 // Equivalent to statvfs(fd).
 //
-//go:linkname Fstatvfs py.fstatvfs
+//go:linkname Fstatvfs py.os.fstatvfs
 func Fstatvfs(fd *py.Object) *py.Object
 
 // Perform a statvfs system call on the given path.
@@ -988,24 +986,24 @@ func Fstatvfs(fd *py.Object) *py.Object
 //
 //	If this functionality is unavailable, using it raises an exception.
 //
-//go:linkname Statvfs py.statvfs
+//go:linkname Statvfs py.os.statvfs
 func Statvfs(path *py.Object) *py.Object
 
 // Return a string-valued system configuration variable.
 //
-//go:linkname Confstr py.confstr
+//go:linkname Confstr py.os.confstr
 func Confstr(name *py.Object) *py.Object
 
 // Return an integer-valued system configuration variable.
 //
-//go:linkname Sysconf py.sysconf
+//go:linkname Sysconf py.os.sysconf
 func Sysconf(name *py.Object) *py.Object
 
 // Return the configuration limit name for the file descriptor fd.
 //
 // If there is no limit, return -1.
 //
-//go:linkname Fpathconf py.fpathconf
+//go:linkname Fpathconf py.os.fpathconf
 func Fpathconf(fd *py.Object, name *py.Object) *py.Object
 
 // Return the configuration limit name for the file or directory path.
@@ -1015,7 +1013,7 @@ func Fpathconf(fd *py.Object, name *py.Object) *py.Object
 //
 //	If this functionality is unavailable, using it raises an exception.
 //
-//go:linkname Pathconf py.pathconf
+//go:linkname Pathconf py.os.pathconf
 func Pathconf(path *py.Object, name *py.Object) *py.Object
 
 // Abort the interpreter immediately.
@@ -1023,7 +1021,7 @@ func Pathconf(path *py.Object, name *py.Object) *py.Object
 // This function 'dumps core' or otherwise fails in the hardest way possible
 // on the hosting operating system.  This function never returns.
 //
-//go:linkname Abort py.abort
+//go:linkname Abort py.os.abort
 func Abort() *py.Object
 
 // Return average recent system load information.
@@ -1032,12 +1030,12 @@ func Abort() *py.Object
 // the last 1, 5, and 15 minutes as a tuple of three floats.
 // Raises OSError if the load average was unobtainable.
 //
-//go:linkname Getloadavg py.getloadavg
+//go:linkname Getloadavg py.os.getloadavg
 func Getloadavg() *py.Object
 
 // Return a bytes object containing random bytes suitable for cryptographic use.
 //
-//go:linkname Urandom py.urandom
+//go:linkname Urandom py.os.urandom
 func Urandom(size *py.Object) *py.Object
 
 // Return the number of CPUs in the system; return None if indeterminable.
@@ -1046,24 +1044,24 @@ func Urandom(size *py.Object) *py.Object
 // use.  The number of usable CPUs can be obtained with
 // “len(os.sched_getaffinity(0))“
 //
-//go:linkname CpuCount py.cpu_count
+//go:linkname CpuCount py.os.cpu_count
 func CpuCount() *py.Object
 
 // Get the close-on-exe flag of the specified file descriptor.
 //
-//go:linkname GetInheritable py.get_inheritable
+//go:linkname GetInheritable py.os.get_inheritable
 func GetInheritable(fd *py.Object) *py.Object
 
 // Set the inheritable flag of the specified file descriptor.
 //
-//go:linkname SetInheritable py.set_inheritable
+//go:linkname SetInheritable py.os.set_inheritable
 func SetInheritable(fd *py.Object, inheritable *py.Object) *py.Object
 
 // Get the blocking mode of the file descriptor.
 //
 // Return False if the O_NONBLOCK flag is set, True if the flag is cleared.
 //
-//go:linkname GetBlocking py.get_blocking
+//go:linkname GetBlocking py.os.get_blocking
 func GetBlocking(fd *py.Object) *py.Object
 
 // Set the blocking mode of the specified file descriptor.
@@ -1071,7 +1069,7 @@ func GetBlocking(fd *py.Object) *py.Object
 // Set the O_NONBLOCK flag if blocking is False,
 // clear the O_NONBLOCK flag otherwise.
 //
-//go:linkname SetBlocking py.set_blocking
+//go:linkname SetBlocking py.os.set_blocking
 func SetBlocking(fd *py.Object, blocking *py.Object) *py.Object
 
 // Return an iterator of DirEntry objects for given path.
@@ -1082,7 +1080,7 @@ func SetBlocking(fd *py.Object, blocking *py.Object) *py.Object
 //
 // If path is None, uses the path='.'.
 //
-//go:linkname Scandir py.scandir
+//go:linkname Scandir py.os.scandir
 func Scandir(path *py.Object) *py.Object
 
 // Return the file system path representation of the object.
@@ -1091,7 +1089,7 @@ func Scandir(path *py.Object) *py.Object
 // object defines __fspath__(), then return the result of that method. All other
 // types raise a TypeError.
 //
-//go:linkname Fspath py.fspath
+//go:linkname Fspath py.os.fspath
 func Fspath(path *py.Object) *py.Object
 
 // Convert a wait status to an exit code.
@@ -1108,7 +1106,7 @@ func Fspath(path *py.Object) *py.Object
 // WUNTRACED option, the caller must first check if WIFSTOPPED(status) is true.
 // This function must not be called if WIFSTOPPED(status) is true.
 //
-//go:linkname WaitstatusToExitcode py.waitstatus_to_exitcode
+//go:linkname WaitstatusToExitcode py.os.waitstatus_to_exitcode
 func WaitstatusToExitcode(status *py.Object) *py.Object
 
 // makedirs(name [, mode=0o777][, exist_ok=False])
@@ -1119,7 +1117,7 @@ func WaitstatusToExitcode(status *py.Object) *py.Object
 //	exists, raise an OSError if exist_ok is False. Otherwise no exception is
 //	raised.  This is recursive.
 //
-//go:linkname Makedirs py.makedirs
+//go:linkname Makedirs py.os.makedirs
 func Makedirs(name *py.Object, mode *py.Object, existOk *py.Object) *py.Object
 
 // removedirs(name)
@@ -1131,7 +1129,7 @@ func Makedirs(name *py.Object, mode *py.Object, existOk *py.Object) *py.Object
 //	consumed or an error occurs.  Errors during this latter phase are
 //	ignored -- they generally mean that a directory was not empty.
 //
-//go:linkname Removedirs py.removedirs
+//go:linkname Removedirs py.os.removedirs
 func Removedirs(name *py.Object) *py.Object
 
 // renames(old, new)
@@ -1147,7 +1145,7 @@ func Removedirs(name *py.Object) *py.Object
 //	if you lack permissions needed to unlink the leaf directory or
 //	file.
 //
-//go:linkname Renames py.renames
+//go:linkname Renames py.os.renames
 func Renames(old *py.Object, new *py.Object) *py.Object
 
 // Directory tree generator.
@@ -1208,7 +1206,7 @@ func Renames(old *py.Object, new *py.Object) *py.Object
 //	    if 'CVS' in dirs:
 //	        dirs.remove('CVS')  # don't visit CVS directories
 //
-//go:linkname Walk py.walk
+//go:linkname Walk py.os.walk
 func Walk(top *py.Object, topdown *py.Object, onerror *py.Object, followlinks *py.Object) *py.Object
 
 // Directory tree generator.
@@ -1243,7 +1241,7 @@ func Walk(top *py.Object, topdown *py.Object, onerror *py.Object, followlinks *p
 //	    if 'CVS' in dirs:
 //	        dirs.remove('CVS')  # don't visit CVS directories
 //
-//go:linkname Fwalk py.fwalk
+//go:linkname Fwalk py.os.fwalk
 func Fwalk(top *py.Object, topdown *py.Object, onerror *py.Object) *py.Object
 
 // execl(file, *args)
@@ -1251,24 +1249,24 @@ func Fwalk(top *py.Object, topdown *py.Object, onerror *py.Object) *py.Object
 //	Execute the executable file with argument list args, replacing the
 //	current process.
 //
-//go:linkname Execl py.execl
-func Execl(file *py.Object, __llgo_va_list ...interface{}) *py.Object
+//go:linkname Execl py.os.execl
+func Execl(file *py.Object, args ...interface{}) *py.Object
 
 // execle(file, *args, env)
 //
 //	Execute the executable file with argument list args and
 //	environment env, replacing the current process.
 //
-//go:linkname Execle py.execle
-func Execle(file *py.Object, __llgo_va_list ...interface{}) *py.Object
+//go:linkname Execle py.os.execle
+func Execle(file *py.Object, args ...interface{}) *py.Object
 
 // execlp(file, *args)
 //
 //	Execute the executable file (which is searched for along $PATH)
 //	with argument list args, replacing the current process.
 //
-//go:linkname Execlp py.execlp
-func Execlp(file *py.Object, __llgo_va_list ...interface{}) *py.Object
+//go:linkname Execlp py.os.execlp
+func Execlp(file *py.Object, args ...interface{}) *py.Object
 
 // execlpe(file, *args, env)
 //
@@ -1276,8 +1274,8 @@ func Execlp(file *py.Object, __llgo_va_list ...interface{}) *py.Object
 //	with argument list args and environment env, replacing the current
 //	process.
 //
-//go:linkname Execlpe py.execlpe
-func Execlpe(file *py.Object, __llgo_va_list ...interface{}) *py.Object
+//go:linkname Execlpe py.os.execlpe
+func Execlpe(file *py.Object, args ...interface{}) *py.Object
 
 // execvp(file, args)
 //
@@ -1285,7 +1283,7 @@ func Execlpe(file *py.Object, __llgo_va_list ...interface{}) *py.Object
 //	with argument list args, replacing the current process.
 //	args may be a list or tuple of strings.
 //
-//go:linkname Execvp py.execvp
+//go:linkname Execvp py.os.execvp
 func Execvp(file *py.Object, args *py.Object) *py.Object
 
 // execvpe(file, args, env)
@@ -1295,7 +1293,7 @@ func Execvp(file *py.Object, args *py.Object) *py.Object
 //	current process.
 //	args may be a list or tuple of strings.
 //
-//go:linkname Execvpe py.execvpe
+//go:linkname Execvpe py.os.execvpe
 func Execvpe(file *py.Object, args *py.Object, env *py.Object) *py.Object
 
 // Returns the sequence of directories that will be searched for the
@@ -1305,7 +1303,7 @@ func Execvpe(file *py.Object, args *py.Object, env *py.Object) *py.Object
 //	*env* must be an environment variable dict or None.  If *env* is None,
 //	os.environ will be used.
 //
-//go:linkname GetExecPath py.get_exec_path
+//go:linkname GetExecPath py.os.get_exec_path
 func GetExecPath(env *py.Object) *py.Object
 
 // Get an environment variable, return None if it doesn't exist.
@@ -1313,7 +1311,7 @@ func GetExecPath(env *py.Object) *py.Object
 //	The optional second argument can specify an alternate default.
 //	key, default and the result are str.
 //
-//go:linkname Getenv py.getenv
+//go:linkname Getenv py.os.getenv
 func Getenv(key *py.Object, default_ *py.Object) *py.Object
 
 // Get an environment variable, return None if it doesn't exist.
@@ -1321,7 +1319,7 @@ func Getenv(key *py.Object, default_ *py.Object) *py.Object
 //	The optional second argument can specify an alternate default.
 //	key, default and the result are bytes.
 //
-//go:linkname Getenvb py.getenvb
+//go:linkname Getenvb py.os.getenvb
 func Getenvb(key *py.Object, default_ *py.Object) *py.Object
 
 // Encode filename (an os.PathLike, bytes, or str) to the filesystem
@@ -1330,7 +1328,7 @@ func Getenvb(key *py.Object, default_ *py.Object) *py.Object
 //	On Windows, use 'strict' error handler if the file system encoding is
 //	'mbcs' (which is the default encoding).
 //
-//go:linkname Fsencode py.fsencode
+//go:linkname Fsencode py.os.fsencode
 func Fsencode(filename *py.Object) *py.Object
 
 // Decode filename (an os.PathLike, bytes, or str) from the filesystem
@@ -1339,7 +1337,7 @@ func Fsencode(filename *py.Object) *py.Object
 //	Windows, use 'strict' error handler if the file system encoding is
 //	'mbcs' (which is the default encoding).
 //
-//go:linkname Fsdecode py.fsdecode
+//go:linkname Fsdecode py.os.fsdecode
 func Fsdecode(filename *py.Object) *py.Object
 
 // spawnv(mode, file, args) -> integer
@@ -1349,7 +1347,7 @@ func Fsdecode(filename *py.Object) *py.Object
 // If mode == P_WAIT return the process's exit code if it exits normally;
 // otherwise return -SIG, where SIG is the signal that killed it.
 //
-//go:linkname Spawnv py.spawnv
+//go:linkname Spawnv py.os.spawnv
 func Spawnv(mode *py.Object, file *py.Object, args *py.Object) *py.Object
 
 // spawnve(mode, file, args, env) -> integer
@@ -1360,7 +1358,7 @@ func Spawnv(mode *py.Object, file *py.Object, args *py.Object) *py.Object
 // If mode == P_WAIT return the process's exit code if it exits normally;
 // otherwise return -SIG, where SIG is the signal that killed it.
 //
-//go:linkname Spawnve py.spawnve
+//go:linkname Spawnve py.os.spawnve
 func Spawnve(mode *py.Object, file *py.Object, args *py.Object, env *py.Object) *py.Object
 
 // spawnvp(mode, file, args) -> integer
@@ -1371,7 +1369,7 @@ func Spawnve(mode *py.Object, file *py.Object, args *py.Object, env *py.Object) 
 // If mode == P_WAIT return the process's exit code if it exits normally;
 // otherwise return -SIG, where SIG is the signal that killed it.
 //
-//go:linkname Spawnvp py.spawnvp
+//go:linkname Spawnvp py.os.spawnvp
 func Spawnvp(mode *py.Object, file *py.Object, args *py.Object) *py.Object
 
 // spawnvpe(mode, file, args, env) -> integer
@@ -1382,7 +1380,7 @@ func Spawnvp(mode *py.Object, file *py.Object, args *py.Object) *py.Object
 // If mode == P_WAIT return the process's exit code if it exits normally;
 // otherwise return -SIG, where SIG is the signal that killed it.
 //
-//go:linkname Spawnvpe py.spawnvpe
+//go:linkname Spawnvpe py.os.spawnvpe
 func Spawnvpe(mode *py.Object, file *py.Object, args *py.Object, env *py.Object) *py.Object
 
 // spawnl(mode, file, *args) -> integer
@@ -1392,8 +1390,8 @@ func Spawnvpe(mode *py.Object, file *py.Object, args *py.Object, env *py.Object)
 // If mode == P_WAIT return the process's exit code if it exits normally;
 // otherwise return -SIG, where SIG is the signal that killed it.
 //
-//go:linkname Spawnl py.spawnl
-func Spawnl(mode *py.Object, file *py.Object, __llgo_va_list ...interface{}) *py.Object
+//go:linkname Spawnl py.os.spawnl
+func Spawnl(mode *py.Object, file *py.Object, args ...interface{}) *py.Object
 
 // spawnle(mode, file, *args, env) -> integer
 //
@@ -1403,8 +1401,8 @@ func Spawnl(mode *py.Object, file *py.Object, __llgo_va_list ...interface{}) *py
 // If mode == P_WAIT return the process's exit code if it exits normally;
 // otherwise return -SIG, where SIG is the signal that killed it.
 //
-//go:linkname Spawnle py.spawnle
-func Spawnle(mode *py.Object, file *py.Object, __llgo_va_list ...interface{}) *py.Object
+//go:linkname Spawnle py.os.spawnle
+func Spawnle(mode *py.Object, file *py.Object, args ...interface{}) *py.Object
 
 // spawnlp(mode, file, *args) -> integer
 //
@@ -1414,8 +1412,8 @@ func Spawnle(mode *py.Object, file *py.Object, __llgo_va_list ...interface{}) *p
 // If mode == P_WAIT return the process's exit code if it exits normally;
 // otherwise return -SIG, where SIG is the signal that killed it.
 //
-//go:linkname Spawnlp py.spawnlp
-func Spawnlp(mode *py.Object, file *py.Object, __llgo_va_list ...interface{}) *py.Object
+//go:linkname Spawnlp py.os.spawnlp
+func Spawnlp(mode *py.Object, file *py.Object, args ...interface{}) *py.Object
 
 // spawnlpe(mode, file, *args, env) -> integer
 //
@@ -1425,5 +1423,5 @@ func Spawnlp(mode *py.Object, file *py.Object, __llgo_va_list ...interface{}) *p
 // If mode == P_WAIT return the process's exit code if it exits normally;
 // otherwise return -SIG, where SIG is the signal that killed it.
 //
-//go:linkname Spawnlpe py.spawnlpe
-func Spawnlpe(mode *py.Object, file *py.Object, __llgo_va_list ...interface{}) *py.Object
+//go:linkname Spawnlpe py.os.spawnlpe
+func Spawnlpe(mode *py.Object, file *py.Object, args ...interface{}) *py.Object

@@ -5,16 +5,10 @@ import (
 
 	"github.com/goplus/lib/c"
 )
-import "C"
-
-const (
-	LLGoPackage = "link"
-)
 
 //llgo:cdecl
 type SignalHandler func(c.Int)
 
-//llgo:cdecl
 type sigactiont struct {
 	handler SignalHandler
 	tramp   unsafe.Pointer

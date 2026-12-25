@@ -6,14 +6,12 @@ import (
 	"github.com/goplus/lib/py"
 )
 
-const LLGoPackage = "py.torch"
-
 // SymInt-aware utility for logical negation.
 //
 //	Args:
 //	    a (SymBool or bool): Object to negate
 //
-//go:linkname SymNot py.sym_not
+//go:linkname SymNot py.torch.sym_not
 func SymNot(a *py.Object) *py.Object
 
 // SymInt-aware utility for float casting.
@@ -21,7 +19,7 @@ func SymNot(a *py.Object) *py.Object
 //	Args:
 //	    a (SymInt, SymFloat, or object): Object to cast
 //
-//go:linkname SymFloat py.sym_float
+//go:linkname SymFloat py.torch.sym_float
 func SymFloat(a *py.Object) *py.Object
 
 // SymInt-aware utility for int casting.
@@ -29,17 +27,17 @@ func SymFloat(a *py.Object) *py.Object
 //	Args:
 //	    a (SymInt, SymFloat, or object): Object to cast
 //
-//go:linkname SymInt py.sym_int
+//go:linkname SymInt py.torch.sym_int
 func SymInt(a *py.Object) *py.Object
 
 // SymInt-aware utility for max().
 //
-//go:linkname SymMax py.sym_max
+//go:linkname SymMax py.torch.sym_max
 func SymMax(a *py.Object, b *py.Object) *py.Object
 
 // SymInt-aware utility for max().
 //
-//go:linkname SymMin py.sym_min
+//go:linkname SymMin py.torch.sym_min
 func SymMin(a *py.Object, b *py.Object) *py.Object
 
 // Returns True if `obj` is a PyTorch tensor.
@@ -57,7 +55,7 @@ func SymMin(a *py.Object, b *py.Object) *py.Object
 //	    >>> torch.is_tensor(x)
 //	    True
 //
-//go:linkname IsTensor py.is_tensor
+//go:linkname IsTensor py.torch.is_tensor
 func IsTensor(obj *py.Object) *py.Object
 
 // Returns True if `obj` is a PyTorch storage object.
@@ -65,7 +63,7 @@ func IsTensor(obj *py.Object) *py.Object
 //	Args:
 //	    obj (Object): Object to test
 //
-//go:linkname IsStorage py.is_storage
+//go:linkname IsStorage py.torch.is_storage
 func IsStorage(obj *py.Object) *py.Object
 
 // Sets the default “torch.Tensor“ to be allocated on “device“.  This
@@ -109,7 +107,7 @@ func IsStorage(obj *py.Object) *py.Object
 //	    >>> torch.tensor([1.2, 3]).device
 //	    device(type='cuda', index=1)
 //
-//go:linkname SetDefaultDevice py.set_default_device
+//go:linkname SetDefaultDevice py.torch.set_default_device
 func SetDefaultDevice(device *py.Object) *py.Object
 
 // Sets the default “torch.Tensor“ type to floating point tensor type
@@ -131,7 +129,7 @@ func SetDefaultDevice(device *py.Object) *py.Object
 //	    >>> torch.tensor([1.2, 3]).dtype    # a new floating point tensor
 //	    torch.float64
 //
-//go:linkname SetDefaultTensorType py.set_default_tensor_type
+//go:linkname SetDefaultTensorType py.torch.set_default_tensor_type
 func SetDefaultTensorType(t *py.Object) *py.Object
 
 // Sets the default floating point dtype to :attr:`d`. Supports torch.float32
@@ -176,7 +174,7 @@ func SetDefaultTensorType(t *py.Object) *py.Object
 //	>>> torch.tensor([1.2, 3j]).dtype   # a new complex tensor
 //	torch.complex128
 //
-//go:linkname SetDefaultDtype py.set_default_dtype
+//go:linkname SetDefaultDtype py.torch.set_default_dtype
 func SetDefaultDtype(d *py.Object) *py.Object
 
 // Sets whether PyTorch operations must use "deterministic"
@@ -314,14 +312,14 @@ func SetDefaultDtype(d *py.Object) *py.Object
 //	    ...
 //	    RuntimeError: avg_pool3d_backward_cuda does not have a deterministic implementation...
 //
-//go:linkname UseDeterministicAlgorithms py.use_deterministic_algorithms
+//go:linkname UseDeterministicAlgorithms py.torch.use_deterministic_algorithms
 func UseDeterministicAlgorithms(mode *py.Object) *py.Object
 
 // Returns True if the global deterministic flag is turned on. Refer to
 //
 //	:func:`torch.use_deterministic_algorithms` documentation for more details.
 //
-//go:linkname AreDeterministicAlgorithmsEnabled py.are_deterministic_algorithms_enabled
+//go:linkname AreDeterministicAlgorithmsEnabled py.torch.are_deterministic_algorithms_enabled
 func AreDeterministicAlgorithmsEnabled() *py.Object
 
 // Returns True if the global deterministic flag is set to warn only.
@@ -329,7 +327,7 @@ func AreDeterministicAlgorithmsEnabled() *py.Object
 //	Refer to :func:`torch.use_deterministic_algorithms` documentation for more
 //	details.
 //
-//go:linkname IsDeterministicAlgorithmsWarnOnlyEnabled py.is_deterministic_algorithms_warn_only_enabled
+//go:linkname IsDeterministicAlgorithmsWarnOnlyEnabled py.torch.is_deterministic_algorithms_warn_only_enabled
 func IsDeterministicAlgorithmsWarnOnlyEnabled() *py.Object
 
 // Sets the debug mode for deterministic operations.
@@ -344,7 +342,7 @@ func IsDeterministicAlgorithmsWarnOnlyEnabled() *py.Object
 //	        nondeterministic operations. If "error" or 2, error on
 //	        nondeterministic operations.
 //
-//go:linkname SetDeterministicDebugMode py.set_deterministic_debug_mode
+//go:linkname SetDeterministicDebugMode py.torch.set_deterministic_debug_mode
 func SetDeterministicDebugMode(debugMode *py.Object) *py.Object
 
 // Returns the current value of the debug mode for deterministic
@@ -352,14 +350,14 @@ func SetDeterministicDebugMode(debugMode *py.Object) *py.Object
 //	operations. Refer to :func:`torch.set_deterministic_debug_mode`
 //	documentation for more details.
 //
-//go:linkname GetDeterministicDebugMode py.get_deterministic_debug_mode
+//go:linkname GetDeterministicDebugMode py.torch.get_deterministic_debug_mode
 func GetDeterministicDebugMode() *py.Object
 
 // Returns the current value of float32 matrix multiplication precision. Refer to
 //
 //	:func:`torch.set_float32_matmul_precision` documentation for more details.
 //
-//go:linkname GetFloat32MatmulPrecision py.get_float32_matmul_precision
+//go:linkname GetFloat32MatmulPrecision py.torch.get_float32_matmul_precision
 func GetFloat32MatmulPrecision() *py.Object
 
 // Sets the internal precision of float32 matrix multiplications.
@@ -423,7 +421,7 @@ func GetFloat32MatmulPrecision() *py.Object
 //	Args:
 //	    precision(str): can be set to "highest" (default), "high", or "medium" (see above).
 //
-//go:linkname SetFloat32MatmulPrecision py.set_float32_matmul_precision
+//go:linkname SetFloat32MatmulPrecision py.torch.set_float32_matmul_precision
 func SetFloat32MatmulPrecision(precision *py.Object) *py.Object
 
 // When this flag is False (default) then some PyTorch warnings may only
@@ -436,14 +434,14 @@ func SetFloat32MatmulPrecision(precision *py.Object) *py.Object
 //	    b (:class:`bool`): If True, force warnings to always be emitted
 //	                       If False, set to the default behaviour
 //
-//go:linkname SetWarnAlways py.set_warn_always
+//go:linkname SetWarnAlways py.torch.set_warn_always
 func SetWarnAlways(b *py.Object) *py.Object
 
 // Returns True if the global warn_always flag is turned on. Refer to
 //
 //	:func:`torch.set_warn_always` documentation for more details.
 //
-//go:linkname IsWarnAlwaysEnabled py.is_warn_always_enabled
+//go:linkname IsWarnAlwaysEnabled py.torch.is_warn_always_enabled
 func IsWarnAlwaysEnabled() *py.Object
 
 // Sets the random number generator state.
@@ -454,12 +452,12 @@ func IsWarnAlwaysEnabled() *py.Object
 //	Args:
 //	    new_state (torch.ByteTensor): The desired state
 //
-//go:linkname SetRngState py.set_rng_state
+//go:linkname SetRngState py.torch.set_rng_state
 func SetRngState(newState *py.Object) *py.Object
 
 // Returns the random number generator state as a `torch.ByteTensor`.
 //
-//go:linkname GetRngState py.get_rng_state
+//go:linkname GetRngState py.torch.get_rng_state
 func GetRngState() *py.Object
 
 // Sets the seed for generating random numbers. Returns a
@@ -472,21 +470,21 @@ func GetRngState() *py.Object
 //	        is raised. Negative inputs are remapped to positive values with the formula
 //	        `0xffff_ffff_ffff_ffff + seed`.
 //
-//go:linkname ManualSeed py.manual_seed
+//go:linkname ManualSeed py.torch.manual_seed
 func ManualSeed(seed *py.Object) *py.Object
 
 // Returns the initial seed for generating random numbers as a
 //
 //	Python `long`.
 //
-//go:linkname InitialSeed py.initial_seed
+//go:linkname InitialSeed py.torch.initial_seed
 func InitialSeed() *py.Object
 
 // Sets the seed for generating random numbers to a non-deterministic
 //
 //	random number. Returns a 64 bit number used to seed the RNG.
 //
-//go:linkname Seed py.seed
+//go:linkname Seed py.torch.seed
 func Seed() *py.Object
 
 // save(obj, f, pickle_module=pickle, pickle_protocol=DEFAULT_PROTOCOL, _use_new_zipfile_serialization=True)
@@ -524,7 +522,7 @@ func Seed() *py.Object
 //	    >>> buffer = io.BytesIO()
 //	    >>> torch.save(x, buffer)
 //
-//go:linkname Save py.save
+//go:linkname Save py.torch.save
 func Save(obj *py.Object, f *py.Object, pickleModule *py.Object, pickleProtocol *py.Object, UseNewZipfileSerialization *py.Object, DisableByteorderRecord *py.Object) *py.Object
 
 // load(f, map_location=None, pickle_module=pickle, *, weights_only=False, mmap=None, **pickle_load_args)
@@ -619,7 +617,7 @@ func Save(obj *py.Object, f *py.Object, pickleModule *py.Object, pickleProtocol 
 //	    # Loading from a module setting weights_only=False, warning this can be unsafe
 //	    >>> torch.load('module.pt', encoding='ascii', weights_only=False)
 //
-//go:linkname Load py.load
+//go:linkname Load py.torch.load
 func Load(f *py.Object, mapLocation *py.Object, pickleModule *py.Object) *py.Object
 
 // Set options for printing. Items shamelessly taken from NumPy
@@ -658,7 +656,7 @@ func Load(f *py.Object, mapLocation *py.Object, pickleModule *py.Object) *py.Obj
 //	    >>> torch.arange(10)
 //	    tensor([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
 //
-//go:linkname SetPrintoptions py.set_printoptions
+//go:linkname SetPrintoptions py.torch.set_printoptions
 func SetPrintoptions(precision *py.Object, threshold *py.Object, edgeitems *py.Object, linewidth *py.Object, profile *py.Object, sciMode *py.Object) *py.Object
 
 // Returns a 1-dimensional view of each input tensor with zero dimensions.
@@ -689,8 +687,8 @@ func SetPrintoptions(precision *py.Object, threshold *py.Object, edgeitems *py.O
 //	>>> torch.atleast_1d((x, y))
 //	(tensor([0.5000]), tensor([1.]))
 //
-//go:linkname Atleast1d py.atleast_1d
-func Atleast1d(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Atleast1d py.torch.atleast_1d
+func Atleast1d(args ...interface{}) *py.Object
 
 // Returns a 2-dimensional view of each input tensor with zero dimensions.
 // Input tensors with two or more dimensions are returned as-is.
@@ -722,8 +720,8 @@ func Atleast1d(__llgo_va_list ...interface{}) *py.Object
 //	>>> torch.atleast_2d((x, y))
 //	(tensor([[0.5000]]), tensor([[1.]]))
 //
-//go:linkname Atleast2d py.atleast_2d
-func Atleast2d(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Atleast2d py.torch.atleast_2d
+func Atleast2d(args ...interface{}) *py.Object
 
 // Returns a 3-dimensional view of each input tensor with zero dimensions.
 // Input tensors with three or more dimensions are returned as-is.
@@ -763,8 +761,8 @@ func Atleast2d(__llgo_va_list ...interface{}) *py.Object
 //	>>> torch.atleast_3d((x, y))
 //	(tensor([[[0.5000]]]), tensor([[[1.]]]))
 //
-//go:linkname Atleast3d py.atleast_3d
-func Atleast3d(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Atleast3d py.torch.atleast_3d
+func Atleast3d(args ...interface{}) *py.Object
 
 // Create a block diagonal matrix from provided tensors.
 //
@@ -795,8 +793,8 @@ func Atleast3d(__llgo_va_list ...interface{}) *py.Object
 //	            [0, 0, 0, 0, 0, 0, 0, 0, 0, 5],
 //	            [0, 0, 0, 0, 0, 0, 0, 0, 0, 6]])
 //
-//go:linkname BlockDiag py.block_diag
-func BlockDiag(__llgo_va_list ...interface{}) *py.Object
+//go:linkname BlockDiag py.torch.block_diag
+func BlockDiag(args ...interface{}) *py.Object
 
 // broadcast_tensors(*tensors) -> List of Tensors
 //
@@ -823,8 +821,8 @@ func BlockDiag(__llgo_va_list ...interface{}) *py.Object
 //	    tensor([[0, 1, 2],
 //	            [0, 1, 2]])
 //
-//go:linkname BroadcastTensors py.broadcast_tensors
-func BroadcastTensors(__llgo_va_list ...interface{}) *py.Object
+//go:linkname BroadcastTensors py.torch.broadcast_tensors
+func BroadcastTensors(args ...interface{}) *py.Object
 
 // Do cartesian product of the given sequence of tensors. The behavior is similar to
 //
@@ -855,8 +853,8 @@ func BroadcastTensors(__llgo_va_list ...interface{}) *py.Object
 //	            [3, 4],
 //	            [3, 5]])
 //
-//go:linkname CartesianProd py.cartesian_prod
-func CartesianProd(__llgo_va_list ...interface{}) *py.Object
+//go:linkname CartesianProd py.torch.cartesian_prod
+func CartesianProd(args ...interface{}) *py.Object
 
 // Computes batched the p-norm distance between each pair of the two collections of row vectors.
 //
@@ -898,7 +896,7 @@ func CartesianProd(__llgo_va_list ...interface{}) *py.Object
 //	            [2.7138, 3.8322],
 //	            [2.2830, 0.3791]])
 //
-//go:linkname Cdist py.cdist
+//go:linkname Cdist py.torch.cdist
 func Cdist(x1 *py.Object, x2 *py.Object, p *py.Object, computeMode *py.Object) *py.Object
 
 // Returns the matrix product of the :math:`N` 2-D tensors. This product is efficiently computed
@@ -938,8 +936,8 @@ func Cdist(x1 *py.Object, x2 *py.Object, p *py.Object, computeMode *py.Object) *
 //
 //	.. _`[CLRS]`: https://mitpress.mit.edu/books/introduction-algorithms-third-edition
 //
-//go:linkname ChainMatmul py.chain_matmul
-func ChainMatmul(__llgo_va_list ...interface{}) *py.Object
+//go:linkname ChainMatmul py.torch.chain_matmul
+func ChainMatmul(args ...interface{}) *py.Object
 
 // einsum(equation, *operands) -> Tensor
 //
@@ -1078,8 +1076,8 @@ func ChainMatmul(__llgo_va_list ...interface{}) *py.Object
 //	    tensor([[-0.3430, -5.2405,  0.4494],
 //	            [ 0.3311,  5.5201, -3.0356]])
 //
-//go:linkname Einsum py.einsum
-func Einsum(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Einsum py.torch.einsum
+func Einsum(args ...interface{}) *py.Object
 
 // Creates grids of coordinates specified by the 1D inputs in `attr`:tensors.
 //
@@ -1173,8 +1171,8 @@ func Einsum(__llgo_va_list ...interface{}) *py.Object
 //	.. image:: ../_static/img/meshgrid.png
 //	    :width: 512
 //
-//go:linkname Meshgrid py.meshgrid
-func Meshgrid(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Meshgrid py.torch.meshgrid
+func Meshgrid(args ...interface{}) *py.Object
 
 // Returns the matrix norm or vector norm of a given tensor.
 //
@@ -1268,7 +1266,7 @@ func Meshgrid(__llgo_va_list ...interface{}) *py.Object
 //	    >>> torch.norm(d[0, :, :]), torch.norm(d[1, :, :])
 //	    (tensor(3.7417), tensor(11.2250))
 //
-//go:linkname Norm py.norm
+//go:linkname Norm py.torch.norm
 func Norm(input *py.Object, p *py.Object, dim *py.Object, keepdim *py.Object, out *py.Object, dtype *py.Object) *py.Object
 
 // Splits the tensor into chunks. Each chunk is a view of the original tensor.
@@ -1310,7 +1308,7 @@ func Norm(input *py.Object, p *py.Object, dim *py.Object, keepdim *py.Object, ou
 //	             [6, 7],
 //	             [8, 9]]))
 //
-//go:linkname Split py.split
+//go:linkname Split py.torch.split
 func Split(tensor *py.Object, splitSizeOrSections *py.Object, dim *py.Object) *py.Object
 
 // Short-time Fourier transform (STFT).
@@ -1444,7 +1442,7 @@ func Split(tensor *py.Object, splitSizeOrSections *py.Object, dim *py.Object) *p
 //	       - `C?` is an optional length-2 dimension of real and imaginary
 //	         components, present when `return_complex=False`.
 //
-//go:linkname Stft py.stft
+//go:linkname Stft py.torch.stft
 func Stft(input *py.Object, nFft *py.Object, hopLength *py.Object, winLength *py.Object, window *py.Object, center *py.Object, padMode *py.Object, normalized *py.Object, onesided *py.Object, returnComplex *py.Object) *py.Object
 
 // Returns a contraction of a and b over multiple dimensions.
@@ -1497,7 +1495,7 @@ func Stft(input *py.Object, nFft *py.Object, hopLength *py.Object, winLength *py
 //	            [  1.5513, -14.4737,  -6.5113],
 //	            [ -0.2850,   4.2573,  -3.5997]])
 //
-//go:linkname Tensordot py.tensordot
+//go:linkname Tensordot py.torch.tensordot
 func Tensordot(a *py.Object, b *py.Object, dims *py.Object, out *py.Object) *py.Object
 
 // Eliminates all but the first element from every consecutive group of equivalent elements.
@@ -1549,8 +1547,8 @@ func Tensordot(a *py.Object, b *py.Object, dims *py.Object, out *py.Object) *py.
 //	    >>> counts
 //	    tensor([2, 2, 1, 2, 1])
 //
-//go:linkname UniqueConsecutive py.unique_consecutive
-func UniqueConsecutive(__llgo_va_list ...interface{}) *py.Object
+//go:linkname UniqueConsecutive py.torch.unique_consecutive
+func UniqueConsecutive(args ...interface{}) *py.Object
 
 // broadcast_shapes(*shapes) -> Size
 //
@@ -1576,8 +1574,8 @@ func UniqueConsecutive(__llgo_va_list ...interface{}) *py.Object
 //	Raises:
 //	    RuntimeError: If shapes are incompatible.
 //
-//go:linkname BroadcastShapes py.broadcast_shapes
-func BroadcastShapes(__llgo_va_list ...interface{}) *py.Object
+//go:linkname BroadcastShapes py.torch.broadcast_shapes
+func BroadcastShapes(args ...interface{}) *py.Object
 
 // Computes the LU factorization of a matrix or batches of matrices
 //
@@ -1674,8 +1672,8 @@ func BroadcastShapes(__llgo_va_list ...interface{}) *py.Object
 //	    ...     print('LU factorization succeeded for all samples!')
 //	    LU factorization succeeded for all samples!
 //
-//go:linkname Lu py.lu
-func Lu(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Lu py.torch.lu
+func Lu(args ...interface{}) *py.Object
 
 // Performs linear Principal Component Analysis (PCA) on a low-rank
 //
@@ -1736,7 +1734,7 @@ func Lu(__llgo_va_list ...interface{}) *py.Object
 //	      arXiv:0909.4061 [math.NA; math.PR], 2009 (available at
 //	      `arXiv <http://arxiv.org/abs/0909.4061>`_).
 //
-//go:linkname PcaLowrank py.pca_lowrank
+//go:linkname PcaLowrank py.torch.pca_lowrank
 func PcaLowrank(A *py.Object, q *py.Object, center *py.Object, niter *py.Object) *py.Object
 
 // Return the singular value decomposition “(U, S, V)“ of a matrix,
@@ -1778,7 +1776,7 @@ func PcaLowrank(A *py.Object, q *py.Object, center *py.Object, niter *py.Object)
 //	      arXiv:0909.4061 [math.NA; math.PR], 2009 (available at
 //	      `arXiv <https://arxiv.org/abs/0909.4061>`_).
 //
-//go:linkname SvdLowrank py.svd_lowrank
+//go:linkname SvdLowrank py.torch.svd_lowrank
 func SvdLowrank(A *py.Object, q *py.Object, niter *py.Object, M *py.Object) *py.Object
 
 // unique(input, sorted=True, return_inverse=False, return_counts=False, dim=None) -> Tuple[Tensor, Tensor, Tensor]
@@ -1914,8 +1912,8 @@ func SvdLowrank(A *py.Object, q *py.Object, niter *py.Object, M *py.Object) *py.
 //	             [0, 1],
 //	             [1, 0]]])
 //
-//go:linkname Unique py.unique
-func Unique(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Unique py.torch.unique
+func Unique(args ...interface{}) *py.Object
 
 // Converts a tensor of flat indices into a tuple of coordinate tensors that
 //
@@ -1966,12 +1964,12 @@ func Unique(__llgo_va_list ...interface{}) *py.Object
 //	    (tensor([[12], [56]]),
 //	     tensor([[34], [78]]))
 //
-//go:linkname UnravelIndex py.unravel_index
+//go:linkname UnravelIndex py.torch.unravel_index
 func UnravelIndex(indices *py.Object, shape *py.Object) *py.Object
 
 // Returns whether PyTorch was built with _GLIBCXX_USE_CXX11_ABI=1
 //
-//go:linkname CompiledWithCxx11Abi py.compiled_with_cxx11_abi
+//go:linkname CompiledWithCxx11Abi py.torch.compiled_with_cxx11_abi
 func CompiledWithCxx11Abi() *py.Object
 
 // Find the k largest (or smallest) eigenvalues and the corresponding
@@ -2117,7 +2115,7 @@ func CompiledWithCxx11Abi() *py.Object
 //	  SIAM J. Sci. Comput., 40(5), C655-C676. (22 pages)
 //	  https://epubs.siam.org/doi/abs/10.1137/17M1129830
 //
-//go:linkname Lobpcg py.lobpcg
+//go:linkname Lobpcg py.torch.lobpcg
 func Lobpcg(A *py.Object, k *py.Object, B *py.Object, X *py.Object, n *py.Object, iK *py.Object, niter *py.Object, tol *py.Object, largest *py.Object, method *py.Object, tracker *py.Object, orthoIparams *py.Object, orthoFparams *py.Object, orthoBparams *py.Object) *py.Object
 
 // from_dlpack(ext_tensor) -> Tensor
@@ -2169,7 +2167,7 @@ func Lobpcg(A *py.Object, k *py.Object, B *py.Object, X *py.Object, n *py.Object
 //	    >>> t
 //	    tensor([-9, -1,  2,  3])
 //
-//go:linkname FromDlpack py.from_dlpack
+//go:linkname FromDlpack py.torch.from_dlpack
 func FromDlpack(extTensor *py.Object) *py.Object
 
 // Optimizes given model/function using TorchDynamo and specified backend.
@@ -2252,7 +2250,7 @@ func FromDlpack(extTensor *py.Object) *py.Object
 //	def foo(x):
 //	    return torch.sin(x) + torch.cos(x)
 //
-//go:linkname Compile py.compile
+//go:linkname Compile py.torch.compile
 func Compile(model *py.Object) *py.Object
 
 // Conditionally applies `true_fn` or `false_fn`.
@@ -2325,1820 +2323,1820 @@ func Compile(model *py.Object) *py.Object
 //
 //	- The **output** of branches must be a **single Tensor**. Pytree of tensors will be supported in the future.
 //
-//go:linkname Cond py.cond
+//go:linkname Cond py.torch.cond
 func Cond(pred *py.Object, trueFn *py.Object, falseFn *py.Object, operands *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.get_num_threads.html
 //
-//go:linkname GetNumThreads py.get_num_threads
+//go:linkname GetNumThreads py.torch.get_num_threads
 func GetNumThreads() *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.set_num_threads.html
 //
-//go:linkname SetNumThreads py.set_num_threads
+//go:linkname SetNumThreads py.torch.set_num_threads
 func SetNumThreads(int *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.get_num_interop_threads.html
 //
-//go:linkname GetNumInteropThreads py.get_num_interop_threads
+//go:linkname GetNumInteropThreads py.torch.get_num_interop_threads
 func GetNumInteropThreads() *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.set_num_interop_threads.html
 //
-//go:linkname SetNumInteropThreads py.set_num_interop_threads
+//go:linkname SetNumInteropThreads py.torch.set_num_interop_threads
 func SetNumInteropThreads(int *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.set_flush_denormal.html
 //
-//go:linkname SetFlushDenormal py.set_flush_denormal
+//go:linkname SetFlushDenormal py.torch.set_flush_denormal
 func SetFlushDenormal(mode *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.get_default_dtype.html
 //
-//go:linkname GetDefaultDtype py.get_default_dtype
+//go:linkname GetDefaultDtype py.torch.get_default_dtype
 func GetDefaultDtype() *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.is_grad_enabled.html
 //
-//go:linkname IsGradEnabled py.is_grad_enabled
+//go:linkname IsGradEnabled py.torch.is_grad_enabled
 func IsGradEnabled() *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.is_inference_mode_enabled.html
 //
-//go:linkname IsInferenceModeEnabled py.is_inference_mode_enabled
+//go:linkname IsInferenceModeEnabled py.torch.is_inference_mode_enabled
 func IsInferenceModeEnabled() *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.sym_ite.html
 //
-//go:linkname SymIte py.sym_ite
+//go:linkname SymIte py.torch.sym_ite
 func SymIte(b *py.Object, t *py.Object, f *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.abs.html
 //
-//go:linkname Abs py.abs
+//go:linkname Abs py.torch.abs
 func Abs(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.absolute.html
 //
-//go:linkname Absolute py.absolute
+//go:linkname Absolute py.torch.absolute
 func Absolute(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.acos.html
 //
-//go:linkname Acos py.acos
+//go:linkname Acos py.torch.acos
 func Acos(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.acosh.html
 //
-//go:linkname Acosh py.acosh
+//go:linkname Acosh py.torch.acosh
 func Acosh(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.add.html
 //
-//go:linkname Add py.add
+//go:linkname Add py.torch.add
 func Add(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.addbmm.html
 //
-//go:linkname Addbmm py.addbmm
+//go:linkname Addbmm py.torch.addbmm
 func Addbmm(input *py.Object, batch1 *py.Object, batch2 *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.addcdiv.html
 //
-//go:linkname Addcdiv py.addcdiv
+//go:linkname Addcdiv py.torch.addcdiv
 func Addcdiv(input *py.Object, tensor1 *py.Object, tensor2 *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.addcmul.html
 //
-//go:linkname Addcmul py.addcmul
+//go:linkname Addcmul py.torch.addcmul
 func Addcmul(input *py.Object, tensor1 *py.Object, tensor2 *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.addmm.html
 //
-//go:linkname Addmm py.addmm
+//go:linkname Addmm py.torch.addmm
 func Addmm(input *py.Object, mat1 *py.Object, mat2 *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.addmv.html
 //
-//go:linkname Addmv py.addmv
+//go:linkname Addmv py.torch.addmv
 func Addmv(input *py.Object, mat *py.Object, vec *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.addr.html
 //
-//go:linkname Addr py.addr
+//go:linkname Addr py.torch.addr
 func Addr(input *py.Object, vec1 *py.Object, vec2 *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.adjoint.html
 //
-//go:linkname Adjoint py.adjoint
+//go:linkname Adjoint py.torch.adjoint
 func Adjoint(Tensor *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.all.html
 //
-//go:linkname All py.all
+//go:linkname All py.torch.all
 func All(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.allclose.html
 //
-//go:linkname Allclose py.allclose
+//go:linkname Allclose py.torch.allclose
 func Allclose(input *py.Object, other *py.Object, rtol *py.Object, atol *py.Object, equalNan *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.amax.html
 //
-//go:linkname Amax py.amax
+//go:linkname Amax py.torch.amax
 func Amax(input *py.Object, dim *py.Object, keepdim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.amin.html
 //
-//go:linkname Amin py.amin
+//go:linkname Amin py.torch.amin
 func Amin(input *py.Object, dim *py.Object, keepdim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.aminmax.html
 //
-//go:linkname Aminmax py.aminmax
+//go:linkname Aminmax py.torch.aminmax
 func Aminmax(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.angle.html
 //
-//go:linkname Angle py.angle
+//go:linkname Angle py.torch.angle
 func Angle(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.any.html
 //
-//go:linkname Any py.any
+//go:linkname Any py.torch.any
 func Any(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.arange.html
 //
-//go:linkname Arange py.arange
+//go:linkname Arange py.torch.arange
 func Arange(start *py.Object, end *py.Object, step *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.arccos.html
 //
-//go:linkname Arccos py.arccos
+//go:linkname Arccos py.torch.arccos
 func Arccos(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.arccosh.html
 //
-//go:linkname Arccosh py.arccosh
+//go:linkname Arccosh py.torch.arccosh
 func Arccosh(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.arcsin.html
 //
-//go:linkname Arcsin py.arcsin
+//go:linkname Arcsin py.torch.arcsin
 func Arcsin(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.arcsinh.html
 //
-//go:linkname Arcsinh py.arcsinh
+//go:linkname Arcsinh py.torch.arcsinh
 func Arcsinh(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.arctan.html
 //
-//go:linkname Arctan py.arctan
+//go:linkname Arctan py.torch.arctan
 func Arctan(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.arctan2.html
 //
-//go:linkname Arctan2 py.arctan2
+//go:linkname Arctan2 py.torch.arctan2
 func Arctan2(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.arctanh.html
 //
-//go:linkname Arctanh py.arctanh
+//go:linkname Arctanh py.torch.arctanh
 func Arctanh(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.argmax.html
 //
-//go:linkname Argmax py.argmax
+//go:linkname Argmax py.torch.argmax
 func Argmax(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.argmin.html
 //
-//go:linkname Argmin py.argmin
+//go:linkname Argmin py.torch.argmin
 func Argmin(input *py.Object, dim *py.Object, keepdim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.argsort.html
 //
-//go:linkname Argsort py.argsort
+//go:linkname Argsort py.torch.argsort
 func Argsort(input *py.Object, dim *py.Object, descending *py.Object, stable *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.argwhere.html
 //
-//go:linkname Argwhere py.argwhere
+//go:linkname Argwhere py.torch.argwhere
 func Argwhere(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.as_strided.html
 //
-//go:linkname AsStrided py.as_strided
+//go:linkname AsStrided py.torch.as_strided
 func AsStrided(input *py.Object, size *py.Object, stride *py.Object, storageOffset *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.as_tensor.html
 //
-//go:linkname AsTensor py.as_tensor
+//go:linkname AsTensor py.torch.as_tensor
 func AsTensor(data *py.Object, dtype *py.Object, device *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.asarray.html
 //
-//go:linkname Asarray py.asarray
+//go:linkname Asarray py.torch.asarray
 func Asarray(obj *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.asin.html
 //
-//go:linkname Asin py.asin
+//go:linkname Asin py.torch.asin
 func Asin(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.asinh.html
 //
-//go:linkname Asinh py.asinh
+//go:linkname Asinh py.torch.asinh
 func Asinh(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.atan.html
 //
-//go:linkname Atan py.atan
+//go:linkname Atan py.torch.atan
 func Atan(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.atan2.html
 //
-//go:linkname Atan2 py.atan2
+//go:linkname Atan2 py.torch.atan2
 func Atan2(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.atanh.html
 //
-//go:linkname Atanh py.atanh
+//go:linkname Atanh py.torch.atanh
 func Atanh(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.baddbmm.html
 //
-//go:linkname Baddbmm py.baddbmm
+//go:linkname Baddbmm py.torch.baddbmm
 func Baddbmm(input *py.Object, batch1 *py.Object, batch2 *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.bartlett_window.html
 //
-//go:linkname BartlettWindow py.bartlett_window
+//go:linkname BartlettWindow py.torch.bartlett_window
 func BartlettWindow(windowLength *py.Object, periodic *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.bernoulli.html
 //
-//go:linkname Bernoulli py.bernoulli
+//go:linkname Bernoulli py.torch.bernoulli
 func Bernoulli(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.bincount.html
 //
-//go:linkname Bincount py.bincount
+//go:linkname Bincount py.torch.bincount
 func Bincount(input *py.Object, weights *py.Object, minlength *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.bitwise_and.html
 //
-//go:linkname BitwiseAnd py.bitwise_and
+//go:linkname BitwiseAnd py.torch.bitwise_and
 func BitwiseAnd(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.bitwise_left_shift.html
 //
-//go:linkname BitwiseLeftShift py.bitwise_left_shift
+//go:linkname BitwiseLeftShift py.torch.bitwise_left_shift
 func BitwiseLeftShift(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.bitwise_not.html
 //
-//go:linkname BitwiseNot py.bitwise_not
+//go:linkname BitwiseNot py.torch.bitwise_not
 func BitwiseNot(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.bitwise_or.html
 //
-//go:linkname BitwiseOr py.bitwise_or
+//go:linkname BitwiseOr py.torch.bitwise_or
 func BitwiseOr(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.bitwise_right_shift.html
 //
-//go:linkname BitwiseRightShift py.bitwise_right_shift
+//go:linkname BitwiseRightShift py.torch.bitwise_right_shift
 func BitwiseRightShift(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.bitwise_xor.html
 //
-//go:linkname BitwiseXor py.bitwise_xor
+//go:linkname BitwiseXor py.torch.bitwise_xor
 func BitwiseXor(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.blackman_window.html
 //
-//go:linkname BlackmanWindow py.blackman_window
+//go:linkname BlackmanWindow py.torch.blackman_window
 func BlackmanWindow(windowLength *py.Object, periodic *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.bmm.html
 //
-//go:linkname Bmm py.bmm
+//go:linkname Bmm py.torch.bmm
 func Bmm(input *py.Object, mat2 *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.broadcast_to.html
 //
-//go:linkname BroadcastTo py.broadcast_to
+//go:linkname BroadcastTo py.torch.broadcast_to
 func BroadcastTo(input *py.Object, shape *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.bucketize.html
 //
-//go:linkname Bucketize py.bucketize
+//go:linkname Bucketize py.torch.bucketize
 func Bucketize(input *py.Object, boundaries *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.can_cast.html
 //
-//go:linkname CanCast py.can_cast
+//go:linkname CanCast py.torch.can_cast
 func CanCast(from *py.Object, to *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.cat.html
 //
-//go:linkname Cat py.cat
+//go:linkname Cat py.torch.cat
 func Cat(tensors *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.ceil.html
 //
-//go:linkname Ceil py.ceil
+//go:linkname Ceil py.torch.ceil
 func Ceil(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.cholesky.html
 //
-//go:linkname Cholesky py.cholesky
+//go:linkname Cholesky py.torch.cholesky
 func Cholesky(input *py.Object, upper *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.cholesky_inverse.html
 //
-//go:linkname CholeskyInverse py.cholesky_inverse
+//go:linkname CholeskyInverse py.torch.cholesky_inverse
 func CholeskyInverse(L *py.Object, upper *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.cholesky_solve.html
 //
-//go:linkname CholeskySolve py.cholesky_solve
+//go:linkname CholeskySolve py.torch.cholesky_solve
 func CholeskySolve(B *py.Object, L *py.Object, upper *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.chunk.html
 //
-//go:linkname Chunk py.chunk
+//go:linkname Chunk py.torch.chunk
 func Chunk(input *py.Object, chunks *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.clamp.html
 //
-//go:linkname Clamp py.clamp
+//go:linkname Clamp py.torch.clamp
 func Clamp(input *py.Object, min *py.Object, max *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.clip.html
 //
-//go:linkname Clip py.clip
+//go:linkname Clip py.torch.clip
 func Clip(input *py.Object, min *py.Object, max *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.clone.html
 //
-//go:linkname Clone py.clone
+//go:linkname Clone py.torch.clone
 func Clone(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.column_stack.html
 //
-//go:linkname ColumnStack py.column_stack
+//go:linkname ColumnStack py.torch.column_stack
 func ColumnStack(tensors *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.combinations.html
 //
-//go:linkname Combinations py.combinations
+//go:linkname Combinations py.torch.combinations
 func Combinations(input *py.Object, r *py.Object, withReplacement *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.complex.html
 //
-//go:linkname Complex py.complex
+//go:linkname Complex py.torch.complex
 func Complex(real *py.Object, imag *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.concat.html
 //
-//go:linkname Concat py.concat
+//go:linkname Concat py.torch.concat
 func Concat(tensors *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.concatenate.html
 //
-//go:linkname Concatenate py.concatenate
+//go:linkname Concatenate py.torch.concatenate
 func Concatenate(tensors *py.Object, axis *py.Object, out *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.conj.html
 //
-//go:linkname Conj py.conj
+//go:linkname Conj py.torch.conj
 func Conj(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.conj_physical.html
 //
-//go:linkname ConjPhysical py.conj_physical
+//go:linkname ConjPhysical py.torch.conj_physical
 func ConjPhysical(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.copysign.html
 //
-//go:linkname Copysign py.copysign
+//go:linkname Copysign py.torch.copysign
 func Copysign(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.corrcoef.html
 //
-//go:linkname Corrcoef py.corrcoef
+//go:linkname Corrcoef py.torch.corrcoef
 func Corrcoef(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.cos.html
 //
-//go:linkname Cos py.cos
+//go:linkname Cos py.torch.cos
 func Cos(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.cosh.html
 //
-//go:linkname Cosh py.cosh
+//go:linkname Cosh py.torch.cosh
 func Cosh(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.count_nonzero.html
 //
-//go:linkname CountNonzero py.count_nonzero
+//go:linkname CountNonzero py.torch.count_nonzero
 func CountNonzero(input *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.cov.html
 //
-//go:linkname Cov py.cov
+//go:linkname Cov py.torch.cov
 func Cov(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.cross.html
 //
-//go:linkname Cross py.cross
+//go:linkname Cross py.torch.cross
 func Cross(input *py.Object, other *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.cummax.html
 //
-//go:linkname Cummax py.cummax
+//go:linkname Cummax py.torch.cummax
 func Cummax(input *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.cummin.html
 //
-//go:linkname Cummin py.cummin
+//go:linkname Cummin py.torch.cummin
 func Cummin(input *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.cumprod.html
 //
-//go:linkname Cumprod py.cumprod
+//go:linkname Cumprod py.torch.cumprod
 func Cumprod(input *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.cumsum.html
 //
-//go:linkname Cumsum py.cumsum
+//go:linkname Cumsum py.torch.cumsum
 func Cumsum(input *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.cumulative_trapezoid.html
 //
-//go:linkname CumulativeTrapezoid py.cumulative_trapezoid
+//go:linkname CumulativeTrapezoid py.torch.cumulative_trapezoid
 func CumulativeTrapezoid(y *py.Object, x *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.deg2rad.html
 //
-//go:linkname Deg2rad py.deg2rad
+//go:linkname Deg2rad py.torch.deg2rad
 func Deg2rad(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.dequantize.html
 //
-//go:linkname Dequantize py.dequantize
+//go:linkname Dequantize py.torch.dequantize
 func Dequantize(tensor *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.det.html
 //
-//go:linkname Det py.det
+//go:linkname Det py.torch.det
 func Det(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.diag.html
 //
-//go:linkname Diag py.diag
+//go:linkname Diag py.torch.diag
 func Diag(input *py.Object, diagonal *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.diag_embed.html
 //
-//go:linkname DiagEmbed py.diag_embed
+//go:linkname DiagEmbed py.torch.diag_embed
 func DiagEmbed(input *py.Object, offset *py.Object, dim1 *py.Object, dim2 *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.diagflat.html
 //
-//go:linkname Diagflat py.diagflat
+//go:linkname Diagflat py.torch.diagflat
 func Diagflat(input *py.Object, offset *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.diagonal.html
 //
-//go:linkname Diagonal py.diagonal
+//go:linkname Diagonal py.torch.diagonal
 func Diagonal(input *py.Object, offset *py.Object, dim1 *py.Object, dim2 *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.diagonal_scatter.html
 //
-//go:linkname DiagonalScatter py.diagonal_scatter
+//go:linkname DiagonalScatter py.torch.diagonal_scatter
 func DiagonalScatter(input *py.Object, src *py.Object, offset *py.Object, dim1 *py.Object, dim2 *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.diff.html
 //
-//go:linkname Diff py.diff
+//go:linkname Diff py.torch.diff
 func Diff(input *py.Object, n *py.Object, dim *py.Object, prepend *py.Object, append *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.digamma.html
 //
-//go:linkname Digamma py.digamma
+//go:linkname Digamma py.torch.digamma
 func Digamma(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.dist.html
 //
-//go:linkname Dist py.dist
+//go:linkname Dist py.torch.dist
 func Dist(input *py.Object, other *py.Object, p *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.div.html
 //
-//go:linkname Div py.div
+//go:linkname Div py.torch.div
 func Div(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.divide.html
 //
-//go:linkname Divide py.divide
+//go:linkname Divide py.torch.divide
 func Divide(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.dot.html
 //
-//go:linkname Dot py.dot
+//go:linkname Dot py.torch.dot
 func Dot(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.dsplit.html
 //
-//go:linkname Dsplit py.dsplit
+//go:linkname Dsplit py.torch.dsplit
 func Dsplit(input *py.Object, indicesOrSections *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.dstack.html
 //
-//go:linkname Dstack py.dstack
+//go:linkname Dstack py.torch.dstack
 func Dstack(tensors *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.empty.html
 //
-//go:linkname Empty py.empty
-func Empty(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Empty py.torch.empty
+func Empty(args ...interface{}) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.empty_like.html
 //
-//go:linkname EmptyLike py.empty_like
+//go:linkname EmptyLike py.torch.empty_like
 func EmptyLike(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.empty_strided.html
 //
-//go:linkname EmptyStrided py.empty_strided
+//go:linkname EmptyStrided py.torch.empty_strided
 func EmptyStrided(size *py.Object, stride *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.eq.html
 //
-//go:linkname Eq py.eq
+//go:linkname Eq py.torch.eq
 func Eq(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.equal.html
 //
-//go:linkname Equal py.equal
+//go:linkname Equal py.torch.equal
 func Equal(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.erf.html
 //
-//go:linkname Erf py.erf
+//go:linkname Erf py.torch.erf
 func Erf(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.erfc.html
 //
-//go:linkname Erfc py.erfc
+//go:linkname Erfc py.torch.erfc
 func Erfc(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.erfinv.html
 //
-//go:linkname Erfinv py.erfinv
+//go:linkname Erfinv py.torch.erfinv
 func Erfinv(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.exp.html
 //
-//go:linkname Exp py.exp
+//go:linkname Exp py.torch.exp
 func Exp(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.exp2.html
 //
-//go:linkname Exp2 py.exp2
+//go:linkname Exp2 py.torch.exp2
 func Exp2(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.expm1.html
 //
-//go:linkname Expm1 py.expm1
+//go:linkname Expm1 py.torch.expm1
 func Expm1(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.eye.html
 //
-//go:linkname Eye py.eye
+//go:linkname Eye py.torch.eye
 func Eye(n *py.Object, m *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.fake_quantize_per_channel_affine.html
 //
-//go:linkname FakeQuantizePerChannelAffine py.fake_quantize_per_channel_affine
+//go:linkname FakeQuantizePerChannelAffine py.torch.fake_quantize_per_channel_affine
 func FakeQuantizePerChannelAffine(input *py.Object, scale *py.Object, zeroPoint *py.Object, axis *py.Object, quantMin *py.Object, quantMax *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.fake_quantize_per_tensor_affine.html
 //
-//go:linkname FakeQuantizePerTensorAffine py.fake_quantize_per_tensor_affine
+//go:linkname FakeQuantizePerTensorAffine py.torch.fake_quantize_per_tensor_affine
 func FakeQuantizePerTensorAffine(input *py.Object, scale *py.Object, zeroPoint *py.Object, quantMin *py.Object, quantMax *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.fix.html
 //
-//go:linkname Fix py.fix
+//go:linkname Fix py.torch.fix
 func Fix(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.flatten.html
 //
-//go:linkname Flatten py.flatten
+//go:linkname Flatten py.torch.flatten
 func Flatten(input *py.Object, startDim *py.Object, endDim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.flip.html
 //
-//go:linkname Flip py.flip
+//go:linkname Flip py.torch.flip
 func Flip(input *py.Object, dims *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.fliplr.html
 //
-//go:linkname Fliplr py.fliplr
+//go:linkname Fliplr py.torch.fliplr
 func Fliplr(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.flipud.html
 //
-//go:linkname Flipud py.flipud
+//go:linkname Flipud py.torch.flipud
 func Flipud(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.float_power.html
 //
-//go:linkname FloatPower py.float_power
+//go:linkname FloatPower py.torch.float_power
 func FloatPower(input *py.Object, exponent *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.floor.html
 //
-//go:linkname Floor py.floor
+//go:linkname Floor py.torch.floor
 func Floor(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.floor_divide.html
 //
-//go:linkname FloorDivide py.floor_divide
+//go:linkname FloorDivide py.torch.floor_divide
 func FloorDivide(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.fmax.html
 //
-//go:linkname Fmax py.fmax
+//go:linkname Fmax py.torch.fmax
 func Fmax(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.fmin.html
 //
-//go:linkname Fmin py.fmin
+//go:linkname Fmin py.torch.fmin
 func Fmin(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.fmod.html
 //
-//go:linkname Fmod py.fmod
+//go:linkname Fmod py.torch.fmod
 func Fmod(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.frac.html
 //
-//go:linkname Frac py.frac
+//go:linkname Frac py.torch.frac
 func Frac(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.frexp.html
 //
-//go:linkname Frexp py.frexp
+//go:linkname Frexp py.torch.frexp
 func Frexp(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.from_file.html
 //
-//go:linkname FromFile py.from_file
+//go:linkname FromFile py.torch.from_file
 func FromFile(filename *py.Object, shared *py.Object, size *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.from_numpy.html
 //
-//go:linkname FromNumpy py.from_numpy
+//go:linkname FromNumpy py.torch.from_numpy
 func FromNumpy(ndarray *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.frombuffer.html
 //
-//go:linkname Frombuffer py.frombuffer
+//go:linkname Frombuffer py.torch.frombuffer
 func Frombuffer(buffer *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.full.html
 //
-//go:linkname Full py.full
+//go:linkname Full py.torch.full
 func Full(size *py.Object, fillValue *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.full_like.html
 //
-//go:linkname FullLike py.full_like
+//go:linkname FullLike py.torch.full_like
 func FullLike(input *py.Object, fillValue *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.gather.html
 //
-//go:linkname Gather py.gather
+//go:linkname Gather py.torch.gather
 func Gather(input *py.Object, dim *py.Object, index *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.gcd.html
 //
-//go:linkname Gcd py.gcd
+//go:linkname Gcd py.torch.gcd
 func Gcd(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.ge.html
 //
-//go:linkname Ge py.ge
+//go:linkname Ge py.torch.ge
 func Ge(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.geqrf.html
 //
-//go:linkname Geqrf py.geqrf
+//go:linkname Geqrf py.torch.geqrf
 func Geqrf(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.ger.html
 //
-//go:linkname Ger py.ger
+//go:linkname Ger py.torch.ger
 func Ger(input *py.Object, vec2 *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.gradient.html
 //
-//go:linkname Gradient py.gradient
+//go:linkname Gradient py.torch.gradient
 func Gradient(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.greater.html
 //
-//go:linkname Greater py.greater
+//go:linkname Greater py.torch.greater
 func Greater(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.greater_equal.html
 //
-//go:linkname GreaterEqual py.greater_equal
+//go:linkname GreaterEqual py.torch.greater_equal
 func GreaterEqual(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.gt.html
 //
-//go:linkname Gt py.gt
+//go:linkname Gt py.torch.gt
 func Gt(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.hamming_window.html
 //
-//go:linkname HammingWindow py.hamming_window
+//go:linkname HammingWindow py.torch.hamming_window
 func HammingWindow(windowLength *py.Object, periodic *py.Object, alpha *py.Object, beta *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.hann_window.html
 //
-//go:linkname HannWindow py.hann_window
+//go:linkname HannWindow py.torch.hann_window
 func HannWindow(windowLength *py.Object, periodic *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.heaviside.html
 //
-//go:linkname Heaviside py.heaviside
+//go:linkname Heaviside py.torch.heaviside
 func Heaviside(input *py.Object, values *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.histc.html
 //
-//go:linkname Histc py.histc
+//go:linkname Histc py.torch.histc
 func Histc(input *py.Object, bins *py.Object, min *py.Object, max *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.histogram.html
 //
-//go:linkname Histogram py.histogram
+//go:linkname Histogram py.torch.histogram
 func Histogram(input *py.Object, bins *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.histogramdd.html
 //
-//go:linkname Histogramdd py.histogramdd
+//go:linkname Histogramdd py.torch.histogramdd
 func Histogramdd(input *py.Object, bins *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.hsplit.html
 //
-//go:linkname Hsplit py.hsplit
+//go:linkname Hsplit py.torch.hsplit
 func Hsplit(input *py.Object, indicesOrSections *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.hspmm.html
 //
-//go:linkname Hspmm py.hspmm
+//go:linkname Hspmm py.torch.hspmm
 func Hspmm(mat1 *py.Object, mat2 *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.hstack.html
 //
-//go:linkname Hstack py.hstack
+//go:linkname Hstack py.torch.hstack
 func Hstack(tensors *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.hypot.html
 //
-//go:linkname Hypot py.hypot
+//go:linkname Hypot py.torch.hypot
 func Hypot(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.i0.html
 //
-//go:linkname I0 py.i0
+//go:linkname I0 py.torch.i0
 func I0(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.igamma.html
 //
-//go:linkname Igamma py.igamma
+//go:linkname Igamma py.torch.igamma
 func Igamma(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.igammac.html
 //
-//go:linkname Igammac py.igammac
+//go:linkname Igammac py.torch.igammac
 func Igammac(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.imag.html
 //
-//go:linkname Imag py.imag
+//go:linkname Imag py.torch.imag
 func Imag(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.index_add.html
 //
-//go:linkname IndexAdd py.index_add
+//go:linkname IndexAdd py.torch.index_add
 func IndexAdd(input *py.Object, dim *py.Object, index *py.Object, source *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.index_copy.html
 //
-//go:linkname IndexCopy py.index_copy
+//go:linkname IndexCopy py.torch.index_copy
 func IndexCopy(input *py.Object, dim *py.Object, index *py.Object, source *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.index_reduce.html
 //
-//go:linkname IndexReduce py.index_reduce
+//go:linkname IndexReduce py.torch.index_reduce
 func IndexReduce(input *py.Object, dim *py.Object, index *py.Object, source *py.Object, reduce *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.index_select.html
 //
-//go:linkname IndexSelect py.index_select
+//go:linkname IndexSelect py.torch.index_select
 func IndexSelect(input *py.Object, dim *py.Object, index *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.inner.html
 //
-//go:linkname Inner py.inner
+//go:linkname Inner py.torch.inner
 func Inner(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.inverse.html
 //
-//go:linkname Inverse py.inverse
+//go:linkname Inverse py.torch.inverse
 func Inverse(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.is_complex.html
 //
-//go:linkname IsComplex py.is_complex
+//go:linkname IsComplex py.torch.is_complex
 func IsComplex(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.is_conj.html
 //
-//go:linkname IsConj py.is_conj
+//go:linkname IsConj py.torch.is_conj
 func IsConj(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.is_floating_point.html
 //
-//go:linkname IsFloatingPoint py.is_floating_point
+//go:linkname IsFloatingPoint py.torch.is_floating_point
 func IsFloatingPoint(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.is_nonzero.html
 //
-//go:linkname IsNonzero py.is_nonzero
+//go:linkname IsNonzero py.torch.is_nonzero
 func IsNonzero(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.isclose.html
 //
-//go:linkname Isclose py.isclose
+//go:linkname Isclose py.torch.isclose
 func Isclose(input *py.Object, other *py.Object, rtol *py.Object, atol *py.Object, equalNan *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.isfinite.html
 //
-//go:linkname Isfinite py.isfinite
+//go:linkname Isfinite py.torch.isfinite
 func Isfinite(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.isin.html
 //
-//go:linkname Isin py.isin
+//go:linkname Isin py.torch.isin
 func Isin(elements *py.Object, testElements *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.isinf.html
 //
-//go:linkname Isinf py.isinf
+//go:linkname Isinf py.torch.isinf
 func Isinf(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.isnan.html
 //
-//go:linkname Isnan py.isnan
+//go:linkname Isnan py.torch.isnan
 func Isnan(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.isneginf.html
 //
-//go:linkname Isneginf py.isneginf
+//go:linkname Isneginf py.torch.isneginf
 func Isneginf(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.isposinf.html
 //
-//go:linkname Isposinf py.isposinf
+//go:linkname Isposinf py.torch.isposinf
 func Isposinf(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.isreal.html
 //
-//go:linkname Isreal py.isreal
+//go:linkname Isreal py.torch.isreal
 func Isreal(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.istft.html
 //
-//go:linkname Istft py.istft
+//go:linkname Istft py.torch.istft
 func Istft(input *py.Object, nFft *py.Object, hopLength *py.Object, winLength *py.Object, window *py.Object, center *py.Object, normalized *py.Object, onesided *py.Object, length *py.Object, returnComplex *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.kaiser_window.html
 //
-//go:linkname KaiserWindow py.kaiser_window
+//go:linkname KaiserWindow py.torch.kaiser_window
 func KaiserWindow(windowLength *py.Object, periodic *py.Object, beta *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.kron.html
 //
-//go:linkname Kron py.kron
+//go:linkname Kron py.torch.kron
 func Kron(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.kthvalue.html
 //
-//go:linkname Kthvalue py.kthvalue
+//go:linkname Kthvalue py.torch.kthvalue
 func Kthvalue(input *py.Object, k *py.Object, dim *py.Object, keepdim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.lcm.html
 //
-//go:linkname Lcm py.lcm
+//go:linkname Lcm py.torch.lcm
 func Lcm(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.ldexp.html
 //
-//go:linkname Ldexp py.ldexp
+//go:linkname Ldexp py.torch.ldexp
 func Ldexp(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.le.html
 //
-//go:linkname Le py.le
+//go:linkname Le py.torch.le
 func Le(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.lerp.html
 //
-//go:linkname Lerp py.lerp
+//go:linkname Lerp py.torch.lerp
 func Lerp(input *py.Object, end *py.Object, weight *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.less.html
 //
-//go:linkname Less py.less
+//go:linkname Less py.torch.less
 func Less(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.less_equal.html
 //
-//go:linkname LessEqual py.less_equal
+//go:linkname LessEqual py.torch.less_equal
 func LessEqual(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.lgamma.html
 //
-//go:linkname Lgamma py.lgamma
+//go:linkname Lgamma py.torch.lgamma
 func Lgamma(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.linspace.html
 //
-//go:linkname Linspace py.linspace
+//go:linkname Linspace py.torch.linspace
 func Linspace(start *py.Object, end *py.Object, steps *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.log.html
 //
-//go:linkname Log py.log
+//go:linkname Log py.torch.log
 func Log(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.log10.html
 //
-//go:linkname Log10 py.log10
+//go:linkname Log10 py.torch.log10
 func Log10(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.log1p.html
 //
-//go:linkname Log1p py.log1p
+//go:linkname Log1p py.torch.log1p
 func Log1p(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.log2.html
 //
-//go:linkname Log2 py.log2
+//go:linkname Log2 py.torch.log2
 func Log2(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.logaddexp.html
 //
-//go:linkname Logaddexp py.logaddexp
+//go:linkname Logaddexp py.torch.logaddexp
 func Logaddexp(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.logaddexp2.html
 //
-//go:linkname Logaddexp2 py.logaddexp2
+//go:linkname Logaddexp2 py.torch.logaddexp2
 func Logaddexp2(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.logcumsumexp.html
 //
-//go:linkname Logcumsumexp py.logcumsumexp
+//go:linkname Logcumsumexp py.torch.logcumsumexp
 func Logcumsumexp(input *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.logdet.html
 //
-//go:linkname Logdet py.logdet
+//go:linkname Logdet py.torch.logdet
 func Logdet(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.logical_and.html
 //
-//go:linkname LogicalAnd py.logical_and
+//go:linkname LogicalAnd py.torch.logical_and
 func LogicalAnd(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.logical_not.html
 //
-//go:linkname LogicalNot py.logical_not
+//go:linkname LogicalNot py.torch.logical_not
 func LogicalNot(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.logical_or.html
 //
-//go:linkname LogicalOr py.logical_or
+//go:linkname LogicalOr py.torch.logical_or
 func LogicalOr(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.logical_xor.html
 //
-//go:linkname LogicalXor py.logical_xor
+//go:linkname LogicalXor py.torch.logical_xor
 func LogicalXor(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.logit.html
 //
-//go:linkname Logit py.logit
+//go:linkname Logit py.torch.logit
 func Logit(input *py.Object, eps *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.logspace.html
 //
-//go:linkname Logspace py.logspace
+//go:linkname Logspace py.torch.logspace
 func Logspace(start *py.Object, end *py.Object, steps *py.Object, base *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.logsumexp.html
 //
-//go:linkname Logsumexp py.logsumexp
+//go:linkname Logsumexp py.torch.logsumexp
 func Logsumexp(input *py.Object, dim *py.Object, keepdim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.lt.html
 //
-//go:linkname Lt py.lt
+//go:linkname Lt py.torch.lt
 func Lt(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.lu_solve.html
 //
-//go:linkname LuSolve py.lu_solve
+//go:linkname LuSolve py.torch.lu_solve
 func LuSolve(b *py.Object, LUData *py.Object, LUPivots *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.lu_unpack.html
 //
-//go:linkname LuUnpack py.lu_unpack
+//go:linkname LuUnpack py.torch.lu_unpack
 func LuUnpack(LUData *py.Object, LUPivots *py.Object, unpackData *py.Object, unpackPivots *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.masked_select.html
 //
-//go:linkname MaskedSelect py.masked_select
+//go:linkname MaskedSelect py.torch.masked_select
 func MaskedSelect(input *py.Object, mask *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.matmul.html
 //
-//go:linkname Matmul py.matmul
+//go:linkname Matmul py.torch.matmul
 func Matmul(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.matrix_exp.html
 //
-//go:linkname MatrixExp py.matrix_exp
+//go:linkname MatrixExp py.torch.matrix_exp
 func MatrixExp(A *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.matrix_power.html
 //
-//go:linkname MatrixPower py.matrix_power
+//go:linkname MatrixPower py.torch.matrix_power
 func MatrixPower(input *py.Object, n *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.max.html
 //
-//go:linkname Max py.max
+//go:linkname Max py.torch.max
 func Max(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.maximum.html
 //
-//go:linkname Maximum py.maximum
+//go:linkname Maximum py.torch.maximum
 func Maximum(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.mean.html
 //
-//go:linkname Mean py.mean
+//go:linkname Mean py.torch.mean
 func Mean(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.median.html
 //
-//go:linkname Median py.median
+//go:linkname Median py.torch.median
 func Median(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.min.html
 //
-//go:linkname Min py.min
+//go:linkname Min py.torch.min
 func Min(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.minimum.html
 //
-//go:linkname Minimum py.minimum
+//go:linkname Minimum py.torch.minimum
 func Minimum(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.mm.html
 //
-//go:linkname Mm py.mm
+//go:linkname Mm py.torch.mm
 func Mm(input *py.Object, mat2 *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.mode.html
 //
-//go:linkname Mode py.mode
+//go:linkname Mode py.torch.mode
 func Mode(input *py.Object, dim *py.Object, keepdim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.moveaxis.html
 //
-//go:linkname Moveaxis py.moveaxis
+//go:linkname Moveaxis py.torch.moveaxis
 func Moveaxis(input *py.Object, source *py.Object, destination *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.movedim.html
 //
-//go:linkname Movedim py.movedim
+//go:linkname Movedim py.torch.movedim
 func Movedim(input *py.Object, source *py.Object, destination *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.msort.html
 //
-//go:linkname Msort py.msort
+//go:linkname Msort py.torch.msort
 func Msort(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.mul.html
 //
-//go:linkname Mul py.mul
+//go:linkname Mul py.torch.mul
 func Mul(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.multinomial.html
 //
-//go:linkname Multinomial py.multinomial
+//go:linkname Multinomial py.torch.multinomial
 func Multinomial(input *py.Object, numSamples *py.Object, replacement *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.multiply.html
 //
-//go:linkname Multiply py.multiply
+//go:linkname Multiply py.torch.multiply
 func Multiply(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.mv.html
 //
-//go:linkname Mv py.mv
+//go:linkname Mv py.torch.mv
 func Mv(input *py.Object, vec *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.mvlgamma.html
 //
-//go:linkname Mvlgamma py.mvlgamma
+//go:linkname Mvlgamma py.torch.mvlgamma
 func Mvlgamma(input *py.Object, p *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.nan_to_num.html
 //
-//go:linkname NanToNum py.nan_to_num
+//go:linkname NanToNum py.torch.nan_to_num
 func NanToNum(input *py.Object, nan *py.Object, posinf *py.Object, neginf *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.nanmean.html
 //
-//go:linkname Nanmean py.nanmean
+//go:linkname Nanmean py.torch.nanmean
 func Nanmean(input *py.Object, dim *py.Object, keepdim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.nanmedian.html
 //
-//go:linkname Nanmedian py.nanmedian
+//go:linkname Nanmedian py.torch.nanmedian
 func Nanmedian(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.nanquantile.html
 //
-//go:linkname Nanquantile py.nanquantile
+//go:linkname Nanquantile py.torch.nanquantile
 func Nanquantile(input *py.Object, q *py.Object, dim *py.Object, keepdim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.nansum.html
 //
-//go:linkname Nansum py.nansum
+//go:linkname Nansum py.torch.nansum
 func Nansum(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.narrow.html
 //
-//go:linkname Narrow py.narrow
+//go:linkname Narrow py.torch.narrow
 func Narrow(input *py.Object, dim *py.Object, start *py.Object, length *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.narrow_copy.html
 //
-//go:linkname NarrowCopy py.narrow_copy
+//go:linkname NarrowCopy py.torch.narrow_copy
 func NarrowCopy(input *py.Object, dim *py.Object, start *py.Object, length *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.ne.html
 //
-//go:linkname Ne py.ne
+//go:linkname Ne py.torch.ne
 func Ne(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.neg.html
 //
-//go:linkname Neg py.neg
+//go:linkname Neg py.torch.neg
 func Neg(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.negative.html
 //
-//go:linkname Negative py.negative
+//go:linkname Negative py.torch.negative
 func Negative(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.nextafter.html
 //
-//go:linkname Nextafter py.nextafter
+//go:linkname Nextafter py.torch.nextafter
 func Nextafter(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.nonzero.html
 //
-//go:linkname Nonzero py.nonzero
+//go:linkname Nonzero py.torch.nonzero
 func Nonzero(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.normal.html
 //
-//go:linkname Normal py.normal
+//go:linkname Normal py.torch.normal
 func Normal(mean *py.Object, std *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.not_equal.html
 //
-//go:linkname NotEqual py.not_equal
+//go:linkname NotEqual py.torch.not_equal
 func NotEqual(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.numel.html
 //
-//go:linkname Numel py.numel
+//go:linkname Numel py.torch.numel
 func Numel(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.ones.html
 //
-//go:linkname Ones py.ones
-func Ones(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Ones py.torch.ones
+func Ones(args ...interface{}) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.ones_like.html
 //
-//go:linkname OnesLike py.ones_like
+//go:linkname OnesLike py.torch.ones_like
 func OnesLike(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.orgqr.html
 //
-//go:linkname Orgqr py.orgqr
+//go:linkname Orgqr py.torch.orgqr
 func Orgqr(input *py.Object, tau *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.ormqr.html
 //
-//go:linkname Ormqr py.ormqr
+//go:linkname Ormqr py.torch.ormqr
 func Ormqr(input *py.Object, tau *py.Object, other *py.Object, left *py.Object, transpose *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.outer.html
 //
-//go:linkname Outer py.outer
+//go:linkname Outer py.torch.outer
 func Outer(input *py.Object, vec2 *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.permute.html
 //
-//go:linkname Permute py.permute
+//go:linkname Permute py.torch.permute
 func Permute(input *py.Object, dims *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.pinverse.html
 //
-//go:linkname Pinverse py.pinverse
+//go:linkname Pinverse py.torch.pinverse
 func Pinverse(input *py.Object, rcond *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.poisson.html
 //
-//go:linkname Poisson py.poisson
+//go:linkname Poisson py.torch.poisson
 func Poisson(input *py.Object, generator *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.polar.html
 //
-//go:linkname Polar py.polar
+//go:linkname Polar py.torch.polar
 func Polar(abs *py.Object, angle *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.polygamma.html
 //
-//go:linkname Polygamma py.polygamma
+//go:linkname Polygamma py.torch.polygamma
 func Polygamma(n *py.Object, input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.positive.html
 //
-//go:linkname Positive py.positive
+//go:linkname Positive py.torch.positive
 func Positive(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.pow.html
 //
-//go:linkname Pow py.pow
+//go:linkname Pow py.torch.pow
 func Pow(input *py.Object, exponent *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.prod.html
 //
-//go:linkname Prod py.prod
+//go:linkname Prod py.torch.prod
 func Prod(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.promote_types.html
 //
-//go:linkname PromoteTypes py.promote_types
+//go:linkname PromoteTypes py.torch.promote_types
 func PromoteTypes(type1 *py.Object, type2 *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.qr.html
 //
-//go:linkname Qr py.qr
+//go:linkname Qr py.torch.qr
 func Qr(input *py.Object, some *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.quantile.html
 //
-//go:linkname Quantile py.quantile
+//go:linkname Quantile py.torch.quantile
 func Quantile(input *py.Object, q *py.Object, dim *py.Object, keepdim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.quantize_per_channel.html
 //
-//go:linkname QuantizePerChannel py.quantize_per_channel
+//go:linkname QuantizePerChannel py.torch.quantize_per_channel
 func QuantizePerChannel(input *py.Object, scales *py.Object, zeroPoints *py.Object, axis *py.Object, dtype *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.quantize_per_tensor.html
 //
-//go:linkname QuantizePerTensor py.quantize_per_tensor
+//go:linkname QuantizePerTensor py.torch.quantize_per_tensor
 func QuantizePerTensor(input *py.Object, scale *py.Object, zeroPoint *py.Object, dtype *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.quantized_batch_norm.html
 //
-//go:linkname QuantizedBatchNorm py.quantized_batch_norm
+//go:linkname QuantizedBatchNorm py.torch.quantized_batch_norm
 func QuantizedBatchNorm(input *py.Object, weight *py.Object, bias *py.Object, mean *py.Object, var_ *py.Object, eps *py.Object, outputScale *py.Object, outputZeroPoint *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.quantized_max_pool1d.html
 //
-//go:linkname QuantizedMaxPool1d py.quantized_max_pool1d
+//go:linkname QuantizedMaxPool1d py.torch.quantized_max_pool1d
 func QuantizedMaxPool1d(input *py.Object, kernelSize *py.Object, stride *py.Object, padding *py.Object, dilation *py.Object, ceilMode *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.quantized_max_pool2d.html
 //
-//go:linkname QuantizedMaxPool2d py.quantized_max_pool2d
+//go:linkname QuantizedMaxPool2d py.torch.quantized_max_pool2d
 func QuantizedMaxPool2d(input *py.Object, kernelSize *py.Object, stride *py.Object, padding *py.Object, dilation *py.Object, ceilMode *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.rad2deg.html
 //
-//go:linkname Rad2deg py.rad2deg
+//go:linkname Rad2deg py.torch.rad2deg
 func Rad2deg(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.rand.html
 //
-//go:linkname Rand py.rand
-func Rand(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Rand py.torch.rand
+func Rand(args ...interface{}) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.rand_like.html
 //
-//go:linkname RandLike py.rand_like
+//go:linkname RandLike py.torch.rand_like
 func RandLike(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.randint.html
 //
-//go:linkname Randint py.randint
+//go:linkname Randint py.torch.randint
 func Randint(low *py.Object, high *py.Object, size *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.randint_like.html
 //
-//go:linkname RandintLike py.randint_like
+//go:linkname RandintLike py.torch.randint_like
 func RandintLike(input *py.Object, low *py.Object, high *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.randn.html
 //
-//go:linkname Randn py.randn
-func Randn(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Randn py.torch.randn
+func Randn(args ...interface{}) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.randn_like.html
 //
-//go:linkname RandnLike py.randn_like
+//go:linkname RandnLike py.torch.randn_like
 func RandnLike(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.randperm.html
 //
-//go:linkname Randperm py.randperm
+//go:linkname Randperm py.torch.randperm
 func Randperm(n *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.range.html
 //
-//go:linkname Range py.range
+//go:linkname Range py.torch.range
 func Range(start *py.Object, end *py.Object, step *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.ravel.html
 //
-//go:linkname Ravel py.ravel
+//go:linkname Ravel py.torch.ravel
 func Ravel(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.real.html
 //
-//go:linkname Real py.real
+//go:linkname Real py.torch.real
 func Real(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.reciprocal.html
 //
-//go:linkname Reciprocal py.reciprocal
+//go:linkname Reciprocal py.torch.reciprocal
 func Reciprocal(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.remainder.html
 //
-//go:linkname Remainder py.remainder
+//go:linkname Remainder py.torch.remainder
 func Remainder(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.renorm.html
 //
-//go:linkname Renorm py.renorm
+//go:linkname Renorm py.torch.renorm
 func Renorm(input *py.Object, p *py.Object, dim *py.Object, maxnorm *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.repeat_interleave.html
 //
-//go:linkname RepeatInterleave py.repeat_interleave
+//go:linkname RepeatInterleave py.torch.repeat_interleave
 func RepeatInterleave(input *py.Object, repeats *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.reshape.html
 //
-//go:linkname Reshape py.reshape
+//go:linkname Reshape py.torch.reshape
 func Reshape(input *py.Object, shape *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.resolve_conj.html
 //
-//go:linkname ResolveConj py.resolve_conj
+//go:linkname ResolveConj py.torch.resolve_conj
 func ResolveConj(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.resolve_neg.html
 //
-//go:linkname ResolveNeg py.resolve_neg
+//go:linkname ResolveNeg py.torch.resolve_neg
 func ResolveNeg(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.result_type.html
 //
-//go:linkname ResultType py.result_type
+//go:linkname ResultType py.torch.result_type
 func ResultType(tensor1 *py.Object, tensor2 *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.roll.html
 //
-//go:linkname Roll py.roll
+//go:linkname Roll py.torch.roll
 func Roll(input *py.Object, shifts *py.Object, dims *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.rot90.html
 //
-//go:linkname Rot90 py.rot90
+//go:linkname Rot90 py.torch.rot90
 func Rot90(input *py.Object, k *py.Object, dims *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.round.html
 //
-//go:linkname Round py.round
+//go:linkname Round py.torch.round
 func Round(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.row_stack.html
 //
-//go:linkname RowStack py.row_stack
+//go:linkname RowStack py.torch.row_stack
 func RowStack(tensors *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.rsqrt.html
 //
-//go:linkname Rsqrt py.rsqrt
+//go:linkname Rsqrt py.torch.rsqrt
 func Rsqrt(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.scatter.html
 //
-//go:linkname Scatter py.scatter
+//go:linkname Scatter py.torch.scatter
 func Scatter(input *py.Object, dim *py.Object, index *py.Object, src *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.scatter_add.html
 //
-//go:linkname ScatterAdd py.scatter_add
+//go:linkname ScatterAdd py.torch.scatter_add
 func ScatterAdd(input *py.Object, dim *py.Object, index *py.Object, src *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.scatter_reduce.html
 //
-//go:linkname ScatterReduce py.scatter_reduce
+//go:linkname ScatterReduce py.torch.scatter_reduce
 func ScatterReduce(input *py.Object, dim *py.Object, index *py.Object, src *py.Object, reduce *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.searchsorted.html
 //
-//go:linkname Searchsorted py.searchsorted
+//go:linkname Searchsorted py.torch.searchsorted
 func Searchsorted(sortedSequence *py.Object, values *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.select.html
 //
-//go:linkname Select py.select
+//go:linkname Select py.torch.select
 func Select(input *py.Object, dim *py.Object, index *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.select_scatter.html
 //
-//go:linkname SelectScatter py.select_scatter
+//go:linkname SelectScatter py.torch.select_scatter
 func SelectScatter(input *py.Object, src *py.Object, dim *py.Object, index *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.sgn.html
 //
-//go:linkname Sgn py.sgn
+//go:linkname Sgn py.torch.sgn
 func Sgn(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.sigmoid.html
 //
-//go:linkname Sigmoid py.sigmoid
+//go:linkname Sigmoid py.torch.sigmoid
 func Sigmoid(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.sign.html
 //
-//go:linkname Sign py.sign
+//go:linkname Sign py.torch.sign
 func Sign(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.signbit.html
 //
-//go:linkname Signbit py.signbit
+//go:linkname Signbit py.torch.signbit
 func Signbit(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.sin.html
 //
-//go:linkname Sin py.sin
+//go:linkname Sin py.torch.sin
 func Sin(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.sinc.html
 //
-//go:linkname Sinc py.sinc
+//go:linkname Sinc py.torch.sinc
 func Sinc(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.sinh.html
 //
-//go:linkname Sinh py.sinh
+//go:linkname Sinh py.torch.sinh
 func Sinh(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.slice_scatter.html
 //
-//go:linkname SliceScatter py.slice_scatter
+//go:linkname SliceScatter py.torch.slice_scatter
 func SliceScatter(input *py.Object, src *py.Object, dim *py.Object, start *py.Object, end *py.Object, step *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.slogdet.html
 //
-//go:linkname Slogdet py.slogdet
+//go:linkname Slogdet py.torch.slogdet
 func Slogdet(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.smm.html
 //
-//go:linkname Smm py.smm
+//go:linkname Smm py.torch.smm
 func Smm(input *py.Object, mat *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.softmax.html
 //
-//go:linkname Softmax py.softmax
+//go:linkname Softmax py.torch.softmax
 func Softmax(input *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.sort.html
 //
-//go:linkname Sort py.sort
+//go:linkname Sort py.torch.sort
 func Sort(input *py.Object, dim *py.Object, descending *py.Object, stable *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.sparse_bsc_tensor.html
 //
-//go:linkname SparseBscTensor py.sparse_bsc_tensor
+//go:linkname SparseBscTensor py.torch.sparse_bsc_tensor
 func SparseBscTensor(ccolIndices *py.Object, rowIndices *py.Object, values *py.Object, size *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.sparse_bsr_tensor.html
 //
-//go:linkname SparseBsrTensor py.sparse_bsr_tensor
+//go:linkname SparseBsrTensor py.torch.sparse_bsr_tensor
 func SparseBsrTensor(crowIndices *py.Object, colIndices *py.Object, values *py.Object, size *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.sparse_compressed_tensor.html
 //
-//go:linkname SparseCompressedTensor py.sparse_compressed_tensor
+//go:linkname SparseCompressedTensor py.torch.sparse_compressed_tensor
 func SparseCompressedTensor(compressedIndices *py.Object, plainIndices *py.Object, values *py.Object, size *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.sparse_coo_tensor.html
 //
-//go:linkname SparseCooTensor py.sparse_coo_tensor
+//go:linkname SparseCooTensor py.torch.sparse_coo_tensor
 func SparseCooTensor(indices *py.Object, values *py.Object, size *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.sparse_csc_tensor.html
 //
-//go:linkname SparseCscTensor py.sparse_csc_tensor
+//go:linkname SparseCscTensor py.torch.sparse_csc_tensor
 func SparseCscTensor(ccolIndices *py.Object, rowIndices *py.Object, values *py.Object, size *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.sparse_csr_tensor.html
 //
-//go:linkname SparseCsrTensor py.sparse_csr_tensor
+//go:linkname SparseCsrTensor py.torch.sparse_csr_tensor
 func SparseCsrTensor(crowIndices *py.Object, colIndices *py.Object, values *py.Object, size *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.sqrt.html
 //
-//go:linkname Sqrt py.sqrt
+//go:linkname Sqrt py.torch.sqrt
 func Sqrt(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.square.html
 //
-//go:linkname Square py.square
+//go:linkname Square py.torch.square
 func Square(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.squeeze.html
 //
-//go:linkname Squeeze py.squeeze
+//go:linkname Squeeze py.torch.squeeze
 func Squeeze(input *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.sspaddmm.html
 //
-//go:linkname Sspaddmm py.sspaddmm
+//go:linkname Sspaddmm py.torch.sspaddmm
 func Sspaddmm(input *py.Object, mat1 *py.Object, mat2 *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.stack.html
 //
-//go:linkname Stack py.stack
+//go:linkname Stack py.torch.stack
 func Stack(tensors *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.std.html
 //
-//go:linkname Std py.std
+//go:linkname Std py.torch.std
 func Std(input *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.std_mean.html
 //
-//go:linkname StdMean py.std_mean
+//go:linkname StdMean py.torch.std_mean
 func StdMean(input *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.sub.html
 //
-//go:linkname Sub py.sub
+//go:linkname Sub py.torch.sub
 func Sub(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.subtract.html
 //
-//go:linkname Subtract py.subtract
+//go:linkname Subtract py.torch.subtract
 func Subtract(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.sum.html
 //
-//go:linkname Sum py.sum
+//go:linkname Sum py.torch.sum
 func Sum(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.svd.html
 //
-//go:linkname Svd py.svd
+//go:linkname Svd py.torch.svd
 func Svd(input *py.Object, some *py.Object, computeUv *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.swapaxes.html
 //
-//go:linkname Swapaxes py.swapaxes
+//go:linkname Swapaxes py.torch.swapaxes
 func Swapaxes(input *py.Object, axis0 *py.Object, axis1 *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.swapdims.html
 //
-//go:linkname Swapdims py.swapdims
+//go:linkname Swapdims py.torch.swapdims
 func Swapdims(input *py.Object, dim0 *py.Object, dim1 *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.t.html
 //
-//go:linkname T py.t
+//go:linkname T py.torch.t
 func T(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.take.html
 //
-//go:linkname Take py.take
+//go:linkname Take py.torch.take
 func Take(input *py.Object, index *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.take_along_dim.html
 //
-//go:linkname TakeAlongDim py.take_along_dim
+//go:linkname TakeAlongDim py.torch.take_along_dim
 func TakeAlongDim(input *py.Object, indices *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.tan.html
 //
-//go:linkname Tan py.tan
+//go:linkname Tan py.torch.tan
 func Tan(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.tanh.html
 //
-//go:linkname Tanh py.tanh
+//go:linkname Tanh py.torch.tanh
 func Tanh(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.tensor.html
 //
-//go:linkname Tensor py.tensor
+//go:linkname Tensor py.torch.tensor
 func Tensor(data *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.tensor_split.html
 //
-//go:linkname TensorSplit py.tensor_split
+//go:linkname TensorSplit py.torch.tensor_split
 func TensorSplit(input *py.Object, indicesOrSections *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.tile.html
 //
-//go:linkname Tile py.tile
+//go:linkname Tile py.torch.tile
 func Tile(input *py.Object, dims *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.topk.html
 //
-//go:linkname Topk py.topk
+//go:linkname Topk py.torch.topk
 func Topk(input *py.Object, k *py.Object, dim *py.Object, largest *py.Object, sorted *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.trace.html
 //
-//go:linkname Trace py.trace
+//go:linkname Trace py.torch.trace
 func Trace(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.transpose.html
 //
-//go:linkname Transpose py.transpose
+//go:linkname Transpose py.torch.transpose
 func Transpose(input *py.Object, dim0 *py.Object, dim1 *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.trapezoid.html
 //
-//go:linkname Trapezoid py.trapezoid
+//go:linkname Trapezoid py.torch.trapezoid
 func Trapezoid(y *py.Object, x *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.trapz.html
 //
-//go:linkname Trapz py.trapz
+//go:linkname Trapz py.torch.trapz
 func Trapz(y *py.Object, x *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.triangular_solve.html
 //
-//go:linkname TriangularSolve py.triangular_solve
+//go:linkname TriangularSolve py.torch.triangular_solve
 func TriangularSolve(b *py.Object, A *py.Object, upper *py.Object, transpose *py.Object, unitriangular *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.tril.html
 //
-//go:linkname Tril py.tril
+//go:linkname Tril py.torch.tril
 func Tril(input *py.Object, diagonal *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.tril_indices.html
 //
-//go:linkname TrilIndices py.tril_indices
+//go:linkname TrilIndices py.torch.tril_indices
 func TrilIndices(row *py.Object, col *py.Object, offset *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.triu.html
 //
-//go:linkname Triu py.triu
+//go:linkname Triu py.torch.triu
 func Triu(input *py.Object, diagonal *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.triu_indices.html
 //
-//go:linkname TriuIndices py.triu_indices
+//go:linkname TriuIndices py.torch.triu_indices
 func TriuIndices(row *py.Object, col *py.Object, offset *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.true_divide.html
 //
-//go:linkname TrueDivide py.true_divide
+//go:linkname TrueDivide py.torch.true_divide
 func TrueDivide(dividend *py.Object, divisor *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.trunc.html
 //
-//go:linkname Trunc py.trunc
+//go:linkname Trunc py.torch.trunc
 func Trunc(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.unbind.html
 //
-//go:linkname Unbind py.unbind
+//go:linkname Unbind py.torch.unbind
 func Unbind(input *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.unflatten.html
 //
-//go:linkname Unflatten py.unflatten
+//go:linkname Unflatten py.torch.unflatten
 func Unflatten(input *py.Object, dim *py.Object, sizes *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.unsqueeze.html
 //
-//go:linkname Unsqueeze py.unsqueeze
+//go:linkname Unsqueeze py.torch.unsqueeze
 func Unsqueeze(input *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.vander.html
 //
-//go:linkname Vander py.vander
+//go:linkname Vander py.torch.vander
 func Vander(x *py.Object, N *py.Object, increasing *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.var.html
 //
-//go:linkname Var py.var
+//go:linkname Var py.torch.var
 func Var(input *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.var_mean.html
 //
-//go:linkname VarMean py.var_mean
+//go:linkname VarMean py.torch.var_mean
 func VarMean(input *py.Object, dim *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.vdot.html
 //
-//go:linkname Vdot py.vdot
+//go:linkname Vdot py.torch.vdot
 func Vdot(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.view_as_complex.html
 //
-//go:linkname ViewAsComplex py.view_as_complex
+//go:linkname ViewAsComplex py.torch.view_as_complex
 func ViewAsComplex(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.view_as_real.html
 //
-//go:linkname ViewAsReal py.view_as_real
+//go:linkname ViewAsReal py.torch.view_as_real
 func ViewAsReal(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.vsplit.html
 //
-//go:linkname Vsplit py.vsplit
+//go:linkname Vsplit py.torch.vsplit
 func Vsplit(input *py.Object, indicesOrSections *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.vstack.html
 //
-//go:linkname Vstack py.vstack
+//go:linkname Vstack py.torch.vstack
 func Vstack(tensors *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.where.html
 //
-//go:linkname Where py.where
+//go:linkname Where py.torch.where
 func Where(condition *py.Object, input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.xlogy.html
 //
-//go:linkname Xlogy py.xlogy
+//go:linkname Xlogy py.torch.xlogy
 func Xlogy(input *py.Object, other *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.zeros.html
 //
-//go:linkname Zeros py.zeros
-func Zeros(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Zeros py.torch.zeros
+func Zeros(args ...interface{}) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.zeros_like.html
 //
-//go:linkname ZerosLike py.zeros_like
+//go:linkname ZerosLike py.torch.zeros_like
 func ZerosLike(input *py.Object) *py.Object
 
 // See https://pytorch.org/docs/stable/generated/torch.vmap.html
 //
-//go:linkname Vmap py.vmap
+//go:linkname Vmap py.torch.vmap
 func Vmap(func_ *py.Object, inDims *py.Object, outDims *py.Object, randomness *py.Object) *py.Object

@@ -1,3 +1,5 @@
+//go:build llgo
+
 #include <stdio.h>
 
 struct array

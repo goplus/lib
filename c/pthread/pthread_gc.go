@@ -25,10 +25,6 @@ import (
 	"github.com/goplus/lib/c"
 )
 
-const (
-	LLGoPackage = "link: $(pkg-config --libs bdw-gc); -lgc"
-)
-
 // The pthread_create() function starts a new thread in the calling
 // process.  The new thread starts execution by invoking
 // start_routine(); arg is passed as the sole argument of

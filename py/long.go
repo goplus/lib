@@ -51,23 +51,23 @@ func LongFromCStr(v *c.Char, pend **c.Char, base c.Int) *Object
 //go:linkname LongFromUnicode C.PyLong_FromUnicodeObject
 func LongFromUnicode(v *Object, base c.Int) *Object
 
-// llgo:link (*Object).Long C.PyLong_AsLong
+//llgo:link (*Object).Long C.PyLong_AsLong
 func (l *Object) Long() c.Long { return 0 }
 
-// llgo:link (*Object).LongLong C.PyLong_AsLongLong
+//llgo:link (*Object).LongLong C.PyLong_AsLongLong
 func (l *Object) LongLong() c.LongLong { return 0 }
 
-// llgo:link (*Object).Ulong C.PyLong_AsUnsignedLong
+//llgo:link (*Object).Ulong C.PyLong_AsUnsignedLong
 func (l *Object) Ulong() c.Ulong { return 0 }
 
-// llgo:link (*Object).UlongLong C.PyLong_AsUnsignedLongLong
+//llgo:link (*Object).UlongLong C.PyLong_AsUnsignedLongLong
 func (l *Object) UlongLong() c.UlongLong { return 0 }
 
-// llgo:link (*Object).Uintptr C.PyLong_AsSize_t
+//llgo:link (*Object).Uintptr C.PyLong_AsSize_t
 func (l *Object) Uintptr() uintptr { return 0 }
 
-// llgo:link (*Object).LongAsFloat64 C.PyLong_AsDouble
+//llgo:link (*Object).LongAsFloat64 C.PyLong_AsDouble
 func (l *Object) LongAsFloat64() float64 { return 0 }
 
-// llgo:link (*Object).LongAsVoidPtr C.PyLong_AsVoidPtr
+//llgo:link (*Object).LongAsVoidPtr C.PyLong_AsVoidPtr
 func (l *Object) LongAsVoidPtr() c.Pointer { return nil }

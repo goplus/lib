@@ -6,20 +6,18 @@ import (
 	"github.com/goplus/lib/py"
 )
 
-const LLGoPackage = "py.builtins"
-
 // Return True if bool(x) is True for all values x in the iterable.
 //
 // If the iterable is empty, return True.
 //
-//go:linkname All py.all
+//go:linkname All py.builtins.all
 func All(iterable *py.Object) *py.Object
 
 // Return True if bool(x) is True for any x in the iterable.
 //
 // If the iterable is empty, return False.
 //
-//go:linkname Any py.any
+//go:linkname Any py.builtins.any
 func Any(iterable *py.Object) *py.Object
 
 // Return an ASCII-only representation of an object.
@@ -29,7 +27,7 @@ func Any(iterable *py.Object) *py.Object
 // repr() using \\x, \\u or \\U escapes. This generates a string similar
 // to that returned by repr() in Python 2.
 //
-//go:linkname Ascii py.ascii
+//go:linkname Ascii py.builtins.ascii
 func Ascii(obj *py.Object) *py.Object
 
 // Return the binary representation of an integer.
@@ -37,7 +35,7 @@ func Ascii(obj *py.Object) *py.Object
 //	>>> bin(2796202)
 //	'0b1010101010101010101010'
 //
-//go:linkname Bin py.bin
+//go:linkname Bin py.builtins.bin
 func Bin(number *py.Object) *py.Object
 
 // Return whether the object is callable (i.e., some kind of function).
@@ -45,12 +43,12 @@ func Bin(number *py.Object) *py.Object
 // Note that classes are callable, as are instances of classes with a
 // __call__() method.
 //
-//go:linkname Callable py.callable
+//go:linkname Callable py.builtins.callable
 func Callable(obj *py.Object) *py.Object
 
 // Return a Unicode string of one character with ordinal i; 0 <= i <= 0x10ffff.
 //
-//go:linkname Chr py.chr
+//go:linkname Chr py.builtins.chr
 func Chr(i *py.Object) *py.Object
 
 // Compile source into a code object that can be executed by exec() or eval().
@@ -66,19 +64,19 @@ func Chr(i *py.Object) *py.Object
 // compile; if absent or false these statements do influence the compilation,
 // in addition to any features explicitly specified.
 //
-//go:linkname Compile py.compile
+//go:linkname Compile py.builtins.compile
 func Compile(source *py.Object, filename *py.Object, mode *py.Object, flags *py.Object, dontInherit *py.Object, optimize *py.Object) *py.Object
 
 // Deletes the named attribute from the given object.
 //
 // delattr(x, 'y') is equivalent to “del x.y“
 //
-//go:linkname Delattr py.delattr
+//go:linkname Delattr py.builtins.delattr
 func Delattr(obj *py.Object, name *py.Object) *py.Object
 
 // Return the tuple (x//y, x%y).  Invariant: div*y + mod == x.
 //
-//go:linkname Divmod py.divmod
+//go:linkname Divmod py.builtins.divmod
 func Divmod(x *py.Object, y *py.Object) *py.Object
 
 // Evaluate the given source in the context of globals and locals.
@@ -89,7 +87,7 @@ func Divmod(x *py.Object, y *py.Object) *py.Object
 // defaulting to the current globals and locals.
 // If only globals is given, locals defaults to it.
 //
-//go:linkname Eval py.eval
+//go:linkname Eval py.builtins.eval
 func Eval(source *py.Object, globals *py.Object, locals *py.Object) *py.Object
 
 // Execute the given source in the context of globals and locals.
@@ -102,7 +100,7 @@ func Eval(source *py.Object, globals *py.Object, locals *py.Object) *py.Object
 // The closure must be a tuple of cellvars, and can only be used
 // when source is a code object requiring exactly that many cellvars.
 //
-//go:linkname Exec py.exec
+//go:linkname Exec py.builtins.exec
 func Exec(source *py.Object, globals *py.Object, locals *py.Object) *py.Object
 
 // Return type(value).__format__(value, format_spec)
@@ -114,7 +112,7 @@ func Exec(source *py.Object, globals *py.Object, locals *py.Object) *py.Object
 // and format_spec is empty, then str(value) is returned.
 // See also help('SPECIALMETHODS').
 //
-//go:linkname Format py.format
+//go:linkname Format py.builtins.format
 func Format(value *py.Object, formatSpec *py.Object) *py.Object
 
 // Return the dictionary containing the current scope's global variables.
@@ -122,14 +120,14 @@ func Format(value *py.Object, formatSpec *py.Object) *py.Object
 // NOTE: Updates to this dictionary *will* affect name lookups in the current
 // global scope and vice-versa.
 //
-//go:linkname Globals py.globals
+//go:linkname Globals py.builtins.globals
 func Globals() *py.Object
 
 // Return whether the object has an attribute with the given name.
 //
 // This is done by calling getattr(obj, name) and catching AttributeError.
 //
-//go:linkname Hasattr py.hasattr
+//go:linkname Hasattr py.builtins.hasattr
 func Hasattr(obj *py.Object, name *py.Object) *py.Object
 
 // Return the hash value for the given object.
@@ -137,7 +135,7 @@ func Hasattr(obj *py.Object, name *py.Object) *py.Object
 // Two objects that compare equal must also have the same hash value, but the
 // reverse is not necessarily true.
 //
-//go:linkname Hash py.hash
+//go:linkname Hash py.builtins.hash
 func Hash(obj *py.Object) *py.Object
 
 // Return the hexadecimal representation of an integer.
@@ -145,7 +143,7 @@ func Hash(obj *py.Object) *py.Object
 //	>>> hex(12648430)
 //	'0xc0ffee'
 //
-//go:linkname Hex py.hex
+//go:linkname Hex py.builtins.hex
 func Hex(number *py.Object) *py.Object
 
 // Return the identity of an object.
@@ -153,7 +151,7 @@ func Hex(number *py.Object) *py.Object
 // This is guaranteed to be unique among simultaneously existing objects.
 // (CPython uses the object's memory address.)
 //
-//go:linkname Id py.id
+//go:linkname Id py.builtins.id
 func Id(obj *py.Object) *py.Object
 
 // Read a string from standard input.  The trailing newline is stripped.
@@ -164,7 +162,7 @@ func Id(obj *py.Object) *py.Object
 // If the user hits EOF (*nix: Ctrl-D, Windows: Ctrl-Z+Return), raise EOFError.
 // On *nix systems, readline is used if available.
 //
-//go:linkname Input py.input
+//go:linkname Input py.builtins.input
 func Input(prompt *py.Object) *py.Object
 
 // Return whether an object is an instance of a class or of a subclass thereof.
@@ -173,7 +171,7 @@ func Input(prompt *py.Object) *py.Object
 // check against. This is equivalent to “isinstance(x, A) or isinstance(x, B)
 // or ...“ etc.
 //
-//go:linkname Isinstance py.isinstance
+//go:linkname Isinstance py.builtins.isinstance
 func Isinstance(obj *py.Object, classOrTuple *py.Object) *py.Object
 
 // Return whether 'cls' is derived from another class or is the same class.
@@ -182,17 +180,17 @@ func Isinstance(obj *py.Object, classOrTuple *py.Object) *py.Object
 // check against. This is equivalent to “issubclass(x, A) or issubclass(x, B)
 // or ...“.
 //
-//go:linkname Issubclass py.issubclass
+//go:linkname Issubclass py.builtins.issubclass
 func Issubclass(cls *py.Object, classOrTuple *py.Object) *py.Object
 
 // Return an AsyncIterator for an AsyncIterable object.
 //
-//go:linkname Aiter py.aiter
+//go:linkname Aiter py.builtins.aiter
 func Aiter(asyncIterable *py.Object) *py.Object
 
 // Return the number of items in a container.
 //
-//go:linkname Len py.len
+//go:linkname Len py.builtins.len
 func Len(obj *py.Object) *py.Object
 
 // Return a dictionary containing the current scope's local variables.
@@ -201,7 +199,7 @@ func Len(obj *py.Object) *py.Object
 // the local scope and vice-versa is *implementation dependent* and not
 // covered by any backwards compatibility guarantees.
 //
-//go:linkname Locals py.locals
+//go:linkname Locals py.builtins.locals
 func Locals() *py.Object
 
 // Return the octal representation of an integer.
@@ -209,12 +207,12 @@ func Locals() *py.Object
 //	>>> oct(342391)
 //	'0o1234567'
 //
-//go:linkname Oct py.oct
+//go:linkname Oct py.builtins.oct
 func Oct(number *py.Object) *py.Object
 
 // Return the Unicode code point for a one-character string.
 //
-//go:linkname Ord py.ord
+//go:linkname Ord py.builtins.ord
 func Ord(c *py.Object) *py.Object
 
 // Equivalent to base**exp with 2 arguments or base**exp % mod with 3 arguments
@@ -222,7 +220,7 @@ func Ord(c *py.Object) *py.Object
 // Some types, such as ints, are able to use a more efficient algorithm when
 // invoked using the three argument form.
 //
-//go:linkname Pow py.pow
+//go:linkname Pow py.builtins.pow
 func Pow(base *py.Object, exp *py.Object, mod *py.Object) *py.Object
 
 // Prints the values to a stream, or to sys.stdout by default.
@@ -236,14 +234,14 @@ func Pow(base *py.Object, exp *py.Object, mod *py.Object) *py.Object
 //	flush
 //	  whether to forcibly flush the stream.
 //
-//go:linkname Print py.print
-func Print(__llgo_va_list ...interface{}) *py.Object
+//go:linkname Print py.builtins.print
+func Print(args ...interface{}) *py.Object
 
 // Return the canonical string representation of the object.
 //
 // For many object types, including most builtins, eval(repr(obj)) == obj.
 //
-//go:linkname Repr py.repr
+//go:linkname Repr py.builtins.repr
 func Repr(obj *py.Object) *py.Object
 
 // Round a number to a given precision in decimal digits.
@@ -251,14 +249,14 @@ func Repr(obj *py.Object) *py.Object
 // The return value is an integer if ndigits is omitted or None.  Otherwise
 // the return value has the same type as the number.  ndigits may be negative.
 //
-//go:linkname Round py.round
+//go:linkname Round py.builtins.round
 func Round(number *py.Object, ndigits *py.Object) *py.Object
 
 // Sets the named attribute on the given object to the specified value.
 //
 // setattr(x, 'y', v) is equivalent to “x.y = v“
 //
-//go:linkname Setattr py.setattr
+//go:linkname Setattr py.builtins.setattr
 func Setattr(obj *py.Object, name *py.Object, value *py.Object) *py.Object
 
 // Return a new list containing all items from the iterable in ascending order.
@@ -266,7 +264,7 @@ func Setattr(obj *py.Object, name *py.Object, value *py.Object) *py.Object
 // A custom key function can be supplied to customize the sort order, and the
 // reverse flag can be set to request the result in descending order.
 //
-//go:linkname Sorted py.sorted
+//go:linkname Sorted py.builtins.sorted
 func Sorted(iterable *py.Object) *py.Object
 
 // Return the sum of a 'start' value (default: 0) plus an iterable of numbers
@@ -275,7 +273,7 @@ func Sorted(iterable *py.Object) *py.Object
 // This function is intended specifically for use with numeric values and may
 // reject non-numeric types.
 //
-//go:linkname Sum py.sum
+//go:linkname Sum py.builtins.sum
 func Sum(iterable *py.Object, start *py.Object) *py.Object
 
 // Open file and return a stream.  Raise OSError upon failure.
@@ -392,5 +390,5 @@ func Sum(iterable *py.Object, start *py.Object) *py.Object
 // opened in a text mode, and for bytes a BytesIO can be used like a file
 // opened in a binary mode.
 //
-//go:linkname Open py.open
+//go:linkname Open py.builtins.open
 func Open(file *py.Object, mode *py.Object, buffering *py.Object, encoding *py.Object, errors *py.Object, newline *py.Object, closefd *py.Object, opener *py.Object) *py.Object

@@ -27,7 +27,7 @@ import (
 // Determine if the object o is callable. Return 1 if the object is callable and
 // 0 otherwise. This function always succeeds.
 //
-// llgo:link (*Object).Callable C.PyCallable_Check
+//llgo:link (*Object).Callable C.PyCallable_Check
 func (o *Object) Callable() c.Int { return 0 }
 
 // Call a callable Python object o, with arguments given by the tuple args, and
@@ -41,7 +41,7 @@ func (o *Object) Callable() c.Int { return 0 }
 //
 // This is the equivalent of the Python expression: o(*args, **kwargs).
 //
-// llgo:link (*Object).Call C.PyObject_Call
+//llgo:link (*Object).Call C.PyObject_Call
 func (o *Object) Call(args, kwargs *Object) *Object { return nil }
 
 // Call a callable Python object callable without any arguments. It is the most
@@ -50,7 +50,7 @@ func (o *Object) Call(args, kwargs *Object) *Object { return nil }
 // Return the result of the call on success, or raise an exception and return nil
 // on failure.
 //
-// llgo:link (*Object).CallNoArgs C.PyObject_CallNoArgs
+//llgo:link (*Object).CallNoArgs C.PyObject_CallNoArgs
 func (o *Object) CallNoArgs() *Object { return nil }
 
 // Call a callable Python object callable with exactly 1 positional argument arg
@@ -59,7 +59,7 @@ func (o *Object) CallNoArgs() *Object { return nil }
 // Return the result of the call on success, or raise an exception and return nil
 // on failure.
 //
-// llgo:link (*Object).CallOneArg C.PyObject_CallOneArg
+//llgo:link (*Object).CallOneArg C.PyObject_CallOneArg
 func (o *Object) CallOneArg(arg *Object) *Object { return nil }
 
 // Call a callable Python object o, with arguments given by the tuple args. If no
@@ -70,7 +70,7 @@ func (o *Object) CallOneArg(arg *Object) *Object { return nil }
 //
 // This is the equivalent of the Python expression: o(*args).
 //
-// llgo:link (*Object).CallObject C.PyObject_CallObject
+//llgo:link (*Object).CallObject C.PyObject_CallObject
 func (o *Object) CallObject(args *Object) *Object { return nil }
 
 // Call a callable Python object o, with a variable number of C arguments. The C
@@ -85,7 +85,7 @@ func (o *Object) CallObject(args *Object) *Object { return nil }
 // Note that if you only pass PyObject* args, (*Object).CallFunctionObjArgs is a
 // faster alternative.
 //
-// llgo:link (*Object).CallFunction C.PyObject_CallFunction
+//llgo:link (*Object).CallFunction C.PyObject_CallFunction
 func (o *Object) CallFunction(format *c.Char, __llgo_va_list ...any) *Object { return nil }
 
 // Call a callable Python object o, with a variable number of PyObject* arguments.
@@ -96,28 +96,28 @@ func (o *Object) CallFunction(format *c.Char, __llgo_va_list ...any) *Object { r
 //
 // This is the equivalent of the Python expression: o(arg1, arg2, ...).
 //
-// llgo:link (*Object).CallFunctionObjArgs C.PyObject_CallFunctionObjArgs
+//llgo:link (*Object).CallFunctionObjArgs C.PyObject_CallFunctionObjArgs
 func (o *Object) CallFunctionObjArgs(__llgo_va_list ...any) *Object { return nil }
 
-// llgo:link (*Object).CallMethod C.PyObject_CallMethod
+//llgo:link (*Object).CallMethod C.PyObject_CallMethod
 func (o *Object) CallMethod(name *c.Char, format *c.Char, __llgo_va_list ...any) *Object {
 	return nil
 }
 
-// llgo:link (*Object).CallMethodObjArgs C.PyObject_CallMethodObjArgs
+//llgo:link (*Object).CallMethodObjArgs C.PyObject_CallMethodObjArgs
 func (o *Object) CallMethodObjArgs(name *Object, __llgo_va_list ...any) *Object { return nil }
 
-// llgo:link (*Object).Vectorcall C.PyObject_Vectorcall
+//llgo:link (*Object).Vectorcall C.PyObject_Vectorcall
 func (o *Object) Vectorcall(args **Object, nargs uintptr, kwnames *Object) *Object {
 	return nil
 }
 
-// llgo:link (*Object).VectorcallDict C.PyObject_VectorcallDict
+//llgo:link (*Object).VectorcallDict C.PyObject_VectorcallDict
 func (o *Object) VectorcallDict(args **Object, nargs uintptr, kwdict *Object) *Object {
 	return nil
 }
 
-// llgo:link (*Object).VectorcallMethod C.PyObject_VectorcallMethod
+//llgo:link (*Object).VectorcallMethod C.PyObject_VectorcallMethod
 func (o *Object) VectorcallMethod(name *Object, args **Object, nargs uintptr, kwnames *Object) *Object {
 	return nil
 }

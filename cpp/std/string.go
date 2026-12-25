@@ -29,19 +29,19 @@ type StringView = string
 
 // -----------------------------------------------------------------------------
 
-// llgo:link (*String).InitEmpty C.stdStringInitEmpty
+//llgo:link (*String).InitEmpty C.stdStringInitEmpty
 func (s *String) InitEmpty() {}
 
-// llgo:link (*String).InitFrom C.stdStringInitFrom
+//llgo:link (*String).InitFrom C.stdStringInitFrom
 func (s *String) InitFrom(v *String) {}
 
-// llgo:link (*String).InitFromCStr C.stdStringInitFromCStr
+//llgo:link (*String).InitFromCStr C.stdStringInitFromCStr
 func (s *String) InitFromCStr(cstr *c.Char) {}
 
-// llgo:link (*String).InitFromCStrLen C.stdStringInitFromCStrLen
+//llgo:link (*String).InitFromCStrLen C.stdStringInitFromCStrLen
 func (s *String) InitFromCStrLen(cstr *c.Char, n uintptr) {}
 
-// llgo:link (*String).Dispose C.stdStringDispose
+//llgo:link (*String).Dispose C.stdStringDispose
 func (s *String) Dispose() {}
 
 // -----------------------------------------------------------------------------
@@ -88,13 +88,13 @@ func (s *String) Str() string {
 	return unsafe.String((*byte)(unsafe.Pointer(s.Data())), s.Size())
 }
 
-// llgo:link (*String).CStr C.stdStringCStr
+//llgo:link (*String).CStr C.stdStringCStr
 func (s *String) CStr() *c.Char { return nil }
 
-// llgo:link (*String).Data C.stdStringData
+//llgo:link (*String).Data C.stdStringData
 func (s *String) Data() *c.Char { return nil }
 
-// llgo:link (*String).Size C.stdStringSize
+//llgo:link (*String).Size C.stdStringSize
 func (s *String) Size() uintptr { return 0 }
 
 // -----------------------------------------------------------------------------

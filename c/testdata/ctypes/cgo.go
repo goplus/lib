@@ -5,7 +5,28 @@
 package ctypes
 
 /*
-#include "_wrap/types.c"
+#include <stddef.h>
+#include <stdint.h>
+#ifdef _WIN32
+#include <basetsd.h>
+typedef SSIZE_T lib_ctypes_ssize_t;
+#else
+#include <sys/types.h>
+typedef ssize_t lib_ctypes_ssize_t;
+#endif
+unsigned int lib_ctypes_size_bytes(void);
+unsigned int lib_ctypes_long_bytes(void);
+unsigned int lib_ctypes_wchar_bytes(void);
+unsigned long long lib_ctypes_char_minus_one(void);
+unsigned long long lib_ctypes_wchar_minus_one(void);
+size_t lib_ctypes_echo_size(size_t value);
+lib_ctypes_ssize_t lib_ctypes_echo_signed(lib_ctypes_ssize_t value);
+long lib_ctypes_echo_long(long value);
+ptrdiff_t lib_ctypes_echo_ptrdiff(ptrdiff_t value);
+intptr_t lib_ctypes_echo_intptr(intptr_t value);
+uintptr_t lib_ctypes_echo_uintptr(uintptr_t value);
+wchar_t lib_ctypes_echo_wchar(wchar_t value);
+int lib_ctypes_check_words(size_t *words, size_t stride);
 */
 import "C"
 

@@ -1,3 +1,7 @@
+//go:build llgo
+
+#if !defined(_WIN32)
+
 #include <stdlib.h>
 #include <errno.h>
 
@@ -10,3 +14,5 @@ int llgoClearenv() {
 }
 
 int llgoErrno() { return errno; }
+
+#endif

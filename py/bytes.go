@@ -41,10 +41,10 @@ func stringFromStringAndSize(s *c.Char, size uintptr) *Object
 
 // CStr returns the content of a bytes object as a C string.
 //
-// llgo:link (*Object).CStr C.PyBytes_AsString
+//llgo:link (*Object).CStr C.PyBytes_AsString
 func (o *Object) CStr() *c.Char { return nil }
 
-// llgo:link (*Object).Strlen C.PyBytes_Size
+//llgo:link (*Object).Strlen C.PyBytes_Size
 func (o *Object) Strlen() uintptr { return 0 }
 
 */

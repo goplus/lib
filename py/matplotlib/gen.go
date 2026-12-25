@@ -6,8 +6,6 @@ import (
 	"github.com/goplus/lib/py"
 )
 
-const LLGoPackage = "py.matplotlib"
-
 // Returns a new subclass of tuple with named fields.
 //
 //	>>> Point = namedtuple('Point', ['x', 'y'])
@@ -29,7 +27,7 @@ const LLGoPackage = "py.matplotlib"
 //	>>> p._replace(x=100)               # _replace() is like str.replace() but targets named fields
 //	Point(x=100, y=22)
 //
-//go:linkname Namedtuple py.namedtuple
+//go:linkname Namedtuple py.matplotlib.namedtuple
 func Namedtuple(typename *py.Object, fieldNames *py.Object) *py.Object
 
 // Parse the given version string.
@@ -40,12 +38,12 @@ func Namedtuple(typename *py.Object, fieldNames *py.Object) *py.Object
 //	:param version: The version string to parse.
 //	:raises InvalidVersion: When the version string is not a valid version.
 //
-//go:linkname ParseVersion py.parse_version
+//go:linkname ParseVersion py.matplotlib.parse_version
 func ParseVersion(version *py.Object) *py.Object
 
 // Convert dictview objects to list. Other inputs are returned unchanged.
 //
-//go:linkname SanitizeSequence py.sanitize_sequence
+//go:linkname SanitizeSequence py.matplotlib.sanitize_sequence
 func SanitizeSequence(data *py.Object) *py.Object
 
 // Configure Matplotlib's logging levels.
@@ -76,7 +74,7 @@ func SanitizeSequence(data *py.Object) *py.Object
 // to Matplotlib's root handler; this handler is reused every time and this
 // function simply manipulates the logger and handler's level.
 //
-//go:linkname SetLoglevel py.set_loglevel
+//go:linkname SetLoglevel py.matplotlib.set_loglevel
 func SetLoglevel(level *py.Object) *py.Object
 
 // Return the string path of the configuration directory.
@@ -92,7 +90,7 @@ func SetLoglevel(level *py.Object) *py.Object
 //  4. Else, create a temporary directory, and use it as the configuration
 //     directory.
 //
-//go:linkname GetConfigdir py.get_configdir
+//go:linkname GetConfigdir py.matplotlib.get_configdir
 func GetConfigdir() *py.Object
 
 // Return the string path of the cache directory.
@@ -100,12 +98,12 @@ func GetConfigdir() *py.Object
 // The procedure used to find the directory is the same as for
 // `get_configdir`, except using “$XDG_CACHE_HOME“/“$HOME/.cache“ instead.
 //
-//go:linkname GetCachedir py.get_cachedir
+//go:linkname GetCachedir py.matplotlib.get_cachedir
 func GetCachedir() *py.Object
 
 // Return the path to Matplotlib data.
 //
-//go:linkname GetDataPath py.get_data_path
+//go:linkname GetDataPath py.matplotlib.get_data_path
 func GetDataPath() *py.Object
 
 // Get the location of the config file.
@@ -127,12 +125,12 @@ func GetDataPath() *py.Object
 //   - Lastly, it looks in “$MATPLOTLIBDATA/matplotlibrc“, which should always
 //     exist.
 //
-//go:linkname MatplotlibFname py.matplotlib_fname
+//go:linkname MatplotlibFname py.matplotlib.matplotlib_fname
 func MatplotlibFname() *py.Object
 
 // Construct a `RcParams` instance from the default Matplotlib rc file.
 //
-//go:linkname RcParams py.rc_params
+//go:linkname RcParams py.matplotlib.rc_params
 func RcParams(failOnError *py.Object) *py.Object
 
 // Construct a `RcParams` from file *fname*.
@@ -153,7 +151,7 @@ func RcParams(failOnError *py.Object) *py.Object
 //	in the given file. If False, the configuration class only contains the
 //	parameters specified in the file. (Useful for updating dicts.)
 //
-//go:linkname RcParamsFromFile py.rc_params_from_file
+//go:linkname RcParamsFromFile py.matplotlib.rc_params_from_file
 func RcParamsFromFile(fname *py.Object, failOnError *py.Object, useDefaultTemplate *py.Object) *py.Object
 
 // Set the current `.rcParams`.  *group* is the grouping for the rc, e.g.,
@@ -206,7 +204,7 @@ func RcParamsFromFile(fname *py.Object, failOnError *py.Object, useDefaultTempla
 // “rcParams.update({"lines.linewidth": 2, ...})“ (but “rcParams.update“
 // does not support abbreviations or grouping).
 //
-//go:linkname Rc py.rc
+//go:linkname Rc py.matplotlib.rc
 func Rc(group *py.Object) *py.Object
 
 // Restore the `.rcParams` from Matplotlib's internal default style.
@@ -226,7 +224,7 @@ func Rc(group *py.Object) *py.Object
 //	Use a specific style file.  Call ``style.use('default')`` to restore
 //	the default style.
 //
-//go:linkname Rcdefaults py.rcdefaults
+//go:linkname Rcdefaults py.matplotlib.rcdefaults
 func Rcdefaults() *py.Object
 
 // Restore the `.rcParams` from the original rc file loaded by Matplotlib.
@@ -234,7 +232,7 @@ func Rcdefaults() *py.Object
 // Style-blacklisted `.rcParams` (defined in
 // “matplotlib.style.core.STYLE_BLACKLIST“) are not updated.
 //
-//go:linkname RcFileDefaults py.rc_file_defaults
+//go:linkname RcFileDefaults py.matplotlib.rc_file_defaults
 func RcFileDefaults() *py.Object
 
 // Update `.rcParams` from file.
@@ -254,7 +252,7 @@ func RcFileDefaults() *py.Object
 //	in the given file. If False, the current configuration persists
 //	and only the parameters specified in the file are updated.
 //
-//go:linkname RcFile py.rc_file
+//go:linkname RcFile py.matplotlib.rc_file
 func RcFile(fname *py.Object) *py.Object
 
 // Return a context manager for temporarily changing rcParams.
@@ -301,7 +299,7 @@ func RcFile(fname *py.Object) *py.Object
 //	    mpl.rcParams['lines.linewidth'] = 5
 //	    plt.plot(x, y)
 //
-//go:linkname RcContext py.rc_context
+//go:linkname RcContext py.matplotlib.rc_context
 func RcContext(rc *py.Object, fname *py.Object) *py.Object
 
 // Select the backend used for rendering and GUI integration.
@@ -344,7 +342,7 @@ func RcContext(rc *py.Object, fname *py.Object) *py.Object
 // matplotlib.get_backend
 // matplotlib.pyplot.switch_backend
 //
-//go:linkname Use py.use
+//go:linkname Use py.matplotlib.use
 func Use(backend *py.Object) *py.Object
 
 // Return the name of the current backend.
@@ -353,12 +351,12 @@ func Use(backend *py.Object) *py.Object
 // --------
 // matplotlib.use
 //
-//go:linkname GetBackend py.get_backend
+//go:linkname GetBackend py.matplotlib.get_backend
 func GetBackend() *py.Object
 
 // Set whether to redraw after every plotting command (e.g. `.pyplot.xlabel`).
 //
-//go:linkname Interactive py.interactive
+//go:linkname Interactive py.matplotlib.interactive
 func Interactive(b *py.Object) *py.Object
 
 // Return whether to redraw after every plotting command.
@@ -368,5 +366,5 @@ func Interactive(b *py.Object) *py.Object
 //	This function is only intended for use in backends. End users should
 //	use `.pyplot.isinteractive` instead.
 //
-//go:linkname IsInteractive py.is_interactive
+//go:linkname IsInteractive py.matplotlib.is_interactive
 func IsInteractive() *py.Object

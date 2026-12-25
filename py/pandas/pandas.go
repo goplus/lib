@@ -33,12 +33,12 @@ import (
 //
 // See https://pandas.pydata.org/docs/reference/api/pandas.read_excel.html
 //
-//go:linkname ReadExcel py.read_excel
+//go:linkname ReadExcel py.pandas.read_excel
 func ReadExcel(io, sheetName *py.Object) *py.Object
 
 // See https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html
 //
-//go:linkname ReadCsv py.read_csv
+//go:linkname ReadCsv py.pandas.read_csv
 func ReadCsv(filepathOrBuffer *py.Object) *py.Object
 
 // eval(expr, parser='pandas', engine=None, local_dict=None, global_dict=None, resolvers=(),
@@ -46,12 +46,12 @@ func ReadCsv(filepathOrBuffer *py.Object) *py.Object
 //
 // See https://pandas.pydata.org/docs/reference/api/pandas.eval.html#pandas.eval
 //
-//go:linkname Eval py.eval
+//go:linkname Eval py.pandas.eval
 func Eval(expr, parser, engine, localDict, globalDict, resolvers, level, target, inplace *py.Object) *py.Object
 
 // show_versions(as_json=False)
 //
 // See https://pandas.pydata.org/docs/reference/api/pandas.show_versions.html
 //
-//go:linkname ShowVersions py.show_versions
+//go:linkname ShowVersions py.pandas.show_versions
 func ShowVersions(asJson *py.Object) *py.Object

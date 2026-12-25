@@ -24,8 +24,9 @@ import (
 
 // https://docs.python.org/3/c-api/unicode.html
 
-//go:linkname Str llgo.pystr
-func Str(s string) *Object
+func Str(s string) *Object {
+	return FromGoString(s)
+}
 
 //go:linkname FromCStr C.PyUnicode_FromString
 func FromCStr(str *c.Char) *Object
@@ -52,15 +53,21 @@ func FromGoString(s string) *Object {
 // responsible for deallocating the buffer. The buffer is deallocated and pointers
 // to it become invalid when the Unicode object is garbage collected.
 //
-// llgo:link (*Object).CStrAndLen C.PyUnicode_AsUTF8AndSize
-func (u *Object) CStrAndLen() (*c.Char, uintptr) { return nil, 0 }
+//go:linkname pyUnicodeAsUTF8AndSize C.PyUnicode_AsUTF8AndSize
+func pyUnicodeAsUTF8AndSize(u *Object, size *uintptr) *c.Char
+
+func (u *Object) CStrAndLen() (*c.Char, uintptr) {
+	var n uintptr
+	p := pyUnicodeAsUTF8AndSize(u, &n)
+	return p, n
+}
 
 // As CStrAndLen, but does not store the len.
 //
-// llgo:link (*Object).CStr C.PyUnicode_AsUTF8
+//llgo:link (*Object).CStr C.PyUnicode_AsUTF8
 func (u *Object) CStr() *c.Char { return nil }
 
 // Same as CStr. Provided for Go+.
 //
-// llgo:link (*Object).Cstr C.PyUnicode_AsUTF8
+//llgo:link (*Object).Cstr C.PyUnicode_AsUTF8
 func (u *Object) Cstr() *c.Char { return nil }

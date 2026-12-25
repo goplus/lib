@@ -10,8 +10,6 @@ import (
 	"github.com/goplus/lib/c"
 )
 
-const LLGoPackage = "decl"
-
 //go:linkname RandR C.rand_r
 func RandR(*c.Uint) c.Int
 

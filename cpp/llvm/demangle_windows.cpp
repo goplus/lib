@@ -1,3 +1,7 @@
+//go:build llgo && windows
+
+#if defined(_WIN32)
+
 /*
  * Copyright (c) 2026 The XGo Authors (xgo.dev). All rights reserved.
  *
@@ -45,3 +49,5 @@ char *llgoLLVMRustDemangle(const char *data, size_t size) {
 }
 
 } // extern "C"
+
+#endif

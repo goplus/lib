@@ -17,55 +17,333 @@
 package atomic
 
 import (
+	std_atomic "sync/atomic"
 	"unsafe"
-)
-
-const (
-	LLGoPackage = "decl"
 )
 
 type valtype interface {
 	~int | ~uint | ~uintptr | ~int32 | ~uint32 | ~int64 | ~uint64 | ~unsafe.Pointer
 }
 
-// llgo:link Add llgo.atomicAdd
-func Add[T valtype](ptr *T, v T) T { return v }
+func isUnsafePointer[T valtype]() bool {
+	var zero T
+	_, ok := any(zero).(unsafe.Pointer)
+	return ok
+}
 
-// llgo:link Sub llgo.atomicSub
-func Sub[T valtype](ptr *T, v T) T { return v }
+func Add[T valtype](ptr *T, v T) T {
+	var zero T
+	if unsafe.Sizeof(zero) == 4 {
+		d := *(*uint32)(unsafe.Pointer(&v))
+		old := std_atomic.AddUint32((*uint32)(unsafe.Pointer(ptr)), d) - d
+		return *(*T)(unsafe.Pointer(&old))
+	}
+	d := *(*uint64)(unsafe.Pointer(&v))
+	old := std_atomic.AddUint64((*uint64)(unsafe.Pointer(ptr)), d) - d
+	return *(*T)(unsafe.Pointer(&old))
+}
 
-// llgo:link And llgo.atomicAnd
-func And[T valtype](ptr *T, v T) T { return v }
+func Sub[T valtype](ptr *T, v T) T {
+	var zero T
+	if unsafe.Sizeof(zero) == 4 {
+		d := *(*uint32)(unsafe.Pointer(&v))
+		old := std_atomic.AddUint32((*uint32)(unsafe.Pointer(ptr)), ^d+1) + d
+		return *(*T)(unsafe.Pointer(&old))
+	}
+	d := *(*uint64)(unsafe.Pointer(&v))
+	old := std_atomic.AddUint64((*uint64)(unsafe.Pointer(ptr)), ^d+1) + d
+	return *(*T)(unsafe.Pointer(&old))
+}
 
-// llgo:link NotAnd llgo.atomicNand
-func NotAnd[T valtype](ptr *T, v T) T { return v }
+func And[T valtype](ptr *T, v T) T {
+	var zero T
+	if unsafe.Sizeof(zero) == 4 {
+		p := (*uint32)(unsafe.Pointer(ptr))
+		mask := *(*uint32)(unsafe.Pointer(&v))
+		for {
+			old := std_atomic.LoadUint32(p)
+			if std_atomic.CompareAndSwapUint32(p, old, old&mask) {
+				return *(*T)(unsafe.Pointer(&old))
+			}
+		}
+	}
+	p := (*uint64)(unsafe.Pointer(ptr))
+	mask := *(*uint64)(unsafe.Pointer(&v))
+	for {
+		old := std_atomic.LoadUint64(p)
+		if std_atomic.CompareAndSwapUint64(p, old, old&mask) {
+			return *(*T)(unsafe.Pointer(&old))
+		}
+	}
+}
 
-// llgo:link Or llgo.atomicOr
-func Or[T valtype](ptr *T, v T) T { return v }
+func NotAnd[T valtype](ptr *T, v T) T {
+	var zero T
+	if unsafe.Sizeof(zero) == 4 {
+		p := (*uint32)(unsafe.Pointer(ptr))
+		mask := *(*uint32)(unsafe.Pointer(&v))
+		for {
+			old := std_atomic.LoadUint32(p)
+			if std_atomic.CompareAndSwapUint32(p, old, ^(old & mask)) {
+				return *(*T)(unsafe.Pointer(&old))
+			}
+		}
+	}
+	p := (*uint64)(unsafe.Pointer(ptr))
+	mask := *(*uint64)(unsafe.Pointer(&v))
+	for {
+		old := std_atomic.LoadUint64(p)
+		if std_atomic.CompareAndSwapUint64(p, old, ^(old & mask)) {
+			return *(*T)(unsafe.Pointer(&old))
+		}
+	}
+}
 
-// llgo:link Xor llgo.atomicXor
-func Xor[T valtype](ptr *T, v T) T { return v }
+func Or[T valtype](ptr *T, v T) T {
+	var zero T
+	if unsafe.Sizeof(zero) == 4 {
+		p := (*uint32)(unsafe.Pointer(ptr))
+		mask := *(*uint32)(unsafe.Pointer(&v))
+		for {
+			old := std_atomic.LoadUint32(p)
+			if std_atomic.CompareAndSwapUint32(p, old, old|mask) {
+				return *(*T)(unsafe.Pointer(&old))
+			}
+		}
+	}
+	p := (*uint64)(unsafe.Pointer(ptr))
+	mask := *(*uint64)(unsafe.Pointer(&v))
+	for {
+		old := std_atomic.LoadUint64(p)
+		if std_atomic.CompareAndSwapUint64(p, old, old|mask) {
+			return *(*T)(unsafe.Pointer(&old))
+		}
+	}
+}
 
-// llgo:link Max llgo.atomicMax
-func Max[T valtype](ptr *T, v T) T { return v }
+func Xor[T valtype](ptr *T, v T) T {
+	var zero T
+	if unsafe.Sizeof(zero) == 4 {
+		p := (*uint32)(unsafe.Pointer(ptr))
+		mask := *(*uint32)(unsafe.Pointer(&v))
+		for {
+			old := std_atomic.LoadUint32(p)
+			if std_atomic.CompareAndSwapUint32(p, old, old^mask) {
+				return *(*T)(unsafe.Pointer(&old))
+			}
+		}
+	}
+	p := (*uint64)(unsafe.Pointer(ptr))
+	mask := *(*uint64)(unsafe.Pointer(&v))
+	for {
+		old := std_atomic.LoadUint64(p)
+		if std_atomic.CompareAndSwapUint64(p, old, old^mask) {
+			return *(*T)(unsafe.Pointer(&old))
+		}
+	}
+}
 
-// llgo:link Min llgo.atomicMin
-func Min[T valtype](ptr *T, v T) T { return v }
+func Max[T valtype](ptr *T, v T) T {
+	var zero T
+	if unsafe.Sizeof(zero) == 4 {
+		p := (*int32)(unsafe.Pointer(ptr))
+		val := *(*int32)(unsafe.Pointer(&v))
+		for {
+			old := std_atomic.LoadInt32(p)
+			next := old
+			if val > next {
+				next = val
+			}
+			if std_atomic.CompareAndSwapInt32(p, old, next) {
+				return *(*T)(unsafe.Pointer(&old))
+			}
+		}
+	}
+	p := (*int64)(unsafe.Pointer(ptr))
+	val := *(*int64)(unsafe.Pointer(&v))
+	for {
+		old := std_atomic.LoadInt64(p)
+		next := old
+		if val > next {
+			next = val
+		}
+		if std_atomic.CompareAndSwapInt64(p, old, next) {
+			return *(*T)(unsafe.Pointer(&old))
+		}
+	}
+}
 
-// llgo:link UMax llgo.atomicUMax
-func UMax[T valtype](ptr *T, v T) T { return v }
+func Min[T valtype](ptr *T, v T) T {
+	var zero T
+	if unsafe.Sizeof(zero) == 4 {
+		p := (*int32)(unsafe.Pointer(ptr))
+		val := *(*int32)(unsafe.Pointer(&v))
+		for {
+			old := std_atomic.LoadInt32(p)
+			next := old
+			if val < next {
+				next = val
+			}
+			if std_atomic.CompareAndSwapInt32(p, old, next) {
+				return *(*T)(unsafe.Pointer(&old))
+			}
+		}
+	}
+	p := (*int64)(unsafe.Pointer(ptr))
+	val := *(*int64)(unsafe.Pointer(&v))
+	for {
+		old := std_atomic.LoadInt64(p)
+		next := old
+		if val < next {
+			next = val
+		}
+		if std_atomic.CompareAndSwapInt64(p, old, next) {
+			return *(*T)(unsafe.Pointer(&old))
+		}
+	}
+}
 
-// llgo:link UMin llgo.atomicUMin
-func UMin[T valtype](ptr *T, v T) T { return v }
+func UMax[T valtype](ptr *T, v T) T {
+	var zero T
+	if unsafe.Sizeof(zero) == 4 {
+		p := (*uint32)(unsafe.Pointer(ptr))
+		val := *(*uint32)(unsafe.Pointer(&v))
+		for {
+			old := std_atomic.LoadUint32(p)
+			next := old
+			if val > next {
+				next = val
+			}
+			if std_atomic.CompareAndSwapUint32(p, old, next) {
+				return *(*T)(unsafe.Pointer(&old))
+			}
+		}
+	}
+	p := (*uint64)(unsafe.Pointer(ptr))
+	val := *(*uint64)(unsafe.Pointer(&v))
+	for {
+		old := std_atomic.LoadUint64(p)
+		next := old
+		if val > next {
+			next = val
+		}
+		if std_atomic.CompareAndSwapUint64(p, old, next) {
+			return *(*T)(unsafe.Pointer(&old))
+		}
+	}
+}
 
-// llgo:link Load llgo.atomicLoad
-func Load[T valtype](ptr *T) T { return *ptr }
+func UMin[T valtype](ptr *T, v T) T {
+	var zero T
+	if unsafe.Sizeof(zero) == 4 {
+		p := (*uint32)(unsafe.Pointer(ptr))
+		val := *(*uint32)(unsafe.Pointer(&v))
+		for {
+			old := std_atomic.LoadUint32(p)
+			next := old
+			if val < next {
+				next = val
+			}
+			if std_atomic.CompareAndSwapUint32(p, old, next) {
+				return *(*T)(unsafe.Pointer(&old))
+			}
+		}
+	}
+	p := (*uint64)(unsafe.Pointer(ptr))
+	val := *(*uint64)(unsafe.Pointer(&v))
+	for {
+		old := std_atomic.LoadUint64(p)
+		next := old
+		if val < next {
+			next = val
+		}
+		if std_atomic.CompareAndSwapUint64(p, old, next) {
+			return *(*T)(unsafe.Pointer(&old))
+		}
+	}
+}
 
-// llgo:link Store llgo.atomicStore
-func Store[T valtype](ptr *T, v T) {}
+func Load[T valtype](ptr *T) T {
+	if isUnsafePointer[T]() {
+		v := std_atomic.LoadPointer((*unsafe.Pointer)(unsafe.Pointer(ptr)))
+		return *(*T)(unsafe.Pointer(&v))
+	}
+	var zero T
+	if unsafe.Sizeof(zero) == 4 {
+		v := std_atomic.LoadUint32((*uint32)(unsafe.Pointer(ptr)))
+		return *(*T)(unsafe.Pointer(&v))
+	}
+	v := std_atomic.LoadUint64((*uint64)(unsafe.Pointer(ptr)))
+	return *(*T)(unsafe.Pointer(&v))
+}
 
-// llgo:link Exchange llgo.atomicXchg
-func Exchange[T valtype](ptr *T, v T) T { return v }
+func Store[T valtype](ptr *T, v T) {
+	if isUnsafePointer[T]() {
+		std_atomic.StorePointer((*unsafe.Pointer)(unsafe.Pointer(ptr)), *(*unsafe.Pointer)(unsafe.Pointer(&v)))
+		return
+	}
+	var zero T
+	if unsafe.Sizeof(zero) == 4 {
+		std_atomic.StoreUint32((*uint32)(unsafe.Pointer(ptr)), *(*uint32)(unsafe.Pointer(&v)))
+		return
+	}
+	std_atomic.StoreUint64((*uint64)(unsafe.Pointer(ptr)), *(*uint64)(unsafe.Pointer(&v)))
+}
 
-// llgo:link CompareAndExchange llgo.atomicCmpXchg
-func CompareAndExchange[T valtype](ptr *T, old, new T) (T, bool) { return old, false }
+func Exchange[T valtype](ptr *T, v T) T {
+	if isUnsafePointer[T]() {
+		old := std_atomic.SwapPointer((*unsafe.Pointer)(unsafe.Pointer(ptr)), *(*unsafe.Pointer)(unsafe.Pointer(&v)))
+		return *(*T)(unsafe.Pointer(&old))
+	}
+	var zero T
+	if unsafe.Sizeof(zero) == 4 {
+		old := std_atomic.SwapUint32((*uint32)(unsafe.Pointer(ptr)), *(*uint32)(unsafe.Pointer(&v)))
+		return *(*T)(unsafe.Pointer(&old))
+	}
+	old := std_atomic.SwapUint64((*uint64)(unsafe.Pointer(ptr)), *(*uint64)(unsafe.Pointer(&v)))
+	return *(*T)(unsafe.Pointer(&old))
+}
+
+func CompareAndExchange[T valtype](ptr *T, old, new T) (T, bool) {
+	if isUnsafePointer[T]() {
+		p := (*unsafe.Pointer)(unsafe.Pointer(ptr))
+		o := *(*unsafe.Pointer)(unsafe.Pointer(&old))
+		n := *(*unsafe.Pointer)(unsafe.Pointer(&new))
+		for {
+			cur := std_atomic.LoadPointer(p)
+			if cur != o {
+				return *(*T)(unsafe.Pointer(&cur)), false
+			}
+			if std_atomic.CompareAndSwapPointer(p, o, n) {
+				return old, true
+			}
+		}
+	}
+	var zero T
+	if unsafe.Sizeof(zero) == 4 {
+		p := (*uint32)(unsafe.Pointer(ptr))
+		o := *(*uint32)(unsafe.Pointer(&old))
+		n := *(*uint32)(unsafe.Pointer(&new))
+		for {
+			cur := std_atomic.LoadUint32(p)
+			if cur != o {
+				return *(*T)(unsafe.Pointer(&cur)), false
+			}
+			if std_atomic.CompareAndSwapUint32(p, o, n) {
+				return old, true
+			}
+		}
+	}
+	p := (*uint64)(unsafe.Pointer(ptr))
+	o := *(*uint64)(unsafe.Pointer(&old))
+	n := *(*uint64)(unsafe.Pointer(&new))
+	for {
+		cur := std_atomic.LoadUint64(p)
+		if cur != o {
+			return *(*T)(unsafe.Pointer(&cur)), false
+		}
+		if std_atomic.CompareAndSwapUint64(p, o, n) {
+			return old, true
+		}
+	}
+}

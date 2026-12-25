@@ -38,5 +38,5 @@ import (
 // The operation may fail on some Unix flavors if src and dst are on different filesystems.
 // If successful, the renaming will be an atomic operation (this is a POSIX requirement).
 //
-//go:linkname Rename py.rename
+//go:linkname Rename py.os.rename
 func Rename(src, dst *py.Object) *py.Object

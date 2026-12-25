@@ -30,7 +30,7 @@ import (
 //
 // See https://numpy.org/doc/stable/reference/generated/numpy.arange.html#numpy-arange
 //
-//go:linkname Arange py.arange
+//go:linkname Arange py.numpy.arange
 func Arange(start, stop, step, dtype *py.Object) *py.Object
 
 // Return a new array of given shape and type, without initializing entries.
@@ -39,7 +39,7 @@ func Arange(start, stop, step, dtype *py.Object) *py.Object
 //
 // See https://numpy.org/doc/stable/reference/generated/numpy.empty.html#numpy-empty
 //
-//go:linkname Empty py.empty
+//go:linkname Empty py.numpy.empty
 func Empty(shape, dtype, order *py.Object) *py.Object
 
 // Return a new array of given shape and type, filled with zeros.
@@ -48,7 +48,7 @@ func Empty(shape, dtype, order *py.Object) *py.Object
 //
 // See https://numpy.org/doc/stable/reference/generated/numpy.zeros.html#numpy-zeros
 //
-//go:linkname Zeros py.zeros
+//go:linkname Zeros py.numpy.zeros
 func Zeros(shape, dtype, order *py.Object) *py.Object
 
 // Create an array.
@@ -57,7 +57,7 @@ func Zeros(shape, dtype, order *py.Object) *py.Object
 //
 // See https://numpy.org/doc/stable/reference/generated/numpy.array.html#numpy-array
 //
-//go:linkname Array py.array
+//go:linkname Array py.numpy.array
 func Array(object, dtype *py.Object) *py.Object
 
 // Convert the input to an array.
@@ -66,5 +66,5 @@ func Array(object, dtype *py.Object) *py.Object
 //
 // See https://numpy.org/doc/stable/reference/generated/numpy.asarray.html#numpy-asarray
 //
-//go:linkname AsArray py.asarray
+//go:linkname AsArray py.numpy.asarray
 func AsArray(a, dtype, order *py.Object) *py.Object
