@@ -1,15 +1,13 @@
 package statistics
 
-import (
-	_ "unsafe"
+import "github.com/goplus/lib/py"
 
-	"github.com/goplus/lib/py"
-)
+var pyMod = py.Module{Name: "statistics"}
 
 // Error function at x.
-//
-//go:linkname Erf py.statistics.erf
-func Erf(x *py.Object) *py.Object
+func Erf(x *py.Object) *py.Object {
+	return pyMod.Call("erf", x)
+}
 
 // Return the sample arithmetic mean of data.
 //
@@ -25,9 +23,9 @@ func Erf(x *py.Object) *py.Object
 //	Decimal('0.5625')
 //
 //	If ``data`` is empty, StatisticsError will be raised.
-//
-//go:linkname Mean py.statistics.mean
-func Mean(data *py.Object) *py.Object
+func Mean(data *py.Object) *py.Object {
+	return pyMod.Call("mean", data)
+}
 
 // Convert data to floats and compute the arithmetic mean.
 //
@@ -36,9 +34,9 @@ func Mean(data *py.Object) *py.Object
 //
 //	>>> fmean([3.5, 4.0, 5.25])
 //	4.25
-//
-//go:linkname Fmean py.statistics.fmean
-func Fmean(data *py.Object, weights *py.Object) *py.Object
+func Fmean(data *py.Object, weights *py.Object) *py.Object {
+	return pyMod.Call("fmean", data, weights)
+}
 
 // Convert data to floats and compute the geometric mean.
 //
@@ -50,9 +48,9 @@ func Fmean(data *py.Object, weights *py.Object) *py.Object
 //
 //	>>> round(geometric_mean([54, 24, 36]), 9)
 //	36.0
-//
-//go:linkname GeometricMean py.statistics.geometric_mean
-func GeometricMean(data *py.Object) *py.Object
+func GeometricMean(data *py.Object) *py.Object {
+	return pyMod.Call("geometric_mean", data)
+}
 
 // Return the harmonic mean of data.
 //
@@ -75,9 +73,9 @@ func GeometricMean(data *py.Object) *py.Object
 //
 //	If ``data`` is empty, or any element is less than zero,
 //	``harmonic_mean`` will raise ``StatisticsError``.
-//
-//go:linkname HarmonicMean py.statistics.harmonic_mean
-func HarmonicMean(data *py.Object, weights *py.Object) *py.Object
+func HarmonicMean(data *py.Object, weights *py.Object) *py.Object {
+	return pyMod.Call("harmonic_mean", data, weights)
+}
 
 // Return the median (middle value) of numeric data.
 //
@@ -89,9 +87,9 @@ func HarmonicMean(data *py.Object, weights *py.Object) *py.Object
 //	3
 //	>>> median([1, 3, 5, 7])
 //	4.0
-//
-//go:linkname Median py.statistics.median
-func Median(data *py.Object) *py.Object
+func Median(data *py.Object) *py.Object {
+	return pyMod.Call("median", data)
+}
 
 // Return the low median of numeric data.
 //
@@ -102,9 +100,9 @@ func Median(data *py.Object) *py.Object
 //	3
 //	>>> median_low([1, 3, 5, 7])
 //	3
-//
-//go:linkname MedianLow py.statistics.median_low
-func MedianLow(data *py.Object) *py.Object
+func MedianLow(data *py.Object) *py.Object {
+	return pyMod.Call("median_low", data)
+}
 
 // Return the high median of data.
 //
@@ -115,9 +113,9 @@ func MedianLow(data *py.Object) *py.Object
 //	3
 //	>>> median_high([1, 3, 5, 7])
 //	5
-//
-//go:linkname MedianHigh py.statistics.median_high
-func MedianHigh(data *py.Object) *py.Object
+func MedianHigh(data *py.Object) *py.Object {
+	return pyMod.Call("median_high", data)
+}
 
 // Estimates the median for numeric data binned around the midpoints
 //
@@ -160,9 +158,9 @@ func MedianHigh(data *py.Object) *py.Object
 //
 //	Inputs may be any numeric type that can be coerced to a float during
 //	the interpolation step.
-//
-//go:linkname MedianGrouped py.statistics.median_grouped
-func MedianGrouped(data *py.Object, interval *py.Object) *py.Object
+func MedianGrouped(data *py.Object, interval *py.Object) *py.Object {
+	return pyMod.Call("median_grouped", data, interval)
+}
 
 // Return the most common data point from discrete or nominal data.
 //
@@ -184,9 +182,9 @@ func MedianGrouped(data *py.Object, interval *py.Object) *py.Object
 //	    'red'
 //
 //	If *data* is empty, ``mode``, raises StatisticsError.
-//
-//go:linkname Mode py.statistics.mode
-func Mode(data *py.Object) *py.Object
+func Mode(data *py.Object) *py.Object {
+	return pyMod.Call("mode", data)
+}
 
 // Return a list of the most frequently occurring values.
 //
@@ -199,9 +197,9 @@ func Mode(data *py.Object) *py.Object
 //	['b', 'd', 'f']
 //	>>> multimode('')
 //	[]
-//
-//go:linkname Multimode py.statistics.multimode
-func Multimode(data *py.Object) *py.Object
+func Multimode(data *py.Object) *py.Object {
+	return pyMod.Call("multimode", data)
+}
 
 // Divide *data* into *n* continuous intervals with equal probability.
 //
@@ -217,9 +215,9 @@ func Multimode(data *py.Object) *py.Object
 //	If *method* is set to *inclusive*, *data* is treated as population
 //	data.  The minimum value is treated as the 0th percentile and the
 //	maximum value is treated as the 100th percentile.
-//
-//go:linkname Quantiles py.statistics.quantiles
-func Quantiles(data *py.Object) *py.Object
+func Quantiles(data *py.Object) *py.Object {
+	return pyMod.Call("quantiles", data)
+}
 
 // Return the sample variance of data.
 //
@@ -256,9 +254,9 @@ func Quantiles(data *py.Object) *py.Object
 //	>>> from fractions import Fraction as F
 //	>>> variance([F(1, 6), F(1, 2), F(5, 3)])
 //	Fraction(67, 108)
-//
-//go:linkname Variance py.statistics.variance
-func Variance(data *py.Object, xbar *py.Object) *py.Object
+func Variance(data *py.Object, xbar *py.Object) *py.Object {
+	return pyMod.Call("variance", data, xbar)
+}
 
 // Return the population variance of “data“.
 //
@@ -292,9 +290,9 @@ func Variance(data *py.Object, xbar *py.Object) *py.Object
 //	>>> from fractions import Fraction as F
 //	>>> pvariance([F(1, 4), F(5, 4), F(1, 2)])
 //	Fraction(13, 72)
-//
-//go:linkname Pvariance py.statistics.pvariance
-func Pvariance(data *py.Object, mu *py.Object) *py.Object
+func Pvariance(data *py.Object, mu *py.Object) *py.Object {
+	return pyMod.Call("pvariance", data, mu)
+}
 
 // Return the square root of the sample variance.
 //
@@ -302,9 +300,9 @@ func Pvariance(data *py.Object, mu *py.Object) *py.Object
 //
 //	>>> stdev([1.5, 2.5, 2.5, 2.75, 3.25, 4.75])
 //	1.0810874155219827
-//
-//go:linkname Stdev py.statistics.stdev
-func Stdev(data *py.Object, xbar *py.Object) *py.Object
+func Stdev(data *py.Object, xbar *py.Object) *py.Object {
+	return pyMod.Call("stdev", data, xbar)
+}
 
 // Return the square root of the population variance.
 //
@@ -312,9 +310,9 @@ func Stdev(data *py.Object, xbar *py.Object) *py.Object
 //
 //	>>> pstdev([1.5, 2.5, 2.5, 2.75, 3.25, 4.75])
 //	0.986893273527251
-//
-//go:linkname Pstdev py.statistics.pstdev
-func Pstdev(data *py.Object, mu *py.Object) *py.Object
+func Pstdev(data *py.Object, mu *py.Object) *py.Object {
+	return pyMod.Call("pstdev", data, mu)
+}
 
 // Covariance
 //
@@ -330,9 +328,9 @@ func Pstdev(data *py.Object, mu *py.Object) *py.Object
 //	-7.5
 //	>>> covariance(z, x)
 //	-7.5
-//
-//go:linkname Covariance py.statistics.covariance
-func Covariance(x *py.Object, y *py.Object) *py.Object
+func Covariance(x *py.Object, y *py.Object) *py.Object {
+	return pyMod.Call("covariance", x, y)
+}
 
 // Pearson's correlation coefficient
 //
@@ -355,9 +353,9 @@ func Covariance(x *py.Object, y *py.Object) *py.Object
 //	Spearman's rank correlation coefficient is appropriate for ordinal
 //	data or for continuous data that doesn't meet the linear proportion
 //	requirement for Pearson's correlation coefficient.
-//
-//go:linkname Correlation py.statistics.correlation
-func Correlation(x *py.Object, y *py.Object) *py.Object
+func Correlation(x *py.Object, y *py.Object) *py.Object {
+	return pyMod.Call("correlation", x, y)
+}
 
 // Slope and intercept for simple linear regression.
 //
@@ -394,6 +392,6 @@ func Correlation(x *py.Object, y *py.Object) *py.Object
 //	>>> y = [3 * x[i] + noise[i] for i in range(5)]
 //	>>> linear_regression(x, y, proportional=True)  #doctest: +ELLIPSIS
 //	LinearRegression(slope=3.02447542484..., intercept=0.0)
-//
-//go:linkname LinearRegression py.statistics.linear_regression
-func LinearRegression(x *py.Object, y *py.Object) *py.Object
+func LinearRegression(x *py.Object, y *py.Object) *py.Object {
+	return pyMod.Call("linear_regression", x, y)
+}

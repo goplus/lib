@@ -1,10 +1,8 @@
 package numpy
 
-import (
-	_ "unsafe"
+import "github.com/goplus/lib/py"
 
-	"github.com/goplus/lib/py"
-)
+var pyMod = py.Module{Name: "numpy"}
 
 // Show libraries and system information on which NumPy was built
 // and is being used
@@ -33,9 +31,9 @@ import (
 // -----
 //  1. The `'stdout'` mode will give more readable
 //     output if “pyyaml“ is installed
-//
-//go:linkname ShowConfig py.numpy.show_config
-func ShowConfig(mode *py.Object) *py.Object
+func ShowConfig(mode *py.Object) *py.Object {
+	return pyMod.Call("show_config", mode)
+}
 
 // Check if the array is Fortran contiguous but *not* C contiguous.
 //
@@ -105,9 +103,9 @@ func ShowConfig(mode *py.Object) *py.Object
 //
 // >>> np.isfortran(np.array([1, 2], order='F'))
 // False
-//
-//go:linkname Isfortran py.numpy.isfortran
-func Isfortran(a *py.Object) *py.Object
+func Isfortran(a *py.Object) *py.Object {
+	return pyMod.Call("isfortran", a)
+}
 
 // Return an array representing the indices of a grid.
 //
@@ -201,9 +199,9 @@ func Isfortran(a *py.Object) *py.Object
 //
 // >>> j        # column indices
 // array([[0, 1, 2]])
-//
-//go:linkname Indices py.numpy.indices
-func Indices(dimensions *py.Object, dtype *py.Object, sparse *py.Object) *py.Object
+func Indices(dimensions *py.Object, dtype *py.Object, sparse *py.Object) *py.Object {
+	return pyMod.Call("indices", dimensions, dtype, sparse)
+}
 
 // Construct an array by executing a function over each coordinate.
 //
@@ -280,9 +278,9 @@ func Indices(dimensions *py.Object, dtype *py.Object, sparse *py.Object) *py.Obj
 //
 //	[1, 2, 3],
 //	[2, 3, 4]])
-//
-//go:linkname Fromfunction py.numpy.fromfunction
-func Fromfunction(function *py.Object, shape *py.Object) *py.Object
+func Fromfunction(function *py.Object, shape *py.Object) *py.Object {
+	return pyMod.Call("fromfunction", function, shape)
+}
 
 // Returns True if the type of `element` is a scalar type.
 //
@@ -357,9 +355,9 @@ func Fromfunction(function *py.Object, shape *py.Object) *py.Object
 // >>> from numbers import Number
 // >>> np.isscalar(Number())
 // True
-//
-//go:linkname Isscalar py.numpy.isscalar
-func Isscalar(element *py.Object) *py.Object
+func Isscalar(element *py.Object) *py.Object {
+	return pyMod.Call("isscalar", element)
+}
 
 // Return the binary representation of the input number as a string.
 //
@@ -435,9 +433,9 @@ func Isscalar(element *py.Object) *py.Object
 // '101'
 // >>> np.binary_repr(-3, width=5)
 // '11101'
-//
-//go:linkname BinaryRepr py.numpy.binary_repr
-func BinaryRepr(num *py.Object, width *py.Object) *py.Object
+func BinaryRepr(num *py.Object, width *py.Object) *py.Object {
+	return pyMod.Call("binary_repr", num, width)
+}
 
 // Return a string representation of a number in the given base system.
 //
@@ -479,9 +477,9 @@ func BinaryRepr(num *py.Object, width *py.Object) *py.Object
 // 'A'
 // >>> np.base_repr(32, base=16)
 // '20'
-//
-//go:linkname BaseRepr py.numpy.base_repr
-func BaseRepr(number *py.Object, base *py.Object, padding *py.Object) *py.Object
+func BaseRepr(number *py.Object, base *py.Object, padding *py.Object) *py.Object {
+	return pyMod.Call("base_repr", number, base, padding)
+}
 
 // Return a new array of given shape and type, filled with ones.
 //
@@ -543,9 +541,9 @@ func BaseRepr(number *py.Object, base *py.Object, padding *py.Object) *py.Object
 // array([[1.,  1.],
 //
 //	[1.,  1.]])
-//
-//go:linkname Ones py.numpy.ones
-func Ones(shape *py.Object, dtype *py.Object, order *py.Object) *py.Object
+func Ones(shape *py.Object, dtype *py.Object, order *py.Object) *py.Object {
+	return pyMod.Call("ones", shape, dtype, order)
+}
 
 // Return the identity array.
 //
@@ -586,9 +584,9 @@ func Ones(shape *py.Object, dtype *py.Object, order *py.Object) *py.Object
 //
 //	[0.,  1.,  0.],
 //	[0.,  0.,  1.]])
-//
-//go:linkname Identity py.numpy.identity
-func Identity(n *py.Object, dtype *py.Object) *py.Object
+func Identity(n *py.Object, dtype *py.Object) *py.Object {
+	return pyMod.Call("identity", n, dtype)
+}
 
 // invert(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -698,9 +696,9 @@ func Identity(n *py.Object, dtype *py.Object) *py.Object
 // >>> x1 = np.array([True, False])
 // >>> ~x1
 // array([False,  True])
-//
-//go:linkname BitwiseNot py.numpy.bitwise_not
-func BitwiseNot(args ...interface{}) *py.Object
+func BitwiseNot(args ...interface{}) *py.Object {
+	return pyMod.CallAny("bitwise_not", args...)
+}
 
 // Return a new array of given shape and type, filled with `fill_value`.
 //
@@ -763,9 +761,9 @@ func BitwiseNot(args ...interface{}) *py.Object
 // array([[1, 2],
 //
 //	[1, 2]])
-//
-//go:linkname Full py.numpy.full
-func Full(shape *py.Object, fillValue *py.Object, dtype *py.Object, order *py.Object) *py.Object
+func Full(shape *py.Object, fillValue *py.Object, dtype *py.Object, order *py.Object) *py.Object {
+	return pyMod.Call("full", shape, fillValue, dtype, order)
+}
 
 // matmul(x1, x2, /, out=None, *, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj, axes, axis])
 //
@@ -906,9 +904,9 @@ func Full(shape *py.Object, fillValue *py.Object, dtype *py.Object, order *py.Ob
 // (-13+0j)
 //
 // .. versionadded:: 1.10.0
-//
-//go:linkname Matmul py.numpy.matmul
-func Matmul(args ...interface{}) *py.Object
+func Matmul(args ...interface{}) *py.Object {
+	return pyMod.CallAny("matmul", args...)
+}
 
 // absolute(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -980,9 +978,9 @@ func Matmul(args ...interface{}) *py.Object
 // >>> x = np.array([-1.2, 1.2])
 // >>> abs(x)
 // array([1.2, 1.2])
-//
-//go:linkname Absolute py.numpy.absolute
-func Absolute(args ...interface{}) *py.Object
+func Absolute(args ...interface{}) *py.Object {
+	return pyMod.CallAny("absolute", args...)
+}
 
 // add(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1049,9 +1047,9 @@ func Absolute(args ...interface{}) *py.Object
 //
 //	[ 3.,  5.,  7.],
 //	[ 6.,  8., 10.]])
-//
-//go:linkname Add py.numpy.add
-func Add(args ...interface{}) *py.Object
+func Add(args ...interface{}) *py.Object {
+	return pyMod.CallAny("add", args...)
+}
 
 // arccos(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1135,9 +1133,9 @@ func Add(args ...interface{}) *py.Object
 // >>> plt.plot(x, np.arccos(x))
 // >>> plt.axis('tight')
 // >>> plt.show()
-//
-//go:linkname Arccos py.numpy.arccos
-func Arccos(args ...interface{}) *py.Object
+func Arccos(args ...interface{}) *py.Object {
+	return pyMod.CallAny("arccos", args...)
+}
 
 // arccosh(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1213,9 +1211,9 @@ func Arccos(args ...interface{}) *py.Object
 // array([ 1.65745445,  2.99322285])
 // >>> np.arccosh(1)
 // 0.0
-//
-//go:linkname Arccosh py.numpy.arccosh
-func Arccosh(args ...interface{}) *py.Object
+func Arccosh(args ...interface{}) *py.Object {
+	return pyMod.CallAny("arccosh", args...)
+}
 
 // arcsin(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1290,9 +1288,9 @@ func Arccosh(args ...interface{}) *py.Object
 // -1.5707963267948966
 // >>> np.arcsin(0)
 // 0.0
-//
-//go:linkname Arcsin py.numpy.arcsin
-func Arcsin(args ...interface{}) *py.Object
+func Arcsin(args ...interface{}) *py.Object {
+	return pyMod.CallAny("arcsin", args...)
+}
 
 // arcsinh(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1363,9 +1361,9 @@ func Arcsin(args ...interface{}) *py.Object
 // --------
 // >>> np.arcsinh(np.array([np.e, 10.0]))
 // array([ 1.72538256,  2.99822295])
-//
-//go:linkname Arcsinh py.numpy.arcsinh
-func Arcsinh(args ...interface{}) *py.Object
+func Arcsinh(args ...interface{}) *py.Object {
+	return pyMod.CallAny("arcsinh", args...)
+}
 
 // arctan(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1452,9 +1450,9 @@ func Arcsinh(args ...interface{}) *py.Object
 // >>> plt.plot(x, np.arctan(x))
 // >>> plt.axis('tight')
 // >>> plt.show()
-//
-//go:linkname Arctan py.numpy.arctan
-func Arctan(args ...interface{}) *py.Object
+func Arctan(args ...interface{}) *py.Object {
+	return pyMod.CallAny("arctan", args...)
+}
 
 // arctan2(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1559,9 +1557,9 @@ func Arctan(args ...interface{}) *py.Object
 // array([ 1.57079633, -1.57079633])
 // >>> np.arctan2([0., 0., np.inf], [+0., -0., np.inf])
 // array([0.        , 3.14159265, 0.78539816])
-//
-//go:linkname Arctan2 py.numpy.arctan2
-func Arctan2(args ...interface{}) *py.Object
+func Arctan2(args ...interface{}) *py.Object {
+	return pyMod.CallAny("arctan2", args...)
+}
 
 // arctanh(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1636,9 +1634,9 @@ func Arctan2(args ...interface{}) *py.Object
 // --------
 // >>> np.arctanh([0, -0.5])
 // array([ 0.        , -0.54930614])
-//
-//go:linkname Arctanh py.numpy.arctanh
-func Arctanh(args ...interface{}) *py.Object
+func Arctanh(args ...interface{}) *py.Object {
+	return pyMod.CallAny("arctanh", args...)
+}
 
 // bitwise_and(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1723,9 +1721,9 @@ func Arctanh(args ...interface{}) *py.Object
 // >>> x2 = np.array([3, 14, 16])
 // >>> x1 & x2
 // array([ 2,  4, 16])
-//
-//go:linkname BitwiseAnd py.numpy.bitwise_and
-func BitwiseAnd(args ...interface{}) *py.Object
+func BitwiseAnd(args ...interface{}) *py.Object {
+	return pyMod.CallAny("bitwise_and", args...)
+}
 
 // bitwise_or(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1815,9 +1813,9 @@ func BitwiseAnd(args ...interface{}) *py.Object
 // >>> x2 = np.array([4, 4, 4])
 // >>> x1 | x2
 // array([  6,   5, 255])
-//
-//go:linkname BitwiseOr py.numpy.bitwise_or
-func BitwiseOr(args ...interface{}) *py.Object
+func BitwiseOr(args ...interface{}) *py.Object {
+	return pyMod.CallAny("bitwise_or", args...)
+}
 
 // bitwise_xor(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1900,9 +1898,9 @@ func BitwiseOr(args ...interface{}) *py.Object
 // >>> x2 = np.array([False, True])
 // >>> x1 ^ x2
 // array([ True, False])
-//
-//go:linkname BitwiseXor py.numpy.bitwise_xor
-func BitwiseXor(args ...interface{}) *py.Object
+func BitwiseXor(args ...interface{}) *py.Object {
+	return pyMod.CallAny("bitwise_xor", args...)
+}
 
 // cbrt(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -1950,9 +1948,9 @@ func BitwiseXor(args ...interface{}) *py.Object
 // --------
 // >>> np.cbrt([1,8,27])
 // array([ 1.,  2.,  3.])
-//
-//go:linkname Cbrt py.numpy.cbrt
-func Cbrt(args ...interface{}) *py.Object
+func Cbrt(args ...interface{}) *py.Object {
+	return pyMod.CallAny("cbrt", args...)
+}
 
 // ceil(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2004,9 +2002,9 @@ func Cbrt(args ...interface{}) *py.Object
 // >>> a = np.array([-1.7, -1.5, -0.2, 0.2, 1.5, 1.7, 2.0])
 // >>> np.ceil(a)
 // array([-1., -1., -0.,  1.,  2.,  2.,  2.])
-//
-//go:linkname Ceil py.numpy.ceil
-func Ceil(args ...interface{}) *py.Object
+func Ceil(args ...interface{}) *py.Object {
+	return pyMod.CallAny("ceil", args...)
+}
 
 // conjugate(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2066,9 +2064,9 @@ func Ceil(args ...interface{}) *py.Object
 // array([[ 1.-1.j,  0.-0.j],
 //
 //	[ 0.-0.j,  1.-1.j]])
-//
-//go:linkname Conj py.numpy.conj
-func Conj(args ...interface{}) *py.Object
+func Conj(args ...interface{}) *py.Object {
+	return pyMod.CallAny("conj", args...)
+}
 
 // conjugate(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2128,9 +2126,9 @@ func Conj(args ...interface{}) *py.Object
 // array([[ 1.-1.j,  0.-0.j],
 //
 //	[ 0.-0.j,  1.-1.j]])
-//
-//go:linkname Conjugate py.numpy.conjugate
-func Conjugate(args ...interface{}) *py.Object
+func Conjugate(args ...interface{}) *py.Object {
+	return pyMod.CallAny("conjugate", args...)
+}
 
 // copysign(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2191,9 +2189,9 @@ func Conjugate(args ...interface{}) *py.Object
 // array([-1., -0., -1.])
 // >>> np.copysign([-1, 0, 1], np.arange(3)-1)
 // array([-1.,  0.,  1.])
-//
-//go:linkname Copysign py.numpy.copysign
-func Copysign(args ...interface{}) *py.Object
+func Copysign(args ...interface{}) *py.Object {
+	return pyMod.CallAny("copysign", args...)
+}
 
 // cos(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2261,9 +2259,9 @@ func Copysign(args ...interface{}) *py.Object
 //	File "<stdin>", line 1, in <module>
 //
 // ValueError: operands could not be broadcast together with shapes (3,3) (2,2)
-//
-//go:linkname Cos py.numpy.cos
-func Cos(args ...interface{}) *py.Object
+func Cos(args ...interface{}) *py.Object {
+	return pyMod.CallAny("cos", args...)
+}
 
 // cosh(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2316,9 +2314,9 @@ func Cos(args ...interface{}) *py.Object
 // >>> x = np.linspace(-4, 4, 1000)
 // >>> plt.plot(x, np.cosh(x))
 // >>> plt.show()
-//
-//go:linkname Cosh py.numpy.cosh
-func Cosh(args ...interface{}) *py.Object
+func Cosh(args ...interface{}) *py.Object {
+	return pyMod.CallAny("cosh", args...)
+}
 
 // deg2rad(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2373,9 +2371,9 @@ func Cosh(args ...interface{}) *py.Object
 // --------
 // >>> np.deg2rad(180)
 // 3.1415926535897931
-//
-//go:linkname Deg2rad py.numpy.deg2rad
-func Deg2rad(args ...interface{}) *py.Object
+func Deg2rad(args ...interface{}) *py.Object {
+	return pyMod.CallAny("deg2rad", args...)
+}
 
 // degrees(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2434,9 +2432,9 @@ func Deg2rad(args ...interface{}) *py.Object
 // >>> r = np.degrees(rad, out)
 // >>> np.all(r == out)
 // True
-//
-//go:linkname Degrees py.numpy.degrees
-func Degrees(args ...interface{}) *py.Object
+func Degrees(args ...interface{}) *py.Object {
+	return pyMod.CallAny("degrees", args...)
+}
 
 // divide(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2517,9 +2515,9 @@ func Degrees(args ...interface{}) *py.Object
 //
 //	[1.5, 2. , 2.5],
 //	[3. , 3.5, 4. ]])
-//
-//go:linkname Divide py.numpy.divide
-func Divide(args ...interface{}) *py.Object
+func Divide(args ...interface{}) *py.Object {
+	return pyMod.CallAny("divide", args...)
+}
 
 // divmod(x1, x2[, out1, out2], / [, out=(None, None)], *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2595,9 +2593,9 @@ func Divide(args ...interface{}) *py.Object
 // >>> x = np.arange(5)
 // >>> divmod(x, 3)
 // (array([0, 0, 0, 1, 1]), array([0, 1, 2, 0, 1]))
-//
-//go:linkname Divmod py.numpy.divmod
-func Divmod(args ...interface{}) *py.Object
+func Divmod(args ...interface{}) *py.Object {
+	return pyMod.CallAny("divmod", args...)
+}
 
 // equal(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2662,9 +2660,9 @@ func Divmod(args ...interface{}) *py.Object
 // >>> b = np.array([2, 4, 2])
 // >>> a == b
 // array([ True,  True, False])
-//
-//go:linkname Equal py.numpy.equal
-func Equal(args ...interface{}) *py.Object
+func Equal(args ...interface{}) *py.Object {
+	return pyMod.CallAny("equal", args...)
+}
 
 // exp(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2753,9 +2751,9 @@ func Equal(args ...interface{}) *py.Object
 // ...            extent=[-2*np.pi, 2*np.pi, -2*np.pi, 2*np.pi], cmap='hsv')
 // >>> plt.title('Phase (angle) of exp(x)')
 // >>> plt.show()
-//
-//go:linkname Exp py.numpy.exp
-func Exp(args ...interface{}) *py.Object
+func Exp(args ...interface{}) *py.Object {
+	return pyMod.CallAny("exp", args...)
+}
 
 // exp2(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2807,9 +2805,9 @@ func Exp(args ...interface{}) *py.Object
 // --------
 // >>> np.exp2([2, 3])
 // array([ 4.,  8.])
-//
-//go:linkname Exp2 py.numpy.exp2
-func Exp2(args ...interface{}) *py.Object
+func Exp2(args ...interface{}) *py.Object {
+	return pyMod.CallAny("exp2", args...)
+}
 
 // expm1(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2868,9 +2866,9 @@ func Exp2(args ...interface{}) *py.Object
 // 1.00000000005e-10
 // >>> np.exp(1e-10) - 1
 // 1.000000082740371e-10
-//
-//go:linkname Expm1 py.numpy.expm1
-func Expm1(args ...interface{}) *py.Object
+func Expm1(args ...interface{}) *py.Object {
+	return pyMod.CallAny("expm1", args...)
+}
 
 // fabs(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2925,9 +2923,9 @@ func Expm1(args ...interface{}) *py.Object
 // 1.0
 // >>> np.fabs([-1.2, 1.2])
 // array([ 1.2,  1.2])
-//
-//go:linkname Fabs py.numpy.fabs
-func Fabs(args ...interface{}) *py.Object
+func Fabs(args ...interface{}) *py.Object {
+	return pyMod.CallAny("fabs", args...)
+}
 
 // floor(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -2986,9 +2984,9 @@ func Fabs(args ...interface{}) *py.Object
 // >>> a = np.array([-1.7, -1.5, -0.2, 0.2, 1.5, 1.7, 2.0])
 // >>> np.floor(a)
 // array([-2., -2., -1.,  0.,  1.,  1.,  2.])
-//
-//go:linkname Floor py.numpy.floor
-func Floor(args ...interface{}) *py.Object
+func Floor(args ...interface{}) *py.Object {
+	return pyMod.CallAny("floor", args...)
+}
 
 // floor_divide(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3058,9 +3056,9 @@ func Floor(args ...interface{}) *py.Object
 // >>> x1 = np.array([1., 2., 3., 4.])
 // >>> x1 // 2.5
 // array([0., 0., 1., 1.])
-//
-//go:linkname FloorDivide py.numpy.floor_divide
-func FloorDivide(args ...interface{}) *py.Object
+func FloorDivide(args ...interface{}) *py.Object {
+	return pyMod.CallAny("floor_divide", args...)
+}
 
 // float_power(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3166,9 +3164,9 @@ func FloorDivide(args ...interface{}) *py.Object
 //
 // >>> np.float_power(x3, 1.5, dtype=complex)
 // array([-1.83697020e-16-1.j, -1.46957616e-15-8.j])
-//
-//go:linkname FloatPower py.numpy.float_power
-func FloatPower(args ...interface{}) *py.Object
+func FloatPower(args ...interface{}) *py.Object {
+	return pyMod.CallAny("float_power", args...)
+}
 
 // fmax(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3256,9 +3254,9 @@ func FloatPower(args ...interface{}) *py.Object
 //
 // >>> np.fmax([np.nan, 0, np.nan],[0, np.nan, np.nan])
 // array([ 0.,  0., nan])
-//
-//go:linkname Fmax py.numpy.fmax
-func Fmax(args ...interface{}) *py.Object
+func Fmax(args ...interface{}) *py.Object {
+	return pyMod.CallAny("fmax", args...)
+}
 
 // fmin(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3346,9 +3344,9 @@ func Fmax(args ...interface{}) *py.Object
 //
 // >>> np.fmin([np.nan, 0, np.nan],[0, np.nan, np.nan])
 // array([ 0.,  0., nan])
-//
-//go:linkname Fmin py.numpy.fmin
-func Fmin(args ...interface{}) *py.Object
+func Fmin(args ...interface{}) *py.Object {
+	return pyMod.CallAny("fmin", args...)
+}
 
 // fmod(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3433,9 +3431,9 @@ func Fmin(args ...interface{}) *py.Object
 //
 //	[-1,  0],
 //	[ 1,  0]])
-//
-//go:linkname Fmod py.numpy.fmod
-func Fmod(args ...interface{}) *py.Object
+func Fmod(args ...interface{}) *py.Object {
+	return pyMod.CallAny("fmod", args...)
+}
 
 // frexp(x[, out1, out2], / [, out=(None, None)], *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3513,9 +3511,9 @@ func Fmod(args ...interface{}) *py.Object
 // array([0, 1, 2, 2, 3, 3, 3, 3, 4])
 // >>> y1 * 2**y2
 // array([ 0.,  1.,  2.,  3.,  4.,  5.,  6.,  7.,  8.])
-//
-//go:linkname Frexp py.numpy.frexp
-func Frexp(args ...interface{}) *py.Object
+func Frexp(args ...interface{}) *py.Object {
+	return pyMod.CallAny("frexp", args...)
+}
 
 // gcd(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3548,9 +3546,9 @@ func Frexp(args ...interface{}) *py.Object
 // 5
 // >>> np.gcd(np.arange(6), 20)
 // array([20,  1,  2,  1,  4,  5])
-//
-//go:linkname Gcd py.numpy.gcd
-func Gcd(args ...interface{}) *py.Object
+func Gcd(args ...interface{}) *py.Object {
+	return pyMod.CallAny("gcd", args...)
+}
 
 // heaviside(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3620,9 +3618,9 @@ func Gcd(args ...interface{}) *py.Object
 // array([ 0. ,  0.5,  1. ])
 // >>> np.heaviside([-1.5, 0, 2.0], 1)
 // array([ 0.,  1.,  1.])
-//
-//go:linkname Heaviside py.numpy.heaviside
-func Heaviside(args ...interface{}) *py.Object
+func Heaviside(args ...interface{}) *py.Object {
+	return pyMod.CallAny("heaviside", args...)
+}
 
 // hypot(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3684,9 +3682,9 @@ func Heaviside(args ...interface{}) *py.Object
 //
 //	[ 5.,  5.,  5.],
 //	[ 5.,  5.,  5.]])
-//
-//go:linkname Hypot py.numpy.hypot
-func Hypot(args ...interface{}) *py.Object
+func Hypot(args ...interface{}) *py.Object {
+	return pyMod.CallAny("hypot", args...)
+}
 
 // invert(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3796,9 +3794,9 @@ func Hypot(args ...interface{}) *py.Object
 // >>> x1 = np.array([True, False])
 // >>> ~x1
 // array([False,  True])
-//
-//go:linkname Invert py.numpy.invert
-func Invert(args ...interface{}) *py.Object
+func Invert(args ...interface{}) *py.Object {
+	return pyMod.CallAny("invert", args...)
+}
 
 // isfinite(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3878,9 +3876,9 @@ func Invert(args ...interface{}) *py.Object
 // array([0, 1, 0])
 // >>> y
 // array([0, 1, 0])
-//
-//go:linkname Isfinite py.numpy.isfinite
-func Isfinite(args ...interface{}) *py.Object
+func Isfinite(args ...interface{}) *py.Object {
+	return pyMod.CallAny("isfinite", args...)
+}
 
 // isinf(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -3953,9 +3951,9 @@ func Isfinite(args ...interface{}) *py.Object
 // array([1, 0, 1])
 // >>> y
 // array([1, 0, 1])
-//
-//go:linkname Isinf py.numpy.isinf
-func Isinf(args ...interface{}) *py.Object
+func Isinf(args ...interface{}) *py.Object {
+	return pyMod.CallAny("isinf", args...)
+}
 
 // isnan(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4012,9 +4010,9 @@ func Isinf(args ...interface{}) *py.Object
 // False
 // >>> np.isnan([np.log(-1.),1.,np.log(0)])
 // array([ True, False, False])
-//
-//go:linkname Isnan py.numpy.isnan
-func Isnan(args ...interface{}) *py.Object
+func Isnan(args ...interface{}) *py.Object {
+	return pyMod.CallAny("isnan", args...)
+}
 
 // isnat(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4068,9 +4066,9 @@ func Isnan(args ...interface{}) *py.Object
 // False
 // >>> np.isnat(np.array(["NaT", "2016-01-01"], dtype="datetime64[ns]"))
 // array([ True, False])
-//
-//go:linkname Isnat py.numpy.isnat
-func Isnat(args ...interface{}) *py.Object
+func Isnat(args ...interface{}) *py.Object {
+	return pyMod.CallAny("isnat", args...)
+}
 
 // lcm(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4105,9 +4103,9 @@ func Isnat(args ...interface{}) *py.Object
 // 120
 // >>> np.lcm(np.arange(6), 20)
 // array([ 0, 20, 20, 60, 20, 20])
-//
-//go:linkname Lcm py.numpy.lcm
-func Lcm(args ...interface{}) *py.Object
+func Lcm(args ...interface{}) *py.Object {
+	return pyMod.CallAny("lcm", args...)
+}
 
 // ldexp(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4175,9 +4173,9 @@ func Lcm(args ...interface{}) *py.Object
 // >>> x = np.arange(6)
 // >>> np.ldexp(*np.frexp(x))
 // array([ 0.,  1.,  2.,  3.,  4.,  5.])
-//
-//go:linkname Ldexp py.numpy.ldexp
-func Ldexp(args ...interface{}) *py.Object
+func Ldexp(args ...interface{}) *py.Object {
+	return pyMod.CallAny("ldexp", args...)
+}
 
 // left_shift(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4264,9 +4262,9 @@ func Ldexp(args ...interface{}) *py.Object
 // >>> x2 = np.array([1, 2, 3])
 // >>> x1 << x2
 // array([10, 20, 40])
-//
-//go:linkname LeftShift py.numpy.left_shift
-func LeftShift(args ...interface{}) *py.Object
+func LeftShift(args ...interface{}) *py.Object {
+	return pyMod.CallAny("left_shift", args...)
+}
 
 // less(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4324,9 +4322,9 @@ func LeftShift(args ...interface{}) *py.Object
 // >>> b = np.array([2, 2])
 // >>> a < b
 // array([ True, False])
-//
-//go:linkname Less py.numpy.less
-func Less(args ...interface{}) *py.Object
+func Less(args ...interface{}) *py.Object {
+	return pyMod.CallAny("less", args...)
+}
 
 // less_equal(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4385,9 +4383,9 @@ func Less(args ...interface{}) *py.Object
 // >>> b = np.array([2, 2, 2])
 // >>> a <= b
 // array([False,  True,  True])
-//
-//go:linkname LessEqual py.numpy.less_equal
-func LessEqual(args ...interface{}) *py.Object
+func LessEqual(args ...interface{}) *py.Object {
+	return pyMod.CallAny("less_equal", args...)
+}
 
 // log(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4467,9 +4465,9 @@ func LessEqual(args ...interface{}) *py.Object
 // --------
 // >>> np.log([1, np.e, np.e**2, 0])
 // array([  0.,   1.,   2., -Inf])
-//
-//go:linkname Log py.numpy.log
-func Log(args ...interface{}) *py.Object
+func Log(args ...interface{}) *py.Object {
+	return pyMod.CallAny("log", args...)
+}
 
 // log10(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4546,9 +4544,9 @@ func Log(args ...interface{}) *py.Object
 // --------
 // >>> np.log10([1e-15, -3.])
 // array([-15.,  nan])
-//
-//go:linkname Log10 py.numpy.log10
-func Log10(args ...interface{}) *py.Object
+func Log10(args ...interface{}) *py.Object {
+	return pyMod.CallAny("log10", args...)
+}
 
 // log1p(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4627,9 +4625,9 @@ func Log10(args ...interface{}) *py.Object
 // 1e-99
 // >>> np.log(1 + 1e-99)
 // 0.0
-//
-//go:linkname Log1p py.numpy.log1p
-func Log1p(args ...interface{}) *py.Object
+func Log1p(args ...interface{}) *py.Object {
+	return pyMod.CallAny("log1p", args...)
+}
 
 // log2(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4703,9 +4701,9 @@ func Log1p(args ...interface{}) *py.Object
 // >>> xi = np.array([0+1.j, 1, 2+0.j, 4.j])
 // >>> np.log2(xi)
 // array([ 0.+2.26618007j,  0.+0.j        ,  1.+0.j        ,  2.+2.26618007j])
-//
-//go:linkname Log2 py.numpy.log2
-func Log2(args ...interface{}) *py.Object
+func Log2(args ...interface{}) *py.Object {
+	return pyMod.CallAny("log2", args...)
+}
 
 // logaddexp(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4770,9 +4768,9 @@ func Log2(args ...interface{}) *py.Object
 // -113.87649168120691
 // >>> np.exp(prob12)
 // 3.5000000000000057e-50
-//
-//go:linkname Logaddexp py.numpy.logaddexp
-func Logaddexp(args ...interface{}) *py.Object
+func Logaddexp(args ...interface{}) *py.Object {
+	return pyMod.CallAny("logaddexp", args...)
+}
 
 // logaddexp2(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4837,9 +4835,9 @@ func Logaddexp(args ...interface{}) *py.Object
 // (-166.09640474436813, -164.77447664948076, -164.28904982231052)
 // >>> 2**prob12
 // 3.4999999999999914e-50
-//
-//go:linkname Logaddexp2 py.numpy.logaddexp2
-func Logaddexp2(args ...interface{}) *py.Object
+func Logaddexp2(args ...interface{}) *py.Object {
+	return pyMod.CallAny("logaddexp2", args...)
+}
 
 // logical_and(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4905,9 +4903,9 @@ func Logaddexp2(args ...interface{}) *py.Object
 // >>> b = np.array([False, False])
 // >>> a & b
 // array([False, False])
-//
-//go:linkname LogicalAnd py.numpy.logical_and
-func LogicalAnd(args ...interface{}) *py.Object
+func LogicalAnd(args ...interface{}) *py.Object {
+	return pyMod.CallAny("logical_and", args...)
+}
 
 // logical_not(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -4962,9 +4960,9 @@ func LogicalAnd(args ...interface{}) *py.Object
 // >>> x = np.arange(5)
 // >>> np.logical_not(x<3)
 // array([False, False, False,  True,  True])
-//
-//go:linkname LogicalNot py.numpy.logical_not
-func LogicalNot(args ...interface{}) *py.Object
+func LogicalNot(args ...interface{}) *py.Object {
+	return pyMod.CallAny("logical_not", args...)
+}
 
 // logical_or(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5030,9 +5028,9 @@ func LogicalNot(args ...interface{}) *py.Object
 // >>> b = np.array([False, False])
 // >>> a | b
 // array([ True, False])
-//
-//go:linkname LogicalOr py.numpy.logical_or
-func LogicalOr(args ...interface{}) *py.Object
+func LogicalOr(args ...interface{}) *py.Object {
+	return pyMod.CallAny("logical_or", args...)
+}
 
 // logical_xor(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5096,9 +5094,9 @@ func LogicalOr(args ...interface{}) *py.Object
 // array([[ True, False],
 //
 //	[False,  True]])
-//
-//go:linkname LogicalXor py.numpy.logical_xor
-func LogicalXor(args ...interface{}) *py.Object
+func LogicalXor(args ...interface{}) *py.Object {
+	return pyMod.CallAny("logical_xor", args...)
+}
 
 // maximum(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5187,9 +5185,9 @@ func LogicalXor(args ...interface{}) *py.Object
 // array([nan, nan, nan])
 // >>> np.maximum(np.Inf, 1)
 // inf
-//
-//go:linkname Maximum py.numpy.maximum
-func Maximum(args ...interface{}) *py.Object
+func Maximum(args ...interface{}) *py.Object {
+	return pyMod.CallAny("maximum", args...)
+}
 
 // minimum(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5278,9 +5276,9 @@ func Maximum(args ...interface{}) *py.Object
 // array([nan, nan, nan])
 // >>> np.minimum(-np.Inf, 1)
 // -inf
-//
-//go:linkname Minimum py.numpy.minimum
-func Minimum(args ...interface{}) *py.Object
+func Minimum(args ...interface{}) *py.Object {
+	return pyMod.CallAny("minimum", args...)
+}
 
 // remainder(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5367,9 +5365,9 @@ func Minimum(args ...interface{}) *py.Object
 // >>> x1 = np.arange(7)
 // >>> x1 % 5
 // array([0, 1, 2, 3, 4, 0, 1])
-//
-//go:linkname Mod py.numpy.mod
-func Mod(args ...interface{}) *py.Object
+func Mod(args ...interface{}) *py.Object {
+	return pyMod.CallAny("mod", args...)
+}
 
 // modf(x[, out1, out2], / [, out=(None, None)], *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5433,9 +5431,9 @@ func Mod(args ...interface{}) *py.Object
 // (array([ 0. ,  0.5]), array([ 0.,  3.]))
 // >>> np.modf(-0.5)
 // (-0.5, -0)
-//
-//go:linkname Modf py.numpy.modf
-func Modf(args ...interface{}) *py.Object
+func Modf(args ...interface{}) *py.Object {
+	return pyMod.CallAny("modf", args...)
+}
 
 // multiply(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5504,9 +5502,9 @@ func Modf(args ...interface{}) *py.Object
 //
 //	[  0.,   4.,  10.],
 //	[  0.,   7.,  16.]])
-//
-//go:linkname Multiply py.numpy.multiply
-func Multiply(args ...interface{}) *py.Object
+func Multiply(args ...interface{}) *py.Object {
+	return pyMod.CallAny("multiply", args...)
+}
 
 // negative(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5557,9 +5555,9 @@ func Multiply(args ...interface{}) *py.Object
 // >>> x1 = np.array(([1., -1.]))
 // >>> -x1
 // array([-1.,  1.])
-//
-//go:linkname Negative py.numpy.negative
-func Negative(args ...interface{}) *py.Object
+func Negative(args ...interface{}) *py.Object {
+	return pyMod.CallAny("negative", args...)
+}
 
 // nextafter(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5612,9 +5610,9 @@ func Negative(args ...interface{}) *py.Object
 // True
 // >>> np.nextafter([1, 2], [2, 1]) == [eps + 1, 2 - eps]
 // array([ True,  True])
-//
-//go:linkname Nextafter py.numpy.nextafter
-func Nextafter(args ...interface{}) *py.Object
+func Nextafter(args ...interface{}) *py.Object {
+	return pyMod.CallAny("nextafter", args...)
+}
 
 // not_equal(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5677,9 +5675,9 @@ func Nextafter(args ...interface{}) *py.Object
 // >>> b = np.array([1., 3.])
 // >>> a != b
 // array([False,  True])
-//
-//go:linkname NotEqual py.numpy.not_equal
-func NotEqual(args ...interface{}) *py.Object
+func NotEqual(args ...interface{}) *py.Object {
+	return pyMod.CallAny("not_equal", args...)
+}
 
 // positive(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5718,9 +5716,9 @@ func NotEqual(args ...interface{}) *py.Object
 // >>> x1 = np.array(([1., -1.]))
 // >>> +x1
 // array([ 1., -1.])
-//
-//go:linkname Positive py.numpy.positive
-func Positive(args ...interface{}) *py.Object
+func Positive(args ...interface{}) *py.Object {
+	return pyMod.CallAny("positive", args...)
+}
 
 // power(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5831,9 +5829,9 @@ func Positive(args ...interface{}) *py.Object
 //
 // >>> np.power(x3, 1.5, dtype=complex)
 // array([-1.83697020e-16-1.j, -1.46957616e-15-8.j])
-//
-//go:linkname Power py.numpy.power
-func Power(args ...interface{}) *py.Object
+func Power(args ...interface{}) *py.Object {
+	return pyMod.CallAny("power", args...)
+}
 
 // rad2deg(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5888,9 +5886,9 @@ func Power(args ...interface{}) *py.Object
 // --------
 // >>> np.rad2deg(np.pi/2)
 // 90.0
-//
-//go:linkname Rad2deg py.numpy.rad2deg
-func Rad2deg(args ...interface{}) *py.Object
+func Rad2deg(args ...interface{}) *py.Object {
+	return pyMod.CallAny("rad2deg", args...)
+}
 
 // radians(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -5949,9 +5947,9 @@ func Rad2deg(args ...interface{}) *py.Object
 // >>> ret = np.radians(deg, out)
 // >>> ret is out
 // True
-//
-//go:linkname Radians py.numpy.radians
-func Radians(args ...interface{}) *py.Object
+func Radians(args ...interface{}) *py.Object {
+	return pyMod.CallAny("radians", args...)
+}
 
 // reciprocal(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6009,9 +6007,9 @@ func Radians(args ...interface{}) *py.Object
 // 0.5
 // >>> np.reciprocal([1, 2., 3.33])
 // array([ 1.       ,  0.5      ,  0.3003003])
-//
-//go:linkname Reciprocal py.numpy.reciprocal
-func Reciprocal(args ...interface{}) *py.Object
+func Reciprocal(args ...interface{}) *py.Object {
+	return pyMod.CallAny("reciprocal", args...)
+}
 
 // remainder(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6098,9 +6096,9 @@ func Reciprocal(args ...interface{}) *py.Object
 // >>> x1 = np.arange(7)
 // >>> x1 % 5
 // array([0, 1, 2, 3, 4, 0, 1])
-//
-//go:linkname Remainder py.numpy.remainder
-func Remainder(args ...interface{}) *py.Object
+func Remainder(args ...interface{}) *py.Object {
+	return pyMod.CallAny("remainder", args...)
+}
 
 // right_shift(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6176,9 +6174,9 @@ func Remainder(args ...interface{}) *py.Object
 // >>> x2 = np.array([1,2,3])
 // >>> x1 >> x2
 // array([5, 2, 1])
-//
-//go:linkname RightShift py.numpy.right_shift
-func RightShift(args ...interface{}) *py.Object
+func RightShift(args ...interface{}) *py.Object {
+	return pyMod.CallAny("right_shift", args...)
+}
 
 // rint(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6233,9 +6231,9 @@ func RightShift(args ...interface{}) *py.Object
 // >>> a = np.array([-1.7, -1.5, -0.2, 0.2, 1.5, 1.7, 2.0])
 // >>> np.rint(a)
 // array([-2., -2., -0.,  0.,  2.,  2.,  2.])
-//
-//go:linkname Rint py.numpy.rint
-func Rint(args ...interface{}) *py.Object
+func Rint(args ...interface{}) *py.Object {
+	return pyMod.CallAny("rint", args...)
+}
 
 // sign(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6297,9 +6295,9 @@ func Rint(args ...interface{}) *py.Object
 // 0
 // >>> np.sign(5-2j)
 // (1+0j)
-//
-//go:linkname Sign py.numpy.sign
-func Sign(args ...interface{}) *py.Object
+func Sign(args ...interface{}) *py.Object {
+	return pyMod.CallAny("sign", args...)
+}
 
 // signbit(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6345,9 +6343,9 @@ func Sign(args ...interface{}) *py.Object
 // True
 // >>> np.signbit(np.array([1, -2.3, 2.1]))
 // array([False,  True, False])
-//
-//go:linkname Signbit py.numpy.signbit
-func Signbit(args ...interface{}) *py.Object
+func Signbit(args ...interface{}) *py.Object {
+	return pyMod.CallAny("signbit", args...)
+}
 
 // sin(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6426,9 +6424,9 @@ func Signbit(args ...interface{}) *py.Object
 // >>> plt.ylabel('sin(x)')
 // >>> plt.axis('tight')
 // >>> plt.show()
-//
-//go:linkname Sin py.numpy.sin
-func Sin(args ...interface{}) *py.Object
+func Sin(args ...interface{}) *py.Object {
+	return pyMod.CallAny("sin", args...)
+}
 
 // sinh(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6504,9 +6502,9 @@ func Sin(args ...interface{}) *py.Object
 //	File "<stdin>", line 1, in <module>
 //
 // ValueError: operands could not be broadcast together with shapes (3,3) (2,2)
-//
-//go:linkname Sinh py.numpy.sinh
-func Sinh(args ...interface{}) *py.Object
+func Sinh(args ...interface{}) *py.Object {
+	return pyMod.CallAny("sinh", args...)
+}
 
 // spacing(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6559,9 +6557,9 @@ func Sinh(args ...interface{}) *py.Object
 // --------
 // >>> np.spacing(1) == np.finfo(np.float64).eps
 // True
-//
-//go:linkname Spacing py.numpy.spacing
-func Spacing(args ...interface{}) *py.Object
+func Spacing(args ...interface{}) *py.Object {
+	return pyMod.CallAny("spacing", args...)
+}
 
 // sqrt(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6630,9 +6628,9 @@ func Spacing(args ...interface{}) *py.Object
 //
 // >>> np.sqrt([4, -1, np.inf])
 // array([ 2., nan, inf])
-//
-//go:linkname Sqrt py.numpy.sqrt
-func Sqrt(args ...interface{}) *py.Object
+func Sqrt(args ...interface{}) *py.Object {
+	return pyMod.CallAny("sqrt", args...)
+}
 
 // square(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6682,9 +6680,9 @@ func Sqrt(args ...interface{}) *py.Object
 // --------
 // >>> np.square([-1j, 1])
 // array([-1.-0.j,  1.+0.j])
-//
-//go:linkname Square py.numpy.square
-func Square(args ...interface{}) *py.Object
+func Square(args ...interface{}) *py.Object {
+	return pyMod.CallAny("square", args...)
+}
 
 // subtract(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6753,9 +6751,9 @@ func Square(args ...interface{}) *py.Object
 //
 //	[3., 3., 3.],
 //	[6., 6., 6.]])
-//
-//go:linkname Subtract py.numpy.subtract
-func Subtract(args ...interface{}) *py.Object
+func Subtract(args ...interface{}) *py.Object {
+	return pyMod.CallAny("subtract", args...)
+}
 
 // tan(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6827,9 +6825,9 @@ func Subtract(args ...interface{}) *py.Object
 //	File "<stdin>", line 1, in <module>
 //
 // ValueError: operands could not be broadcast together with shapes (3,3) (2,2)
-//
-//go:linkname Tan py.numpy.tan
-func Tan(args ...interface{}) *py.Object
+func Tan(args ...interface{}) *py.Object {
+	return pyMod.CallAny("tan", args...)
+}
 
 // tanh(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6906,9 +6904,9 @@ func Tan(args ...interface{}) *py.Object
 //	File "<stdin>", line 1, in <module>
 //
 // ValueError: operands could not be broadcast together with shapes (3,3) (2,2)
-//
-//go:linkname Tanh py.numpy.tanh
-func Tanh(args ...interface{}) *py.Object
+func Tanh(args ...interface{}) *py.Object {
+	return pyMod.CallAny("tanh", args...)
+}
 
 // divide(x1, x2, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -6989,9 +6987,9 @@ func Tanh(args ...interface{}) *py.Object
 //
 //	[1.5, 2. , 2.5],
 //	[3. , 3.5, 4. ]])
-//
-//go:linkname TrueDivide py.numpy.true_divide
-func TrueDivide(args ...interface{}) *py.Object
+func TrueDivide(args ...interface{}) *py.Object {
+	return pyMod.CallAny("true_divide", args...)
+}
 
 // trunc(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -7048,9 +7046,9 @@ func TrueDivide(args ...interface{}) *py.Object
 // >>> a = np.array([-1.7, -1.5, -0.2, 0.2, 1.5, 1.7, 2.0])
 // >>> np.trunc(a)
 // array([-1., -1., -0.,  0.,  1.,  1.,  2.])
-//
-//go:linkname Trunc py.numpy.trunc
-func Trunc(args ...interface{}) *py.Object
+func Trunc(args ...interface{}) *py.Object {
+	return pyMod.CallAny("trunc", args...)
+}
 
 // Return the scalar dtype or NumPy equivalent of Python type of an object.
 //
@@ -7090,9 +7088,9 @@ func Trunc(args ...interface{}) *py.Object
 //
 // >>> np.obj2sctype(1, default=list)
 // <class 'list'>
-//
-//go:linkname Obj2sctype py.numpy.obj2sctype
-func Obj2sctype(rep *py.Object, default_ *py.Object) *py.Object
+func Obj2sctype(rep *py.Object, default_ *py.Object) *py.Object {
+	return pyMod.Call("obj2sctype", rep, default_)
+}
 
 // Return the string representation of a scalar dtype.
 //
@@ -7135,9 +7133,9 @@ func Obj2sctype(rep *py.Object, default_ *py.Object) *py.Object
 // 'D'
 // >>> np.sctype2char(list)
 // 'O'
-//
-//go:linkname Sctype2char py.numpy.sctype2char
-func Sctype2char(sctype *py.Object) *py.Object
+func Sctype2char(sctype *py.Object) *py.Object {
+	return pyMod.Call("sctype2char", sctype)
+}
 
 // Return the scalar type of highest precision of the same kind as the input.
 //
@@ -7175,9 +7173,9 @@ func Sctype2char(sctype *py.Object) *py.Object
 // <class 'numpy.int64'>
 // >>> np.maximum_sctype('f4')
 // <class 'numpy.float128'> # may vary
-//
-//go:linkname MaximumSctype py.numpy.maximum_sctype
-func MaximumSctype(t *py.Object) *py.Object
+func MaximumSctype(t *py.Object) *py.Object {
+	return pyMod.Call("maximum_sctype", t)
+}
 
 // Determines whether the given object represents a scalar data-type.
 //
@@ -7211,9 +7209,9 @@ func MaximumSctype(t *py.Object) *py.Object
 //
 // >>> np.issctype(np.dtype('str'))
 // True
-//
-//go:linkname Issctype py.numpy.issctype
-func Issctype(rep *py.Object) *py.Object
+func Issctype(rep *py.Object) *py.Object {
+	return pyMod.Call("issctype", rep)
+}
 
 // Determine common type following standard coercion rules.
 //
@@ -7276,9 +7274,9 @@ func Issctype(rep *py.Object) *py.Object
 //
 // >>> np.find_common_type(['f4', 'f4', 'i4'], ['c8'])
 // dtype('complex128')
-//
-//go:linkname FindCommonType py.numpy.find_common_type
-func FindCommonType(arrayTypes *py.Object, scalarTypes *py.Object) *py.Object
+func FindCommonType(arrayTypes *py.Object, scalarTypes *py.Object) *py.Object {
+	return pyMod.Call("find_common_type", arrayTypes, scalarTypes)
+}
 
 // Returns True if first argument is a typecode lower/equal in type hierarchy.
 //
@@ -7335,9 +7333,9 @@ func FindCommonType(arrayTypes *py.Object, scalarTypes *py.Object) *py.Object
 // True
 // >>> np.issubdtype('i4', np.signedinteger)
 // True
-//
-//go:linkname Issubdtype py.numpy.issubdtype
-func Issubdtype(arg1 *py.Object, arg2 *py.Object) *py.Object
+func Issubdtype(arg1 *py.Object, arg2 *py.Object) *py.Object {
+	return pyMod.Call("issubdtype", arg1, arg2)
+}
 
 // Set a Python function to be used when pretty printing arrays.
 //
@@ -7389,9 +7387,9 @@ func Issubdtype(arg1 *py.Object, arg2 *py.Object) *py.Object
 // 'random'
 // >>> x.__repr__()
 // 'array([0, 1, 2, 3])'
-//
-//go:linkname SetStringFunction py.numpy.set_string_function
-func SetStringFunction(f *py.Object, repr *py.Object) *py.Object
+func SetStringFunction(f *py.Object, repr *py.Object) *py.Object {
+	return pyMod.Call("set_string_function", f, repr)
+}
 
 // Set printing options.
 //
@@ -7568,9 +7566,9 @@ func SetStringFunction(f *py.Object, repr *py.Object) *py.Object
 // >>> with np.printoptions(precision=2, suppress=True, threshold=5):
 // ...     np.linspace(0, 10, 10)
 // array([ 0.  ,  1.11,  2.22, ...,  7.78,  8.89, 10.  ])
-//
-//go:linkname SetPrintoptions py.numpy.set_printoptions
-func SetPrintoptions(precision *py.Object, threshold *py.Object, edgeitems *py.Object, linewidth *py.Object, suppress *py.Object, nanstr *py.Object, infstr *py.Object, formatter *py.Object, sign *py.Object, floatmode *py.Object) *py.Object
+func SetPrintoptions(precision *py.Object, threshold *py.Object, edgeitems *py.Object, linewidth *py.Object, suppress *py.Object, nanstr *py.Object, infstr *py.Object, formatter *py.Object, sign *py.Object, floatmode *py.Object) *py.Object {
+	return pyMod.Call("set_printoptions", precision, threshold, edgeitems, linewidth, suppress, nanstr, infstr, formatter, sign, floatmode)
+}
 
 // Return the current print options.
 //
@@ -7595,9 +7593,9 @@ func SetPrintoptions(precision *py.Object, threshold *py.Object, edgeitems *py.O
 // See Also
 // --------
 // set_printoptions, printoptions, set_string_function
-//
-//go:linkname GetPrintoptions py.numpy.get_printoptions
-func GetPrintoptions() *py.Object
+func GetPrintoptions() *py.Object {
+	return pyMod.Call("get_printoptions")
+}
 
 // Context manager for setting print options.
 //
@@ -7621,9 +7619,9 @@ func GetPrintoptions() *py.Object
 //	See Also
 //	--------
 //	set_printoptions, get_printoptions
-//
-//go:linkname Printoptions py.numpy.printoptions
-func Printoptions(args ...interface{}) *py.Object
+func Printoptions(args ...interface{}) *py.Object {
+	return pyMod.CallAny("printoptions", args...)
+}
 
 // Format a floating-point scalar as a decimal string in positional notation.
 //
@@ -7714,9 +7712,9 @@ func Printoptions(args ...interface{}) *py.Object
 // '0.3'
 // >>> np.format_float_positional(np.float16(0.3), unique=False, precision=10)
 // '0.3000488281'
-//
-//go:linkname FormatFloatPositional py.numpy.format_float_positional
-func FormatFloatPositional(x *py.Object, precision *py.Object, unique *py.Object, fractional *py.Object, trim *py.Object, sign *py.Object, padLeft *py.Object, padRight *py.Object, minDigits *py.Object) *py.Object
+func FormatFloatPositional(x *py.Object, precision *py.Object, unique *py.Object, fractional *py.Object, trim *py.Object, sign *py.Object, padLeft *py.Object, padRight *py.Object, minDigits *py.Object) *py.Object {
+	return pyMod.Call("format_float_positional", x, precision, unique, fractional, trim, sign, padLeft, padRight, minDigits)
+}
 
 // Format a floating-point scalar as a decimal string in scientific notation.
 //
@@ -7797,9 +7795,9 @@ func FormatFloatPositional(x *py.Object, precision *py.Object, unique *py.Object
 // '1.230000071797338e+24'
 // >>> np.format_float_scientific(s, exp_digits=4)
 // '1.23e+0024'
-//
-//go:linkname FormatFloatScientific py.numpy.format_float_scientific
-func FormatFloatScientific(x *py.Object, precision *py.Object, unique *py.Object, trim *py.Object, sign *py.Object, padLeft *py.Object, expDigits *py.Object, minDigits *py.Object) *py.Object
+func FormatFloatScientific(x *py.Object, precision *py.Object, unique *py.Object, trim *py.Object, sign *py.Object, padLeft *py.Object, expDigits *py.Object, minDigits *py.Object) *py.Object {
+	return pyMod.Call("format_float_scientific", x, precision, unique, trim, sign, padLeft, expDigits, minDigits)
+}
 
 // Return an ndarray of the provided type that satisfies requirements.
 //
@@ -7882,9 +7880,9 @@ func FormatFloatScientific(x *py.Object, precision *py.Object, unique *py.Object
 //	WRITEABLE : True
 //	ALIGNED : True
 //	WRITEBACKIFCOPY : False
-//
-//go:linkname Require py.numpy.require
-func Require(a *py.Object, dtype *py.Object, requirements *py.Object) *py.Object
+func Require(a *py.Object, dtype *py.Object, requirements *py.Object) *py.Object {
+	return pyMod.Call("require", a, dtype, requirements)
+}
 
 // Set how floating-point errors are handled.
 //
@@ -7969,9 +7967,9 @@ func Require(a *py.Object, dtype *py.Object, requirements *py.Object) *py.Object
 // {'divide': 'print', 'over': 'print', 'under': 'print', 'invalid': 'print'}
 // >>> np.int16(32000) * np.int16(3)
 // 30464
-//
-//go:linkname Seterr py.numpy.seterr
-func Seterr(all *py.Object, divide *py.Object, over *py.Object, under *py.Object, invalid *py.Object) *py.Object
+func Seterr(all *py.Object, divide *py.Object, over *py.Object, under *py.Object, invalid *py.Object) *py.Object {
+	return pyMod.Call("seterr", all, divide, over, under, invalid)
+}
 
 // Get the current way of handling floating-point errors.
 //
@@ -8005,9 +8003,9 @@ func Seterr(all *py.Object, divide *py.Object, over *py.Object, under *py.Object
 // {'divide': 'warn', 'over': 'raise', 'under': 'warn', 'invalid': 'warn'}
 // >>> np.arange(3.) / np.arange(3.)
 // array([nan,  1.,  1.])
-//
-//go:linkname Geterr py.numpy.geterr
-func Geterr() *py.Object
+func Geterr() *py.Object {
+	return pyMod.Call("geterr")
+}
 
 // Set the size of the buffer used in ufuncs.
 //
@@ -8016,9 +8014,9 @@ func Geterr() *py.Object
 // size : int
 //
 //	Size of buffer.
-//
-//go:linkname Setbufsize py.numpy.setbufsize
-func Setbufsize(size *py.Object) *py.Object
+func Setbufsize(size *py.Object) *py.Object {
+	return pyMod.Call("setbufsize", size)
+}
 
 // Return the size of the buffer used in ufuncs.
 //
@@ -8027,9 +8025,9 @@ func Setbufsize(size *py.Object) *py.Object
 // getbufsize : int
 //
 //	Size of ufunc buffer in bytes.
-//
-//go:linkname Getbufsize py.numpy.getbufsize
-func Getbufsize() *py.Object
+func Getbufsize() *py.Object {
+	return pyMod.Call("getbufsize")
+}
 
 // Set the floating-point error callback function or log object.
 //
@@ -8110,9 +8108,9 @@ func Getbufsize() *py.Object
 // <numpy.core.numeric.Log object at 0x...>
 // >>> np.seterr(**save_err)
 // {'divide': 'log', 'over': 'log', 'under': 'log', 'invalid': 'log'}
-//
-//go:linkname Seterrcall py.numpy.seterrcall
-func Seterrcall(func_ *py.Object) *py.Object
+func Seterrcall(func_ *py.Object) *py.Object {
+	return pyMod.Call("seterrcall", func_)
+}
 
 // Return the current callback function used on floating-point errors.
 //
@@ -8153,9 +8151,9 @@ func Seterrcall(func_ *py.Object) *py.Object
 // >>> cur_handler = np.geterrcall()
 // >>> cur_handler is err_handler
 // True
-//
-//go:linkname Geterrcall py.numpy.geterrcall
-func Geterrcall() *py.Object
+func Geterrcall() *py.Object {
+	return pyMod.Call("geterrcall")
+}
 
 // Return a description for the given data type code.
 //
@@ -8204,9 +8202,9 @@ func Geterrcall() *py.Object
 // h  :  short
 // l  :  long integer
 // q  :  long long integer
-//
-//go:linkname Typename py.numpy.typename
-func Typename(char *py.Object) *py.Object
+func Typename(char *py.Object) *py.Object {
+	return pyMod.Call("typename", char)
+}
 
 // Return the character for the minimum-size type to which given types can
 // be safely cast.
@@ -8253,9 +8251,9 @@ func Typename(char *py.Object) *py.Object
 //
 // >>> np.mintypecode('abceh', default='G')
 // 'G'
-//
-//go:linkname Mintypecode py.numpy.mintypecode
-func Mintypecode(typechars *py.Object, typeset *py.Object, default_ *py.Object) *py.Object
+func Mintypecode(typechars *py.Object, typeset *py.Object, default_ *py.Object) *py.Object {
+	return pyMod.Call("mintypecode", typechars, typeset, default_)
+}
 
 // Return the indices to access the main diagonal of an array.
 //
@@ -8323,9 +8321,9 @@ func Mintypecode(typechars *py.Object, typeset *py.Object, default_ *py.Object) 
 //	 [0, 0]],
 //	[[0, 0],
 //	 [0, 1]]])
-//
-//go:linkname DiagIndices py.numpy.diag_indices
-func DiagIndices(n *py.Object, ndim *py.Object) *py.Object
+func DiagIndices(n *py.Object, ndim *py.Object) *py.Object {
+	return pyMod.Call("diag_indices", n, ndim)
+}
 
 // Check whether or not an object can be iterated over.
 //
@@ -8361,9 +8359,9 @@ func DiagIndices(n *py.Object, ndim *py.Object) *py.Object
 //	True
 //	>>> np.iterable(a)
 //	False
-//
-//go:linkname Iterable py.numpy.iterable
-func Iterable(y *py.Object) *py.Object
+func Iterable(y *py.Object) *py.Object {
+	return pyMod.Call("iterable", y)
+}
 
 // Display a message on a device.
 //
@@ -8399,9 +8397,9 @@ func Iterable(y *py.Object) *py.Object
 // >>> np.disp(u'"Display" in a file', device=buf)
 // >>> buf.getvalue()
 // '"Display" in a file\n'
-//
-//go:linkname Disp py.numpy.disp
-func Disp(mesg *py.Object, device *py.Object, linefeed *py.Object) *py.Object
+func Disp(mesg *py.Object, device *py.Object, linefeed *py.Object) *py.Object {
+	return pyMod.Call("disp", mesg, device, linefeed)
+}
 
 // Convert the input to an array, checking for NaNs or Infs.
 //
@@ -8463,9 +8461,9 @@ func Disp(mesg *py.Object, device *py.Object, linefeed *py.Object) *py.Object
 //	...     print('ValueError')
 //	...
 //	ValueError
-//
-//go:linkname AsarrayChkfinite py.numpy.asarray_chkfinite
-func AsarrayChkfinite(a *py.Object, dtype *py.Object, order *py.Object) *py.Object
+func AsarrayChkfinite(a *py.Object, dtype *py.Object, order *py.Object) *py.Object {
+	return pyMod.Call("asarray_chkfinite", a, dtype, order)
+}
 
 // Return the Hamming window.
 //
@@ -8565,9 +8563,9 @@ func AsarrayChkfinite(a *py.Object, dtype *py.Object, order *py.Object) *py.Obje
 // >>> plt.axis('tight')
 // ...
 // >>> plt.show()
-//
-//go:linkname Hamming py.numpy.hamming
-func Hamming(M *py.Object) *py.Object
+func Hamming(M *py.Object) *py.Object {
+	return pyMod.Call("hamming", M)
+}
 
 // Return the Hanning window.
 //
@@ -8671,9 +8669,9 @@ func Hamming(M *py.Object) *py.Object
 // >>> plt.axis('tight')
 // ...
 // >>> plt.show()
-//
-//go:linkname Hanning py.numpy.hanning
-func Hanning(M *py.Object) *py.Object
+func Hanning(M *py.Object) *py.Object {
+	return pyMod.Call("hanning", M)
+}
 
 // Return the Bartlett window.
 //
@@ -8783,9 +8781,9 @@ func Hanning(M *py.Object) *py.Object
 // Text(0.5, 0, 'Normalized frequency [cycles per sample]')
 // >>> _ = plt.axis('tight')
 // >>> plt.show()
-//
-//go:linkname Bartlett py.numpy.bartlett
-func Bartlett(M *py.Object) *py.Object
+func Bartlett(M *py.Object) *py.Object {
+	return pyMod.Call("bartlett", M)
+}
 
 // Return the Blackman window.
 //
@@ -8877,9 +8875,9 @@ func Bartlett(M *py.Object) *py.Object
 // Text(0.5, 0, 'Normalized frequency [cycles per sample]')
 // >>> _ = plt.axis('tight')
 // >>> plt.show()
-//
-//go:linkname Blackman py.numpy.blackman
-func Blackman(M *py.Object) *py.Object
+func Blackman(M *py.Object) *py.Object {
+	return pyMod.Call("blackman", M)
+}
 
 // Return the Kaiser window.
 //
@@ -9007,9 +9005,9 @@ func Blackman(M *py.Object) *py.Object
 // >>> plt.axis('tight')
 // (-0.5, 0.5, -100.0, ...) # may vary
 // >>> plt.show()
-//
-//go:linkname Kaiser py.numpy.kaiser
-func Kaiser(M *py.Object, beta *py.Object) *py.Object
+func Kaiser(M *py.Object, beta *py.Object) *py.Object {
+	return pyMod.Call("kaiser", M, beta)
+}
 
 // Add documentation to an existing object, typically one defined in C
 //
@@ -9061,16 +9059,16 @@ func Kaiser(M *py.Object, beta *py.Object) *py.Object
 //     will never be released
 //
 // If possible it should be avoided.
-//
-//go:linkname AddNewdoc py.numpy.add_newdoc
-func AddNewdoc(place *py.Object, obj *py.Object, doc *py.Object, warnOnPython *py.Object) *py.Object
+func AddNewdoc(place *py.Object, obj *py.Object, doc *py.Object, warnOnPython *py.Object) *py.Object {
+	return pyMod.Call("add_newdoc", place, obj, doc, warnOnPython)
+}
 
 // Find the wrapper for the array with the highest priority.
 //
 //	In case of ties, leftmost wins. If no wrapper is found, return None
-//
-//go:linkname GetArrayWrap py.numpy.get_array_wrap
-func GetArrayWrap(args ...interface{}) *py.Object
+func GetArrayWrap(args ...interface{}) *py.Object {
+	return pyMod.CallAny("get_array_wrap", args...)
+}
 
 // Broadcast the input shapes into a single shape.
 //
@@ -9110,9 +9108,9 @@ func GetArrayWrap(args ...interface{}) *py.Object
 //
 // >>> np.broadcast_shapes((6, 7), (5, 6, 1), (7,), (5, 1, 7))
 // (5, 6, 7)
-//
-//go:linkname BroadcastShapes py.numpy.broadcast_shapes
-func BroadcastShapes(args ...interface{}) *py.Object
+func BroadcastShapes(args ...interface{}) *py.Object {
+	return pyMod.CallAny("broadcast_shapes", args...)
+}
 
 // Return a 2-D array with ones on the diagonal and zeros elsewhere.
 //
@@ -9177,9 +9175,9 @@ func BroadcastShapes(args ...interface{}) *py.Object
 //
 //	[0.,  0.,  1.],
 //	[0.,  0.,  0.]])
-//
-//go:linkname Eye py.numpy.eye
-func Eye(N *py.Object, M *py.Object, k *py.Object, dtype *py.Object, order *py.Object) *py.Object
+func Eye(N *py.Object, M *py.Object, k *py.Object, dtype *py.Object, order *py.Object) *py.Object {
+	return pyMod.Call("eye", N, M, k, dtype, order)
+}
 
 // An array with ones at and below the given diagonal and zeros elsewhere.
 //
@@ -9234,9 +9232,9 @@ func Eye(N *py.Object, M *py.Object, k *py.Object, dtype *py.Object, order *py.O
 //
 //	[1.,  0.,  0.,  0.,  0.],
 //	[1.,  1.,  0.,  0.,  0.]])
-//
-//go:linkname Tri py.numpy.tri
-func Tri(N *py.Object, M *py.Object, k *py.Object, dtype *py.Object) *py.Object
+func Tri(N *py.Object, M *py.Object, k *py.Object, dtype *py.Object) *py.Object {
+	return pyMod.Call("tri", N, M, k, dtype)
+}
 
 // Return the indices to access (n, n) arrays, given a masking function.
 //
@@ -9307,9 +9305,9 @@ func Tri(N *py.Object, M *py.Object, k *py.Object, dtype *py.Object) *py.Object
 //
 // >>> a[iu1]
 // array([1, 2, 5])
-//
-//go:linkname MaskIndices py.numpy.mask_indices
-func MaskIndices(n *py.Object, maskFunc *py.Object, k *py.Object) *py.Object
+func MaskIndices(n *py.Object, maskFunc *py.Object, k *py.Object) *py.Object {
+	return pyMod.Call("mask_indices", n, maskFunc, k)
+}
 
 // Return the indices for the lower-triangle of an (n, m) array.
 //
@@ -9392,9 +9390,9 @@ func MaskIndices(n *py.Object, maskFunc *py.Object, k *py.Object) *py.Object
 //	[-10, -10, -10, -10],
 //	[-10, -10, -10, -10],
 //	[-10, -10, -10, -10]])
-//
-//go:linkname TrilIndices py.numpy.tril_indices
-func TrilIndices(n *py.Object, k *py.Object, m *py.Object) *py.Object
+func TrilIndices(n *py.Object, k *py.Object, m *py.Object) *py.Object {
+	return pyMod.Call("tril_indices", n, k, m)
+}
 
 // Return the indices for the upper-triangle of an (n, m) array.
 //
@@ -9479,9 +9477,9 @@ func TrilIndices(n *py.Object, k *py.Object, m *py.Object) *py.Object
 //	[  4,  -1,  -1, -10],
 //	[  8,   9,  -1,  -1],
 //	[ 12,  13,  14,  -1]])
-//
-//go:linkname TriuIndices py.numpy.triu_indices
-func TriuIndices(n *py.Object, k *py.Object, m *py.Object) *py.Object
+func TriuIndices(n *py.Object, k *py.Object, m *py.Object) *py.Object {
+	return pyMod.Call("triu_indices", n, k, m)
+}
 
 // Determine if a class is a subclass of a second class.
 //
@@ -9518,9 +9516,9 @@ func TriuIndices(n *py.Object, k *py.Object, m *py.Object) *py.Object
 // False
 // >>> np.issubclass_(np.float64, float)
 // True
-//
-//go:linkname Issubclass py.numpy.issubclass_
-func Issubclass(arg1 *py.Object, arg2 *py.Object) *py.Object
+func Issubclass(arg1 *py.Object, arg2 *py.Object) *py.Object {
+	return pyMod.Call("issubclass_", arg1, arg2)
+}
 
 // Determine if the first argument is a subclass of the second argument.
 //
@@ -9548,9 +9546,9 @@ func Issubclass(arg1 *py.Object, arg2 *py.Object) *py.Object
 // True
 // >>> np.issubsctype(np.array([1]), float)
 // False
-//
-//go:linkname Issubsctype py.numpy.issubsctype
-func Issubsctype(arg1 *py.Object, arg2 *py.Object) *py.Object
+func Issubsctype(arg1 *py.Object, arg2 *py.Object) *py.Object {
+	return pyMod.Call("issubsctype", arg1, arg2)
+}
 
 // Issues a DeprecationWarning, adds warning to `old_name`'s
 // docstring, rebinds “old_name.__name__“ and returns the new
@@ -9596,9 +9594,9 @@ func Issubsctype(arg1 *py.Object, arg2 *py.Object) *py.Object
 // DeprecationWarning: `uint64` is deprecated! # may vary
 // >>> olduint(6)
 // 6
-//
-//go:linkname Deprecate py.numpy.deprecate
-func Deprecate(args ...interface{}) *py.Object
+func Deprecate(args ...interface{}) *py.Object {
+	return pyMod.CallAny("deprecate", args...)
+}
 
 // Deprecates a function and includes the deprecation in its docstring.
 //
@@ -9621,9 +9619,9 @@ func Deprecate(args ...interface{}) *py.Object
 // Returns
 // -------
 // obj : object
-//
-//go:linkname DeprecateWithDoc py.numpy.deprecate_with_doc
-func DeprecateWithDoc(msg *py.Object) *py.Object
+func DeprecateWithDoc(msg *py.Object) *py.Object {
+	return pyMod.Call("deprecate_with_doc", msg)
+}
 
 // Return the directory that contains the NumPy \*.h header files.
 //
@@ -9639,9 +9637,9 @@ func DeprecateWithDoc(msg *py.Object) *py.Object
 //	Extension('extension_name', ...
 //	        include_dirs=[np.get_include()])
 //	...
-//
-//go:linkname GetInclude py.numpy.get_include
-func GetInclude() *py.Object
+func GetInclude() *py.Object {
+	return pyMod.Call("get_include")
+}
 
 // Get help information for an array, function, class, or module.
 //
@@ -9719,9 +9717,9 @@ func GetInclude() *py.Object
 // byteorder:  little
 // byteswap:  False
 // type: complex64
-//
-//go:linkname Info py.numpy.info
-func Info(object *py.Object, maxwidth *py.Object, output *py.Object, toplevel *py.Object) *py.Object
+func Info(object *py.Object, maxwidth *py.Object, output *py.Object, toplevel *py.Object) *py.Object {
+	return pyMod.Call("info", object, maxwidth, output, toplevel)
+}
 
 // Print or write to a file the source code for a NumPy object.
 //
@@ -9762,9 +9760,9 @@ func Info(object *py.Object, maxwidth *py.Object, output *py.Object, toplevel *p
 //
 // >>> np.source(np.array)                         #doctest: +SKIP
 // Not available for this object.
-//
-//go:linkname Source py.numpy.source
-func Source(object *py.Object, output *py.Object) *py.Object
+func Source(object *py.Object, output *py.Object) *py.Object {
+	return pyMod.Call("source", object, output)
+}
 
 // Print the NumPy arrays in the given dictionary.
 //
@@ -9808,9 +9806,9 @@ func Source(object *py.Object, output *py.Object) *py.Object
 // x               2                16               float64
 // y               3                24               float64
 // Upper bound on total bytes  =       40
-//
-//go:linkname Who py.numpy.who
-func Who(vardict *py.Object) *py.Object
+func Who(vardict *py.Object) *py.Object {
+	return pyMod.Call("who", vardict)
+}
 
 // Do a keyword search on docstrings.
 //
@@ -9868,9 +9866,9 @@ func Who(vardict *py.Object) *py.Object
 //	Return a string representation of a number in the given base system.
 //
 // ...
-//
-//go:linkname Lookfor py.numpy.lookfor
-func Lookfor(what *py.Object, module *py.Object, importModules *py.Object, regenerate *py.Object, output *py.Object) *py.Object
+func Lookfor(what *py.Object, module *py.Object, importModules *py.Object, regenerate *py.Object, output *py.Object) *py.Object {
+	return pyMod.Call("lookfor", what, module, importModules, regenerate, output)
+}
 
 // Returns pointers to the end-points of an array.
 //
@@ -9902,9 +9900,9 @@ func Lookfor(what *py.Object, module *py.Object, importModules *py.Object, regen
 // >>> low, high = np.byte_bounds(I)
 // >>> high - low == I.size*I.itemsize
 // True
-//
-//go:linkname ByteBounds py.numpy.byte_bounds
-func ByteBounds(a *py.Object) *py.Object
+func ByteBounds(a *py.Object) *py.Object {
+	return pyMod.Call("byte_bounds", a)
+}
 
 // Protected string evaluation.
 //
@@ -9958,9 +9956,9 @@ func ByteBounds(a *py.Object) *py.Object
 //	...
 //
 // ValueError: malformed node or string: <_ast.Call object at 0x...>
-//
-//go:linkname SafeEval py.numpy.safe_eval
-func SafeEval(source *py.Object) *py.Object
+func SafeEval(source *py.Object) *py.Object {
+	return pyMod.Call("safe_eval", source)
+}
 
 // Print information about various resources in the system
 // including available intrinsic support and BLAS/LAPACK library
@@ -9978,9 +9976,9 @@ func SafeEval(source *py.Object) *py.Object
 //     library if available.
 //  2. SIMD related information is derived from “__cpu_features__“,
 //     “__cpu_baseline__“ and “__cpu_dispatch__“
-//
-//go:linkname ShowRuntime py.numpy.show_runtime
-func ShowRuntime() *py.Object
+func ShowRuntime() *py.Object {
+	return pyMod.Call("show_runtime")
+}
 
 // Load data from a text file.
 //
@@ -10261,9 +10259,9 @@ func ShowRuntime() *py.Object
 //	[ 2.,  4.],
 //	[ 3.,  9.],
 //	[ 4., 16.]])
-//
-//go:linkname Loadtxt py.numpy.loadtxt
-func Loadtxt(fname *py.Object, dtype *py.Object, comments *py.Object, delimiter *py.Object, converters *py.Object, skiprows *py.Object, usecols *py.Object, unpack *py.Object, ndmin *py.Object, encoding *py.Object, maxRows *py.Object) *py.Object
+func Loadtxt(fname *py.Object, dtype *py.Object, comments *py.Object, delimiter *py.Object, converters *py.Object, skiprows *py.Object, usecols *py.Object, unpack *py.Object, ndmin *py.Object, encoding *py.Object, maxRows *py.Object) *py.Object {
+	return pyMod.Call("loadtxt", fname, dtype, comments, delimiter, converters, skiprows, usecols, unpack, ndmin, encoding, maxRows)
+}
 
 // Load data from a text file, with missing values handled as specified.
 //
@@ -10510,9 +10508,9 @@ func Loadtxt(fname *py.Object, dtype *py.Object, comments *py.Object, delimiter 
 // array([(b'text', b”), (b'hello world', b'11'), (b'numpy', b'5')],
 //
 //	dtype=[('f0', 'S12'), ('f1', 'S12')])
-//
-//go:linkname Genfromtxt py.numpy.genfromtxt
-func Genfromtxt(fname *py.Object, dtype *py.Object, comments *py.Object, delimiter *py.Object, skipHeader *py.Object, skipFooter *py.Object, converters *py.Object, missingValues *py.Object, fillingValues *py.Object, usecols *py.Object, names *py.Object, excludelist *py.Object, deletechars *py.Object, replaceSpace *py.Object, autostrip *py.Object, caseSensitive *py.Object, defaultfmt *py.Object, unpack *py.Object, usemask *py.Object, loose *py.Object, invalidRaise *py.Object, maxRows *py.Object, encoding *py.Object) *py.Object
+func Genfromtxt(fname *py.Object, dtype *py.Object, comments *py.Object, delimiter *py.Object, skipHeader *py.Object, skipFooter *py.Object, converters *py.Object, missingValues *py.Object, fillingValues *py.Object, usecols *py.Object, names *py.Object, excludelist *py.Object, deletechars *py.Object, replaceSpace *py.Object, autostrip *py.Object, caseSensitive *py.Object, defaultfmt *py.Object, unpack *py.Object, usemask *py.Object, loose *py.Object, invalidRaise *py.Object, maxRows *py.Object, encoding *py.Object) *py.Object {
+	return pyMod.Call("genfromtxt", fname, dtype, comments, delimiter, skipHeader, skipFooter, converters, missingValues, fillingValues, usecols, names, excludelist, deletechars, replaceSpace, autostrip, caseSensitive, defaultfmt, unpack, usemask, loose, invalidRaise, maxRows, encoding)
+}
 
 // Load ASCII data from a file and return it in a record array.
 //
@@ -10531,9 +10529,9 @@ func Genfromtxt(fname *py.Object, dtype *py.Object, comments *py.Object, delimit
 // -----
 // By default, `dtype` is None, which means that the data-type of the output
 // array will be determined from the data.
-//
-//go:linkname Recfromtxt py.numpy.recfromtxt
-func Recfromtxt(fname *py.Object) *py.Object
+func Recfromtxt(fname *py.Object) *py.Object {
+	return pyMod.Call("recfromtxt", fname)
+}
 
 // Load ASCII data stored in a comma-separated file.
 //
@@ -10553,9 +10551,9 @@ func Recfromtxt(fname *py.Object) *py.Object
 // -----
 // By default, `dtype` is None, which means that the data-type of the output
 // array will be determined from the data.
-//
-//go:linkname Recfromcsv py.numpy.recfromcsv
-func Recfromcsv(fname *py.Object) *py.Object
+func Recfromcsv(fname *py.Object) *py.Object {
+	return pyMod.Call("recfromcsv", fname)
+}
 
 // Load arrays or pickled objects from “.npy“, “.npz“ or pickled files.
 //
@@ -10701,9 +10699,9 @@ func Recfromcsv(fname *py.Object) *py.Object
 // >>> X = np.load('/tmp/123.npy', mmap_mode='r')
 // >>> X[1, :]
 // memmap([4, 5, 6])
-//
-//go:linkname Load py.numpy.load
-func Load(file *py.Object, mmapMode *py.Object, allowPickle *py.Object, fixImports *py.Object, encoding *py.Object) *py.Object
+func Load(file *py.Object, mmapMode *py.Object, allowPickle *py.Object, fixImports *py.Object, encoding *py.Object) *py.Object {
+	return pyMod.Call("load", file, mmapMode, allowPickle, fixImports, encoding)
+}
 
 // Construct an array from a text file, using regular expression parsing.
 //
@@ -10773,9 +10771,9 @@ func Load(file *py.Object, mmapMode *py.Object, allowPickle *py.Object, fixImpor
 //
 // >>> output['num']
 // array([1312, 1534,  444])
-//
-//go:linkname Fromregex py.numpy.fromregex
-func Fromregex(file *py.Object, regexp *py.Object, dtype *py.Object, encoding *py.Object) *py.Object
+func Fromregex(file *py.Object, regexp *py.Object, dtype *py.Object, encoding *py.Object) *py.Object {
+	return pyMod.Call("fromregex", file, regexp, dtype, encoding)
+}
 
 // Build a matrix object from a string, nested sequence, or array.
 //
@@ -10838,9 +10836,9 @@ func Fromregex(file *py.Object, regexp *py.Object, dtype *py.Object, encoding *p
 //	[1, 1, 2, 2],
 //	[3, 4, 7, 8],
 //	[5, 6, 9, 0]])
-//
-//go:linkname Bmat py.numpy.bmat
-func Bmat(obj *py.Object, ldict *py.Object, gdict *py.Object) *py.Object
+func Bmat(obj *py.Object, ldict *py.Object, gdict *py.Object) *py.Object {
+	return pyMod.Call("bmat", obj, ldict, gdict)
+}
 
 // Interpret the input as a matrix.
 //
@@ -10875,9 +10873,9 @@ func Bmat(obj *py.Object, ldict *py.Object, gdict *py.Object) *py.Object
 // matrix([[5, 2],
 //
 //	[3, 4]])
-//
-//go:linkname Mat py.numpy.mat
-func Mat(data *py.Object, dtype *py.Object) *py.Object
+func Mat(data *py.Object, dtype *py.Object) *py.Object {
+	return pyMod.Call("mat", data, dtype)
+}
 
 // Interpret the input as a matrix.
 //
@@ -10912,9 +10910,9 @@ func Mat(data *py.Object, dtype *py.Object) *py.Object
 // matrix([[5, 2],
 //
 //	[3, 4]])
-//
-//go:linkname Asmatrix py.numpy.asmatrix
-func Asmatrix(data *py.Object, dtype *py.Object) *py.Object
+func Asmatrix(data *py.Object, dtype *py.Object) *py.Object {
+	return pyMod.Call("asmatrix", data, dtype)
+}
 
 // absolute(x, /, out=None, *, where=True, casting='same_kind', order='K', dtype=None, subok=True[, signature, extobj])
 //
@@ -10986,6 +10984,6 @@ func Asmatrix(data *py.Object, dtype *py.Object) *py.Object
 // >>> x = np.array([-1.2, 1.2])
 // >>> abs(x)
 // array([1.2, 1.2])
-//
-//go:linkname Abs py.numpy.abs
-func Abs(args ...interface{}) *py.Object
+func Abs(args ...interface{}) *py.Object {
+	return pyMod.CallAny("abs", args...)
+}

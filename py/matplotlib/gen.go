@@ -1,10 +1,8 @@
 package matplotlib
 
-import (
-	_ "unsafe"
+import "github.com/goplus/lib/py"
 
-	"github.com/goplus/lib/py"
-)
+var pyMod = py.Module{Name: "matplotlib"}
 
 // Returns a new subclass of tuple with named fields.
 //
@@ -26,9 +24,9 @@ import (
 //	Point(x=11, y=22)
 //	>>> p._replace(x=100)               # _replace() is like str.replace() but targets named fields
 //	Point(x=100, y=22)
-//
-//go:linkname Namedtuple py.matplotlib.namedtuple
-func Namedtuple(typename *py.Object, fieldNames *py.Object) *py.Object
+func Namedtuple(typename *py.Object, fieldNames *py.Object) *py.Object {
+	return pyMod.Call("namedtuple", typename, fieldNames)
+}
 
 // Parse the given version string.
 //
@@ -37,14 +35,14 @@ func Namedtuple(typename *py.Object, fieldNames *py.Object) *py.Object
 //
 //	:param version: The version string to parse.
 //	:raises InvalidVersion: When the version string is not a valid version.
-//
-//go:linkname ParseVersion py.matplotlib.parse_version
-func ParseVersion(version *py.Object) *py.Object
+func ParseVersion(version *py.Object) *py.Object {
+	return pyMod.Call("parse_version", version)
+}
 
 // Convert dictview objects to list. Other inputs are returned unchanged.
-//
-//go:linkname SanitizeSequence py.matplotlib.sanitize_sequence
-func SanitizeSequence(data *py.Object) *py.Object
+func SanitizeSequence(data *py.Object) *py.Object {
+	return pyMod.Call("sanitize_sequence", data)
+}
 
 // Configure Matplotlib's logging levels.
 //
@@ -73,9 +71,9 @@ func SanitizeSequence(data *py.Object) *py.Object
 // The first time this function is called, an additional handler is attached
 // to Matplotlib's root handler; this handler is reused every time and this
 // function simply manipulates the logger and handler's level.
-//
-//go:linkname SetLoglevel py.matplotlib.set_loglevel
-func SetLoglevel(level *py.Object) *py.Object
+func SetLoglevel(level *py.Object) *py.Object {
+	return pyMod.Call("set_loglevel", level)
+}
 
 // Return the string path of the configuration directory.
 //
@@ -89,22 +87,22 @@ func SetLoglevel(level *py.Object) *py.Object
 //     configuration directory.
 //  4. Else, create a temporary directory, and use it as the configuration
 //     directory.
-//
-//go:linkname GetConfigdir py.matplotlib.get_configdir
-func GetConfigdir() *py.Object
+func GetConfigdir() *py.Object {
+	return pyMod.Call("get_configdir")
+}
 
 // Return the string path of the cache directory.
 //
 // The procedure used to find the directory is the same as for
 // `get_configdir`, except using “$XDG_CACHE_HOME“/“$HOME/.cache“ instead.
-//
-//go:linkname GetCachedir py.matplotlib.get_cachedir
-func GetCachedir() *py.Object
+func GetCachedir() *py.Object {
+	return pyMod.Call("get_cachedir")
+}
 
 // Return the path to Matplotlib data.
-//
-//go:linkname GetDataPath py.matplotlib.get_data_path
-func GetDataPath() *py.Object
+func GetDataPath() *py.Object {
+	return pyMod.Call("get_data_path")
+}
 
 // Get the location of the config file.
 //
@@ -124,14 +122,14 @@ func GetDataPath() *py.Object
 //   - “$HOME/.matplotlib/matplotlibrc“ if “$HOME“ is defined
 //   - Lastly, it looks in “$MATPLOTLIBDATA/matplotlibrc“, which should always
 //     exist.
-//
-//go:linkname MatplotlibFname py.matplotlib.matplotlib_fname
-func MatplotlibFname() *py.Object
+func MatplotlibFname() *py.Object {
+	return pyMod.Call("matplotlib_fname")
+}
 
 // Construct a `RcParams` instance from the default Matplotlib rc file.
-//
-//go:linkname RcParams py.matplotlib.rc_params
-func RcParams(failOnError *py.Object) *py.Object
+func RcParams(failOnError *py.Object) *py.Object {
+	return pyMod.Call("rc_params", failOnError)
+}
 
 // Construct a `RcParams` from file *fname*.
 //
@@ -150,9 +148,9 @@ func RcParams(failOnError *py.Object) *py.Object
 //	If True, initialize with default parameters before updating with those
 //	in the given file. If False, the configuration class only contains the
 //	parameters specified in the file. (Useful for updating dicts.)
-//
-//go:linkname RcParamsFromFile py.matplotlib.rc_params_from_file
-func RcParamsFromFile(fname *py.Object, failOnError *py.Object, useDefaultTemplate *py.Object) *py.Object
+func RcParamsFromFile(fname *py.Object, failOnError *py.Object, useDefaultTemplate *py.Object) *py.Object {
+	return pyMod.Call("rc_params_from_file", fname, failOnError, useDefaultTemplate)
+}
 
 // Set the current `.rcParams`.  *group* is the grouping for the rc, e.g.,
 // for “lines.linewidth“ the group is “lines“, for
@@ -203,9 +201,9 @@ func RcParamsFromFile(fname *py.Object, failOnError *py.Object, useDefaultTempla
 // Similar functionality is available by using the normal dict interface, i.e.
 // “rcParams.update({"lines.linewidth": 2, ...})“ (but “rcParams.update“
 // does not support abbreviations or grouping).
-//
-//go:linkname Rc py.matplotlib.rc
-func Rc(group *py.Object) *py.Object
+func Rc(group *py.Object) *py.Object {
+	return pyMod.Call("rc", group)
+}
 
 // Restore the `.rcParams` from Matplotlib's internal default style.
 //
@@ -223,17 +221,17 @@ func Rc(group *py.Object) *py.Object
 //
 //	Use a specific style file.  Call ``style.use('default')`` to restore
 //	the default style.
-//
-//go:linkname Rcdefaults py.matplotlib.rcdefaults
-func Rcdefaults() *py.Object
+func Rcdefaults() *py.Object {
+	return pyMod.Call("rcdefaults")
+}
 
 // Restore the `.rcParams` from the original rc file loaded by Matplotlib.
 //
 // Style-blacklisted `.rcParams` (defined in
 // “matplotlib.style.core.STYLE_BLACKLIST“) are not updated.
-//
-//go:linkname RcFileDefaults py.matplotlib.rc_file_defaults
-func RcFileDefaults() *py.Object
+func RcFileDefaults() *py.Object {
+	return pyMod.Call("rc_file_defaults")
+}
 
 // Update `.rcParams` from file.
 //
@@ -251,9 +249,9 @@ func RcFileDefaults() *py.Object
 //	If True, initialize with default parameters before updating with those
 //	in the given file. If False, the current configuration persists
 //	and only the parameters specified in the file are updated.
-//
-//go:linkname RcFile py.matplotlib.rc_file
-func RcFile(fname *py.Object) *py.Object
+func RcFile(fname *py.Object) *py.Object {
+	return pyMod.Call("rc_file", fname)
+}
 
 // Return a context manager for temporarily changing rcParams.
 //
@@ -298,9 +296,9 @@ func RcFile(fname *py.Object) *py.Object
 //	    # will be reset
 //	    mpl.rcParams['lines.linewidth'] = 5
 //	    plt.plot(x, y)
-//
-//go:linkname RcContext py.matplotlib.rc_context
-func RcContext(rc *py.Object, fname *py.Object) *py.Object
+func RcContext(rc *py.Object, fname *py.Object) *py.Object {
+	return pyMod.Call("rc_context", rc, fname)
+}
 
 // Select the backend used for rendering and GUI integration.
 //
@@ -341,23 +339,23 @@ func RcContext(rc *py.Object, fname *py.Object) *py.Object
 // :ref:`backends`
 // matplotlib.get_backend
 // matplotlib.pyplot.switch_backend
-//
-//go:linkname Use py.matplotlib.use
-func Use(backend *py.Object) *py.Object
+func Use(backend *py.Object) *py.Object {
+	return pyMod.Call("use", backend)
+}
 
 // Return the name of the current backend.
 //
 // See Also
 // --------
 // matplotlib.use
-//
-//go:linkname GetBackend py.matplotlib.get_backend
-func GetBackend() *py.Object
+func GetBackend() *py.Object {
+	return pyMod.Call("get_backend")
+}
 
 // Set whether to redraw after every plotting command (e.g. `.pyplot.xlabel`).
-//
-//go:linkname Interactive py.matplotlib.interactive
-func Interactive(b *py.Object) *py.Object
+func Interactive(b *py.Object) *py.Object {
+	return pyMod.Call("interactive", b)
+}
 
 // Return whether to redraw after every plotting command.
 //
@@ -365,6 +363,6 @@ func Interactive(b *py.Object) *py.Object
 //
 //	This function is only intended for use in backends. End users should
 //	use `.pyplot.isinteractive` instead.
-//
-//go:linkname IsInteractive py.matplotlib.is_interactive
-func IsInteractive() *py.Object
+func IsInteractive() *py.Object {
+	return pyMod.Call("is_interactive")
+}

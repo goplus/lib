@@ -1,10 +1,8 @@
 package pandas
 
-import (
-	_ "unsafe"
+import "github.com/goplus/lib/py"
 
-	"github.com/goplus/lib/py"
-)
+var pyMod = py.Module{Name: "pandas"}
 
 // Detect missing values for an array-like object.
 //
@@ -91,9 +89,9 @@ import (
 // 0    False
 // 1     True
 // Name: 1, dtype: bool
-//
-//go:linkname Isna py.pandas.isna
-func Isna(obj *py.Object) *py.Object
+func Isna(obj *py.Object) *py.Object {
+	return pyMod.Call("isna", obj)
+}
 
 // Detect missing values for an array-like object.
 //
@@ -180,9 +178,9 @@ func Isna(obj *py.Object) *py.Object
 // 0    False
 // 1     True
 // Name: 1, dtype: bool
-//
-//go:linkname Isnull py.pandas.isnull
-func Isnull(obj *py.Object) *py.Object
+func Isnull(obj *py.Object) *py.Object {
+	return pyMod.Call("isnull", obj)
+}
 
 // Detect non-missing values for an array-like object.
 //
@@ -269,9 +267,9 @@ func Isnull(obj *py.Object) *py.Object
 // 0     True
 // 1    False
 // Name: 1, dtype: bool
-//
-//go:linkname Notna py.pandas.notna
-func Notna(obj *py.Object) *py.Object
+func Notna(obj *py.Object) *py.Object {
+	return pyMod.Call("notna", obj)
+}
 
 // Detect non-missing values for an array-like object.
 //
@@ -358,9 +356,9 @@ func Notna(obj *py.Object) *py.Object
 // 0     True
 // 1    False
 // Name: 1, dtype: bool
-//
-//go:linkname Notnull py.pandas.notnull
-func Notnull(obj *py.Object) *py.Object
+func Notnull(obj *py.Object) *py.Object {
+	return pyMod.Call("notnull", obj)
+}
 
 // Return a fixed frequency PeriodIndex.
 //
@@ -420,9 +418,9 @@ func Notnull(obj *py.Object) *py.Object
 // PeriodIndex(['2017-03', '2017-04', '2017-05', '2017-06'],
 //
 //	dtype='period[M]')
-//
-//go:linkname PeriodRange py.pandas.period_range
-func PeriodRange(start *py.Object, end *py.Object, periods *py.Object, freq *py.Object, name *py.Object) *py.Object
+func PeriodRange(start *py.Object, end *py.Object, periods *py.Object, freq *py.Object, name *py.Object) *py.Object {
+	return pyMod.Call("period_range", start, end, periods, freq, name)
+}
 
 // Return a fixed frequency TimedeltaIndex with day as the default.
 //
@@ -513,9 +511,9 @@ func PeriodRange(start *py.Object, end *py.Object, periods *py.Object, freq *py.
 // TimedeltaIndex(['1 days', '100001 days', '200001 days'],
 //
 //	dtype='timedelta64[s]', freq='100000D')
-//
-//go:linkname TimedeltaRange py.pandas.timedelta_range
-func TimedeltaRange(start *py.Object, end *py.Object, periods *py.Object, freq *py.Object, name *py.Object, closed *py.Object) *py.Object
+func TimedeltaRange(start *py.Object, end *py.Object, periods *py.Object, freq *py.Object, name *py.Object, closed *py.Object) *py.Object {
+	return pyMod.Call("timedelta_range", start, end, periods, freq, name, closed)
+}
 
 // Return a fixed frequency DatetimeIndex.
 //
@@ -718,9 +716,9 @@ func TimedeltaRange(start *py.Object, end *py.Object, periods *py.Object, freq *
 //	 '2417-01-01', '2517-01-01', '2617-01-01', '2717-01-01',
 //	 '2817-01-01', '2917-01-01'],
 //	dtype='datetime64[s]', freq='100YS-JAN')
-//
-//go:linkname DateRange py.pandas.date_range
-func DateRange(start *py.Object, end *py.Object, periods *py.Object, freq *py.Object, tz *py.Object, normalize *py.Object, name *py.Object, inclusive *py.Object) *py.Object
+func DateRange(start *py.Object, end *py.Object, periods *py.Object, freq *py.Object, tz *py.Object, normalize *py.Object, name *py.Object, inclusive *py.Object) *py.Object {
+	return pyMod.Call("date_range", start, end, periods, freq, tz, normalize, name, inclusive)
+}
 
 // Return a fixed frequency DatetimeIndex with business day as the default.
 //
@@ -801,9 +799,9 @@ func DateRange(start *py.Object, end *py.Object, periods *py.Object, freq *py.Ob
 //
 //	 '2018-01-05', '2018-01-08'],
 //	dtype='datetime64[ns]', freq='B')
-//
-//go:linkname BdateRange py.pandas.bdate_range
-func BdateRange(start *py.Object, end *py.Object, periods *py.Object, freq *py.Object, tz *py.Object, normalize *py.Object, name *py.Object, weekmask *py.Object, holidays *py.Object, inclusive *py.Object) *py.Object
+func BdateRange(start *py.Object, end *py.Object, periods *py.Object, freq *py.Object, tz *py.Object, normalize *py.Object, name *py.Object, weekmask *py.Object, holidays *py.Object, inclusive *py.Object) *py.Object {
+	return pyMod.Call("bdate_range", start, end, periods, freq, tz, normalize, name, weekmask, holidays, inclusive)
+}
 
 // Return a fixed frequency IntervalIndex.
 //
@@ -908,9 +906,9 @@ func BdateRange(start *py.Object, end *py.Object, periods *py.Object, freq *py.O
 // IntervalIndex([[1, 2], [2, 3], [3, 4], [4, 5]],
 //
 //	dtype='interval[int64, both]')
-//
-//go:linkname IntervalRange py.pandas.interval_range
-func IntervalRange(start *py.Object, end *py.Object, periods *py.Object, freq *py.Object, name *py.Object, closed *py.Object) *py.Object
+func IntervalRange(start *py.Object, end *py.Object, periods *py.Object, freq *py.Object, name *py.Object, closed *py.Object) *py.Object {
+	return pyMod.Call("interval_range", start, end, periods, freq, name, closed)
+}
 
 // Convert argument to a numeric type.
 //
@@ -1035,9 +1033,9 @@ func IntervalRange(start *py.Object, end *py.Object, periods *py.Object, freq *p
 // 1    2.1
 // 2    3.0
 // dtype: Float32
-//
-//go:linkname ToNumeric py.pandas.to_numeric
-func ToNumeric(arg *py.Object, errors *py.Object, downcast *py.Object, dtypeBackend *py.Object) *py.Object
+func ToNumeric(arg *py.Object, errors *py.Object, downcast *py.Object, dtypeBackend *py.Object) *py.Object {
+	return pyMod.Call("to_numeric", arg, errors, downcast, dtypeBackend)
+}
 
 // Convert argument to datetime.
 //
@@ -1394,9 +1392,9 @@ func ToNumeric(arg *py.Object, errors *py.Object, downcast *py.Object, dtypeBack
 // DatetimeIndex(['2018-10-26 12:00:00+00:00', '2020-01-01 18:00:00+00:00'],
 //
 //	dtype='datetime64[ns, UTC]', freq=None)
-//
-//go:linkname ToDatetime py.pandas.to_datetime
-func ToDatetime(arg *py.Object, errors *py.Object, dayfirst *py.Object, yearfirst *py.Object, utc *py.Object, format *py.Object, exact *py.Object, unit *py.Object, inferDatetimeFormat *py.Object, origin *py.Object, cache *py.Object) *py.Object
+func ToDatetime(arg *py.Object, errors *py.Object, dayfirst *py.Object, yearfirst *py.Object, utc *py.Object, format *py.Object, exact *py.Object, unit *py.Object, inferDatetimeFormat *py.Object, origin *py.Object, cache *py.Object) *py.Object {
+	return pyMod.Call("to_datetime", arg, errors, dayfirst, yearfirst, utc, format, exact, unit, inferDatetimeFormat, origin, cache)
+}
 
 // Convert argument to timedelta.
 //
@@ -1492,9 +1490,9 @@ func ToDatetime(arg *py.Object, errors *py.Object, dayfirst *py.Object, yearfirs
 // TimedeltaIndex(['0 days', '1 days', '2 days', '3 days', '4 days'],
 //
 //	dtype='timedelta64[ns]', freq=None)
-//
-//go:linkname ToTimedelta py.pandas.to_timedelta
-func ToTimedelta(arg *py.Object, unit *py.Object, errors *py.Object) *py.Object
+func ToTimedelta(arg *py.Object, unit *py.Object, errors *py.Object) *py.Object {
+	return pyMod.Call("to_timedelta", arg, unit, errors)
+}
 
 // Encode the object as an enumerated type or categorical variable.
 //
@@ -1626,9 +1624,9 @@ func ToTimedelta(arg *py.Object, unit *py.Object, errors *py.Object) *py.Object
 // array([0, 1, 0, 2])
 // >>> uniques
 // array([ 1.,  2., nan])
-//
-//go:linkname Factorize py.pandas.factorize
-func Factorize(values *py.Object, sort *py.Object, useNaSentinel *py.Object, sizeHint *py.Object) *py.Object
+func Factorize(values *py.Object, sort *py.Object, useNaSentinel *py.Object, sizeHint *py.Object) *py.Object {
+	return pyMod.Call("factorize", values, sort, useNaSentinel, sizeHint)
+}
 
 // Return unique values based on a hash table.
 //
@@ -1722,9 +1720,9 @@ func Factorize(values *py.Object, sort *py.Object, useNaSentinel *py.Object, siz
 //
 // >>> pd.unique(pd.Series([("a", "b"), ("b", "a"), ("a", "c"), ("b", "a")]).values)
 // array([('a', 'b'), ('b', 'a'), ('a', 'c')], dtype=object)
-//
-//go:linkname Unique py.pandas.unique
-func Unique(values *py.Object) *py.Object
+func Unique(values *py.Object) *py.Object {
+	return pyMod.Call("unique", values)
+}
 
 // Compute a histogram of the counts of non-null values.
 //
@@ -1755,9 +1753,9 @@ func Unique(values *py.Object) *py.Object
 // Returns
 // -------
 // Series
-//
-//go:linkname ValueCounts py.pandas.value_counts
-func ValueCounts(values *py.Object, sort *py.Object, ascending *py.Object, normalize *py.Object, bins *py.Object, dropna *py.Object) *py.Object
+func ValueCounts(values *py.Object, sort *py.Object, ascending *py.Object, normalize *py.Object, bins *py.Object, dropna *py.Object) *py.Object {
+	return pyMod.Call("value_counts", values, sort, ascending, normalize, bins, dropna)
+}
 
 // Create an array.
 //
@@ -1970,9 +1968,9 @@ func ValueCounts(values *py.Object, sort *py.Object, ascending *py.Object, norma
 //	...
 //
 // ValueError: Cannot pass scalar '1' to 'pandas.array'.
-//
-//go:linkname Array py.pandas.array
-func Array(data *py.Object, dtype *py.Object, copy *py.Object) *py.Object
+func Array(data *py.Object, dtype *py.Object, copy *py.Object) *py.Object {
+	return pyMod.Call("array", data, dtype, copy)
+}
 
 // Format float representation in DataFrame with SI notation.
 //
@@ -2037,9 +2035,9 @@ func Array(data *py.Object, dtype *py.Object, copy *py.Object) *py.Object
 // 4  1.0M
 //
 // >>> pd.set_option("display.float_format", None)  # unset option
-//
-//go:linkname SetEngFloatFormat py.pandas.set_eng_float_format
-func SetEngFloatFormat(accuracy *py.Object, useEngPrefix *py.Object) *py.Object
+func SetEngFloatFormat(accuracy *py.Object, useEngPrefix *py.Object) *py.Object {
+	return pyMod.Call("set_eng_float_format", accuracy, useEngPrefix)
+}
 
 // Infer the most likely frequency given the input index.
 //
@@ -2070,9 +2068,9 @@ func SetEngFloatFormat(accuracy *py.Object, useEngPrefix *py.Object) *py.Object
 // >>> idx = pd.date_range(start='2020/12/01', end='2020/12/30', periods=30)
 // >>> pd.infer_freq(idx)
 // 'D'
-//
-//go:linkname InferFreq py.pandas.infer_freq
-func InferFreq(index *py.Object) *py.Object
+func InferFreq(index *py.Object) *py.Object {
+	return pyMod.Call("infer_freq", index)
+}
 
 // Concatenate pandas objects along a particular axis.
 //
@@ -2328,9 +2326,9 @@ func InferFreq(index *py.Object) *py.Object
 //
 // 0   1   2
 // 1   3   4
-//
-//go:linkname Concat py.pandas.concat
-func Concat(objs *py.Object) *py.Object
+func Concat(objs *py.Object) *py.Object {
+	return pyMod.Call("concat", objs)
+}
 
 // Reshape wide-format data to long. Generalized inverse of DataFrame.pivot.
 //
@@ -2401,9 +2399,9 @@ func Concat(objs *py.Object) *py.Object
 // 1  Yankees  2007  573
 // 2  Red Sox  2008  545
 // 3  Yankees  2008  526
-//
-//go:linkname Lreshape py.pandas.lreshape
-func Lreshape(data *py.Object, groups *py.Object, dropna *py.Object) *py.Object
+func Lreshape(data *py.Object, groups *py.Object, dropna *py.Object) *py.Object {
+	return pyMod.Call("lreshape", data, groups, dropna)
+}
 
 // Unpivot a DataFrame from wide to long format, optionally leaving identifiers set.
 //
@@ -2547,9 +2545,9 @@ func Lreshape(data *py.Object, groups *py.Object, dropna *py.Object) *py.Object
 // 0      a          B          E      1
 // 1      b          B          E      3
 // 2      c          B          E      5
-//
-//go:linkname Melt py.pandas.melt
-func Melt(frame *py.Object, idVars *py.Object, valueVars *py.Object, varName *py.Object, valueName *py.Object, colLevel *py.Object, ignoreIndex *py.Object) *py.Object
+func Melt(frame *py.Object, idVars *py.Object, valueVars *py.Object, varName *py.Object, valueName *py.Object, colLevel *py.Object, ignoreIndex *py.Object) *py.Object {
+	return pyMod.Call("melt", frame, idVars, valueVars, varName, valueName, colLevel, ignoreIndex)
+}
 
 // Unpivot a DataFrame from wide to long format.
 //
@@ -2830,9 +2828,9 @@ func Melt(frame *py.Object, idVars *py.Object, valueVars *py.Object, varName *py
 //	      two  3.4
 //	3     one  2.1
 //	      two  2.9
-//
-//go:linkname WideToLong py.pandas.wide_to_long
-func WideToLong(df *py.Object, stubnames *py.Object, i *py.Object, j *py.Object, sep *py.Object, suffix *py.Object) *py.Object
+func WideToLong(df *py.Object, stubnames *py.Object, i *py.Object, j *py.Object, sep *py.Object, suffix *py.Object) *py.Object {
+	return pyMod.Call("wide_to_long", df, stubnames, i, j, sep, suffix)
+}
 
 // Merge DataFrame or named Series objects with a database-style join.
 //
@@ -3078,9 +3076,9 @@ func WideToLong(df *py.Object, stubnames *py.Object, i *py.Object, j *py.Object,
 // 1   foo      8
 // 2   bar      7
 // 3   bar      8
-//
-//go:linkname Merge py.pandas.merge
-func Merge(left *py.Object, right *py.Object, how *py.Object, on *py.Object, leftOn *py.Object, rightOn *py.Object, leftIndex *py.Object, rightIndex *py.Object, sort *py.Object, suffixes *py.Object, copy *py.Object, indicator *py.Object, validate *py.Object) *py.Object
+func Merge(left *py.Object, right *py.Object, how *py.Object, on *py.Object, leftOn *py.Object, rightOn *py.Object, leftIndex *py.Object, rightIndex *py.Object, sort *py.Object, suffixes *py.Object, copy *py.Object, indicator *py.Object, validate *py.Object) *py.Object {
+	return pyMod.Call("merge", left, right, how, on, leftOn, rightOn, leftIndex, rightIndex, sort, suffixes, copy, indicator, validate)
+}
 
 // Perform a merge by key distance.
 //
@@ -3364,9 +3362,9 @@ func Merge(left *py.Object, right *py.Object, how *py.Object, on *py.Object, lef
 // 2 2016-05-25 13:30:00.048   GOOG  720.77       100     NaN     NaN
 // 3 2016-05-25 13:30:00.048   GOOG  720.92       100     NaN     NaN
 // 4 2016-05-25 13:30:00.048   AAPL   98.00       100     NaN     NaN
-//
-//go:linkname MergeAsof py.pandas.merge_asof
-func MergeAsof(left *py.Object, right *py.Object, on *py.Object, leftOn *py.Object, rightOn *py.Object, leftIndex *py.Object, rightIndex *py.Object, by *py.Object, leftBy *py.Object, rightBy *py.Object, suffixes *py.Object, tolerance *py.Object, allowExactMatches *py.Object, direction *py.Object) *py.Object
+func MergeAsof(left *py.Object, right *py.Object, on *py.Object, leftOn *py.Object, rightOn *py.Object, leftIndex *py.Object, rightIndex *py.Object, by *py.Object, leftBy *py.Object, rightBy *py.Object, suffixes *py.Object, tolerance *py.Object, allowExactMatches *py.Object, direction *py.Object) *py.Object {
+	return pyMod.Call("merge_asof", left, right, on, leftOn, rightOn, leftIndex, rightIndex, by, leftBy, rightBy, suffixes, tolerance, allowExactMatches, direction)
+}
 
 // Perform a merge for ordered data with optional filling/interpolation.
 //
@@ -3477,9 +3475,9 @@ func MergeAsof(left *py.Object, right *py.Object, on *py.Object, leftOn *py.Obje
 // 7   c       2     b     2.0
 // 8   d       2     b     3.0
 // 9   e       3     b     3.0
-//
-//go:linkname MergeOrdered py.pandas.merge_ordered
-func MergeOrdered(left *py.Object, right *py.Object, on *py.Object, leftOn *py.Object, rightOn *py.Object, leftBy *py.Object, rightBy *py.Object, fillMethod *py.Object, suffixes *py.Object, how *py.Object) *py.Object
+func MergeOrdered(left *py.Object, right *py.Object, on *py.Object, leftOn *py.Object, rightOn *py.Object, leftBy *py.Object, rightBy *py.Object, fillMethod *py.Object, suffixes *py.Object, how *py.Object) *py.Object {
+	return pyMod.Call("merge_ordered", left, right, on, leftOn, rightOn, leftBy, rightBy, fillMethod, suffixes, how)
+}
 
 // Compute a simple cross tabulation of two (or more) factors.
 //
@@ -3593,9 +3591,9 @@ func MergeOrdered(left *py.Object, right *py.Object, on *py.Object, leftOn *py.O
 // a      1  0  0
 // b      0  1  0
 // c      0  0  0
-//
-//go:linkname Crosstab py.pandas.crosstab
-func Crosstab(index *py.Object, columns *py.Object, values *py.Object, rownames *py.Object, colnames *py.Object, aggfunc *py.Object, margins *py.Object, marginsName *py.Object, dropna *py.Object, normalize *py.Object) *py.Object
+func Crosstab(index *py.Object, columns *py.Object, values *py.Object, rownames *py.Object, colnames *py.Object, aggfunc *py.Object, margins *py.Object, marginsName *py.Object, dropna *py.Object, normalize *py.Object) *py.Object {
+	return pyMod.Call("crosstab", index, columns, values, rownames, colnames, aggfunc, margins, marginsName, dropna, normalize)
+}
 
 // Return reshaped DataFrame organized by given index / column values.
 //
@@ -3755,9 +3753,9 @@ func Crosstab(index *py.Object, columns *py.Object, values *py.Object, rownames 
 //	...
 //
 // ValueError: Index contains duplicate entries, cannot reshape
-//
-//go:linkname Pivot py.pandas.pivot
-func Pivot(data *py.Object) *py.Object
+func Pivot(data *py.Object) *py.Object {
+	return pyMod.Call("pivot", data)
+}
 
 // Create a spreadsheet-style pivot table as a DataFrame.
 //
@@ -3948,9 +3946,9 @@ func Pivot(data *py.Object) *py.Object
 // foo large  2.000000   5  4.500000    4
 //
 //	small  2.333333   6  4.333333    2
-//
-//go:linkname PivotTable py.pandas.pivot_table
-func PivotTable(data *py.Object, values *py.Object, index *py.Object, columns *py.Object, aggfunc *py.Object, fillValue *py.Object, margins *py.Object, dropna *py.Object, marginsName *py.Object, observed *py.Object, sort *py.Object) *py.Object
+func PivotTable(data *py.Object, values *py.Object, index *py.Object, columns *py.Object, aggfunc *py.Object, fillValue *py.Object, margins *py.Object, dropna *py.Object, marginsName *py.Object, observed *py.Object, sort *py.Object) *py.Object {
+	return pyMod.Call("pivot_table", data, values, index, columns, aggfunc, fillValue, margins, dropna, marginsName, observed, sort)
+}
 
 // Convert categorical variable into dummy/indicator variables.
 //
@@ -4085,9 +4083,9 @@ func PivotTable(data *py.Object, values *py.Object, index *py.Object, columns *p
 // 0  1.0  0.0  0.0
 // 1  0.0  1.0  0.0
 // 2  0.0  0.0  1.0
-//
-//go:linkname GetDummies py.pandas.get_dummies
-func GetDummies(data *py.Object, prefix *py.Object, prefixSep *py.Object, dummyNa *py.Object, columns *py.Object, sparse *py.Object, dropFirst *py.Object, dtype *py.Object) *py.Object
+func GetDummies(data *py.Object, prefix *py.Object, prefixSep *py.Object, dummyNa *py.Object, columns *py.Object, sparse *py.Object, dropFirst *py.Object, dtype *py.Object) *py.Object {
+	return pyMod.Call("get_dummies", data, prefix, prefixSep, dummyNa, columns, sparse, dropFirst, dtype)
+}
 
 // Create a categorical “DataFrame“ from a “DataFrame“ of dummy variables.
 //
@@ -4209,9 +4207,9 @@ func GetDummies(data *py.Object, prefix *py.Object, prefixSep *py.Object, dummyN
 // 0    a       b
 // 1    b       a
 // 2    d       e
-//
-//go:linkname FromDummies py.pandas.from_dummies
-func FromDummies(data *py.Object, sep *py.Object, defaultCategory *py.Object) *py.Object
+func FromDummies(data *py.Object, sep *py.Object, defaultCategory *py.Object) *py.Object {
+	return pyMod.Call("from_dummies", data, sep, defaultCategory)
+}
 
 // Bin values into discrete intervals.
 //
@@ -4411,9 +4409,9 @@ func FromDummies(data *py.Object, sep *py.Object, defaultCategory *py.Object) *p
 // >>> pd.cut([0, 0.5, 1.5, 2.5, 4.5], bins)
 // [NaN, (0.0, 1.0], NaN, (2.0, 3.0], (4.0, 5.0]]
 // Categories (3, interval[int64, right]): [(0, 1] < (2, 3] < (4, 5]]
-//
-//go:linkname Cut py.pandas.cut
-func Cut(x *py.Object, bins *py.Object, right *py.Object, labels *py.Object, retbins *py.Object, precision *py.Object, includeLowest *py.Object, duplicates *py.Object, ordered *py.Object) *py.Object
+func Cut(x *py.Object, bins *py.Object, right *py.Object, labels *py.Object, retbins *py.Object, precision *py.Object, includeLowest *py.Object, duplicates *py.Object, ordered *py.Object) *py.Object {
+	return pyMod.Call("cut", x, bins, right, labels, retbins, precision, includeLowest, duplicates, ordered)
+}
 
 // Quantile-based discretization function.
 //
@@ -4478,9 +4476,9 @@ func Cut(x *py.Object, bins *py.Object, right *py.Object, labels *py.Object, ret
 //
 // >>> pd.qcut(range(5), 4, labels=False)
 // array([0, 0, 1, 2, 3])
-//
-//go:linkname Qcut py.pandas.qcut
-func Qcut(x *py.Object, q *py.Object, labels *py.Object, retbins *py.Object, precision *py.Object, duplicates *py.Object) *py.Object
+func Qcut(x *py.Object, q *py.Object, labels *py.Object, retbins *py.Object, precision *py.Object, duplicates *py.Object) *py.Object {
+	return pyMod.Call("qcut", x, q, labels, retbins, precision, duplicates)
+}
 
 // Read a table of fixed-width formatted lines into DataFrame.
 //
@@ -4549,9 +4547,9 @@ func Qcut(x *py.Object, q *py.Object, labels *py.Object, retbins *py.Object, pre
 // Examples
 // --------
 // >>> pd.read_fwf('data.csv')  # doctest: +SKIP
-//
-//go:linkname ReadFwf py.pandas.read_fwf
-func ReadFwf(filepathOrBuffer *py.Object) *py.Object
+func ReadFwf(filepathOrBuffer *py.Object) *py.Object {
+	return pyMod.Call("read_fwf", filepathOrBuffer)
+}
 
 // Read general delimited file into DataFrame.
 //
@@ -5025,9 +5023,9 @@ func ReadFwf(filepathOrBuffer *py.Object) *py.Object
 // Examples
 // --------
 // >>> pd.read_table('data.csv')  # doctest: +SKIP
-//
-//go:linkname ReadTable py.pandas.read_table
-func ReadTable(filepathOrBuffer *py.Object) *py.Object
+func ReadTable(filepathOrBuffer *py.Object) *py.Object {
+	return pyMod.Call("read_table", filepathOrBuffer)
+}
 
 // Load pickled pandas object (or any object) from file.
 //
@@ -5121,9 +5119,9 @@ func ReadTable(filepathOrBuffer *py.Object) *py.Object
 // 2    2    7
 // 3    3    8
 // 4    4    9
-//
-//go:linkname ReadPickle py.pandas.read_pickle
-func ReadPickle(filepathOrBuffer *py.Object, compression *py.Object, storageOptions *py.Object) *py.Object
+func ReadPickle(filepathOrBuffer *py.Object, compression *py.Object, storageOptions *py.Object) *py.Object {
+	return pyMod.Call("read_pickle", filepathOrBuffer, compression, storageOptions)
+}
 
 // Pickle (serialize) object to file.
 //
@@ -5215,9 +5213,9 @@ func ReadPickle(filepathOrBuffer *py.Object, compression *py.Object, storageOpti
 // 2    2    7
 // 3    3    8
 // 4    4    9
-//
-//go:linkname ToPickle py.pandas.to_pickle
-func ToPickle(obj *py.Object, filepathOrBuffer *py.Object, compression *py.Object, protocol *py.Object, storageOptions *py.Object) *py.Object
+func ToPickle(obj *py.Object, filepathOrBuffer *py.Object, compression *py.Object, protocol *py.Object, storageOptions *py.Object) *py.Object {
+	return pyMod.Call("to_pickle", obj, filepathOrBuffer, compression, protocol, storageOptions)
+}
 
 // Read from the store, close it if we opened it.
 //
@@ -5304,9 +5302,9 @@ func ToPickle(obj *py.Object, filepathOrBuffer *py.Object, compression *py.Objec
 // >>> df = pd.DataFrame([[1, 1.0, 'a']], columns=['x', 'y', 'z'])  # doctest: +SKIP
 // >>> df.to_hdf('./store.h5', 'data')  # doctest: +SKIP
 // >>> reread = pd.read_hdf('./store.h5')  # doctest: +SKIP
-//
-//go:linkname ReadHdf py.pandas.read_hdf
-func ReadHdf(pathOrBuf *py.Object, key *py.Object, mode *py.Object, errors *py.Object, where *py.Object, start *py.Object, stop *py.Object, columns *py.Object, iterator *py.Object, chunksize *py.Object) *py.Object
+func ReadHdf(pathOrBuf *py.Object, key *py.Object, mode *py.Object, errors *py.Object, where *py.Object, start *py.Object, stop *py.Object, columns *py.Object, iterator *py.Object, chunksize *py.Object) *py.Object {
+	return pyMod.Call("read_hdf", pathOrBuf, key, mode, errors, where, start, stop, columns, iterator, chunksize)
+}
 
 // Read SQL query or database table into a DataFrame.
 //
@@ -5446,9 +5444,9 @@ func ReadHdf(pathOrBuf *py.Object, key *py.Object, mode *py.Object, errors *py.O
 //
 // 0           0
 // 1           1
-//
-//go:linkname ReadSql py.pandas.read_sql
-func ReadSql(sql *py.Object, con *py.Object, indexCol *py.Object, coerceFloat *py.Object, params *py.Object, parseDates *py.Object, columns *py.Object, chunksize *py.Object, dtypeBackend *py.Object, dtype *py.Object) *py.Object
+func ReadSql(sql *py.Object, con *py.Object, indexCol *py.Object, coerceFloat *py.Object, params *py.Object, parseDates *py.Object, columns *py.Object, chunksize *py.Object, dtypeBackend *py.Object, dtype *py.Object) *py.Object {
+	return pyMod.Call("read_sql", sql, con, indexCol, coerceFloat, params, parseDates, columns, chunksize, dtypeBackend, dtype)
+}
 
 // Read SQL query into a DataFrame.
 //
@@ -5538,9 +5536,9 @@ func ReadSql(sql *py.Object, con *py.Object, indexCol *py.Object, coerceFloat *p
 // >>> engine = create_engine("sqlite:///database.db")  # doctest: +SKIP
 // >>> with engine.connect() as conn, conn.begin():  # doctest: +SKIP
 // ...     data = pd.read_sql_table("data", conn)  # doctest: +SKIP
-//
-//go:linkname ReadSqlQuery py.pandas.read_sql_query
-func ReadSqlQuery(sql *py.Object, con *py.Object, indexCol *py.Object, coerceFloat *py.Object, params *py.Object, parseDates *py.Object, chunksize *py.Object, dtype *py.Object, dtypeBackend *py.Object) *py.Object
+func ReadSqlQuery(sql *py.Object, con *py.Object, indexCol *py.Object, coerceFloat *py.Object, params *py.Object, parseDates *py.Object, chunksize *py.Object, dtype *py.Object, dtypeBackend *py.Object) *py.Object {
+	return pyMod.Call("read_sql_query", sql, con, indexCol, coerceFloat, params, parseDates, chunksize, dtype, dtypeBackend)
+}
 
 // Read SQL database table into a DataFrame.
 //
@@ -5622,9 +5620,9 @@ func ReadSqlQuery(sql *py.Object, con *py.Object, indexCol *py.Object, coerceFlo
 // Examples
 // --------
 // >>> pd.read_sql_table('table_name', 'postgres:///db_name')  # doctest:+SKIP
-//
-//go:linkname ReadSqlTable py.pandas.read_sql_table
-func ReadSqlTable(tableName *py.Object, con *py.Object, schema *py.Object, indexCol *py.Object, coerceFloat *py.Object, parseDates *py.Object, columns *py.Object, chunksize *py.Object, dtypeBackend *py.Object) *py.Object
+func ReadSqlTable(tableName *py.Object, con *py.Object, schema *py.Object, indexCol *py.Object, coerceFloat *py.Object, parseDates *py.Object, columns *py.Object, chunksize *py.Object, dtypeBackend *py.Object) *py.Object {
+	return pyMod.Call("read_sql_table", tableName, con, schema, indexCol, coerceFloat, parseDates, columns, chunksize, dtypeBackend)
+}
 
 // Read text from clipboard and pass to :func:`~pandas.read_csv`.
 //
@@ -5676,9 +5674,9 @@ func ReadSqlTable(tableName *py.Object, con *py.Object, schema *py.Object, index
 //
 // 0    1  2  3
 // 1    4  5  6
-//
-//go:linkname ReadClipboard py.pandas.read_clipboard
-func ReadClipboard(sep *py.Object, dtypeBackend *py.Object) *py.Object
+func ReadClipboard(sep *py.Object, dtypeBackend *py.Object) *py.Object {
+	return pyMod.Call("read_clipboard", sep, dtypeBackend)
+}
 
 // Load a parquet object from the file path, returning a DataFrame.
 //
@@ -5846,9 +5844,9 @@ func ReadClipboard(sep *py.Object, dtypeBackend *py.Object) *py.Object
 //
 // 0    3    8
 // 1    4    9
-//
-//go:linkname ReadParquet py.pandas.read_parquet
-func ReadParquet(path *py.Object, engine *py.Object, columns *py.Object, storageOptions *py.Object, useNullableDtypes *py.Object, dtypeBackend *py.Object, filesystem *py.Object, filters *py.Object) *py.Object
+func ReadParquet(path *py.Object, engine *py.Object, columns *py.Object, storageOptions *py.Object, useNullableDtypes *py.Object, dtypeBackend *py.Object, filesystem *py.Object, filters *py.Object) *py.Object {
+	return pyMod.Call("read_parquet", path, engine, columns, storageOptions, useNullableDtypes, dtypeBackend, filesystem, filters)
+}
 
 // Load an ORC object from the file path, returning a DataFrame.
 //
@@ -5908,9 +5906,9 @@ func ReadParquet(path *py.Object, engine *py.Object, columns *py.Object, storage
 // Examples
 // --------
 // >>> result = pd.read_orc("example_pa.orc")  # doctest: +SKIP
-//
-//go:linkname ReadOrc py.pandas.read_orc
-func ReadOrc(path *py.Object, columns *py.Object, dtypeBackend *py.Object, filesystem *py.Object) *py.Object
+func ReadOrc(path *py.Object, columns *py.Object, dtypeBackend *py.Object, filesystem *py.Object) *py.Object {
+	return pyMod.Call("read_orc", path, columns, dtypeBackend, filesystem)
+}
 
 // Load a feather-format object from the file path.
 //
@@ -5961,9 +5959,9 @@ func ReadOrc(path *py.Object, columns *py.Object, dtypeBackend *py.Object, files
 // Examples
 // --------
 // >>> df = pd.read_feather("path/to/file.feather")  # doctest: +SKIP
-//
-//go:linkname ReadFeather py.pandas.read_feather
-func ReadFeather(path *py.Object, columns *py.Object, useThreads *py.Object, storageOptions *py.Object, dtypeBackend *py.Object) *py.Object
+func ReadFeather(path *py.Object, columns *py.Object, useThreads *py.Object, storageOptions *py.Object, dtypeBackend *py.Object) *py.Object {
+	return pyMod.Call("read_feather", path, columns, useThreads, storageOptions, dtypeBackend)
+}
 
 // Load data from Google BigQuery.
 //
@@ -6129,9 +6127,9 @@ func ReadFeather(path *py.Object, columns *py.Object, useThreads *py.Object, sto
 // ...                  project_id=project_id,
 // ...                  dialect="standard"
 // ...                  )  # doctest: +SKIP
-//
-//go:linkname ReadGbq py.pandas.read_gbq
-func ReadGbq(query *py.Object, projectId *py.Object, indexCol *py.Object, colOrder *py.Object, reauth *py.Object, authLocalWebserver *py.Object, dialect *py.Object, location *py.Object, configuration *py.Object, credentials *py.Object, useBqstorageApi *py.Object, maxResults *py.Object, progressBarType *py.Object) *py.Object
+func ReadGbq(query *py.Object, projectId *py.Object, indexCol *py.Object, colOrder *py.Object, reauth *py.Object, authLocalWebserver *py.Object, dialect *py.Object, location *py.Object, configuration *py.Object, credentials *py.Object, useBqstorageApi *py.Object, maxResults *py.Object, progressBarType *py.Object) *py.Object {
+	return pyMod.Call("read_gbq", query, projectId, indexCol, colOrder, reauth, authLocalWebserver, dialect, location, configuration, credentials, useBqstorageApi, maxResults, progressBarType)
+}
 
 // Read HTML tables into a “list“ of “DataFrame“ objects.
 //
@@ -6315,9 +6313,9 @@ func ReadGbq(query *py.Object, projectId *py.Object, indexCol *py.Object, colOrd
 // --------
 // See the :ref:`read_html documentation in the IO section of the docs
 // <io.read_html>` for some examples of reading in HTML tables.
-//
-//go:linkname ReadHtml py.pandas.read_html
-func ReadHtml(io *py.Object) *py.Object
+func ReadHtml(io *py.Object) *py.Object {
+	return pyMod.Call("read_html", io)
+}
 
 // Read XML document into a :class:`~pandas.DataFrame` object.
 //
@@ -6638,9 +6636,9 @@ func ReadHtml(io *py.Object) *py.Object
 //
 // 0      0     1  2.5   True  a 2019-12-31
 // 1      1  <NA>  4.5  False  b 2019-12-31
-//
-//go:linkname ReadXml py.pandas.read_xml
-func ReadXml(pathOrBuffer *py.Object) *py.Object
+func ReadXml(pathOrBuffer *py.Object) *py.Object {
+	return pyMod.Call("read_xml", pathOrBuffer)
+}
 
 // Convert a JSON string to pandas object.
 //
@@ -6924,9 +6922,9 @@ func ReadXml(pathOrBuffer *py.Object) *py.Object
 //
 // 0      0     1  2.5   True  a  1577.2
 // 1      1  <NA>  4.5  False  b  1577.1
-//
-//go:linkname ReadJson py.pandas.read_json
-func ReadJson(pathOrBuf *py.Object) *py.Object
+func ReadJson(pathOrBuf *py.Object) *py.Object {
+	return pyMod.Call("read_json", pathOrBuf)
+}
 
 // Read Stata file into DataFrame.
 //
@@ -7058,9 +7056,9 @@ func ReadJson(pathOrBuf *py.Object) *py.Object
 // >>>     for chunk in itr:
 // ...         # Operate on a single chunk, e.g., chunk.mean()
 // ...         pass  # doctest: +SKIP
-//
-//go:linkname ReadStata py.pandas.read_stata
-func ReadStata(filepathOrBuffer *py.Object) *py.Object
+func ReadStata(filepathOrBuffer *py.Object) *py.Object {
+	return pyMod.Call("read_stata", filepathOrBuffer)
+}
 
 // Read SAS files stored as either XPORT or SAS7BDAT format files.
 //
@@ -7124,9 +7122,9 @@ func ReadStata(filepathOrBuffer *py.Object) *py.Object
 // Examples
 // --------
 // >>> df = pd.read_sas("sas_data.sas7bdat")  # doctest: +SKIP
-//
-//go:linkname ReadSas py.pandas.read_sas
-func ReadSas(filepathOrBuffer *py.Object) *py.Object
+func ReadSas(filepathOrBuffer *py.Object) *py.Object {
+	return pyMod.Call("read_sas", filepathOrBuffer)
+}
 
 // Load an SPSS file from the file path, returning a DataFrame.
 //
@@ -7163,9 +7161,9 @@ func ReadSas(filepathOrBuffer *py.Object) *py.Object
 // Examples
 // --------
 // >>> df = pd.read_spss("spss_data.sav")  # doctest: +SKIP
-//
-//go:linkname ReadSpss py.pandas.read_spss
-func ReadSpss(path *py.Object, usecols *py.Object, convertCategoricals *py.Object, dtypeBackend *py.Object) *py.Object
+func ReadSpss(path *py.Object, usecols *py.Object, convertCategoricals *py.Object, dtypeBackend *py.Object) *py.Object {
+	return pyMod.Call("read_spss", path, usecols, convertCategoricals, dtypeBackend)
+}
 
 // Normalize semi-structured JSON data into a flat table.
 //
@@ -7320,9 +7318,9 @@ func ReadSpss(path *py.Object, usecols *py.Object, convertCategoricals *py.Objec
 // 1          2
 //
 // Returns normalized data with columns prefixed with the given string.
-//
-//go:linkname JsonNormalize py.pandas.json_normalize
-func JsonNormalize(data *py.Object, recordPath *py.Object, meta *py.Object, metaPrefix *py.Object, recordPrefix *py.Object, errors *py.Object, sep *py.Object, maxLevel *py.Object) *py.Object
+func JsonNormalize(data *py.Object, recordPath *py.Object, meta *py.Object, metaPrefix *py.Object, recordPrefix *py.Object, errors *py.Object, sep *py.Object, maxLevel *py.Object) *py.Object {
+	return pyMod.Call("json_normalize", data, recordPath, meta, metaPrefix, recordPrefix, errors, sep, maxLevel)
+}
 
 // Run the pandas test suite using pytest.
 //
@@ -7344,6 +7342,6 @@ func JsonNormalize(data *py.Object, recordPath *py.Object, meta *py.Object, meta
 // --------
 // >>> pd.test()  # doctest: +SKIP
 // running: pytest...
-//
-//go:linkname Test py.pandas.test
-func Test(extraArgs *py.Object, runDoctests *py.Object) *py.Object
+func Test(extraArgs *py.Object, runDoctests *py.Object) *py.Object {
+	return pyMod.Call("test", extraArgs, runDoctests)
+}

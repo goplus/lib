@@ -16,11 +16,7 @@
 
 package os
 
-import (
-	_ "unsafe"
-
-	"github.com/goplus/lib/py"
-)
+import "github.com/goplus/lib/py"
 
 // https://docs.python.org/3/library/os.html
 
@@ -37,6 +33,6 @@ import (
 // is raised. If both are files, dst will be replaced silently if the user has permission.
 // The operation may fail on some Unix flavors if src and dst are on different filesystems.
 // If successful, the renaming will be an atomic operation (this is a POSIX requirement).
-//
-//go:linkname Rename py.os.rename
-func Rename(src, dst *py.Object) *py.Object
+func Rename(src, dst *py.Object) *py.Object {
+	return pyMod.Call("rename", src, dst)
+}

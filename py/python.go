@@ -30,6 +30,9 @@ func SetProgramName(name *c.Char)
 //go:linkname Initialize C.Py_Initialize
 func Initialize()
 
+//go:linkname IsInitialized C.Py_IsInitialized
+func IsInitialized() c.Int
+
 // This function works like Initialize() if initsigs is 1.
 // If initsigs is 0, it skips initialization registration of signal handlers,
 // which might be useful when Python is embedded.
