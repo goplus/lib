@@ -26,12 +26,10 @@ import (
 // https://docs.python.org/3/c-api/module.html
 
 /*
-//llgo:cdecl
 type ModuleDefBase struct {
 	Unused [8]byte // TODO(xsw)
 }
 
-//llgo:cdecl
 type ModuleDef struct {
 	Base ModuleDefBase
 	// TODO(xsw)
@@ -69,10 +67,10 @@ func Import(name *Object) *Object
 // It is recommended extensions use other Module and Object functions rather than directly
 // manipulate a module’s __dict__.
 //
-// llgo:link (*Object).ModuleGetDict C.PyModule_GetDict
+//llgo:link (*Object).ModuleGetDict C.PyModule_GetDict
 func (m *Object) ModuleGetDict() *Object { return nil }
 
-// llgo:link (*Object).ModuleLoadSyms C.llgoLoadPyModSyms
+//llgo:link (*Object).ModuleLoadSyms C.llgoLoadPyModSyms
 func (m *Object) ModuleLoadSyms(__llgo_va_list ...any) {}
 
 // -----------------------------------------------------------------------------

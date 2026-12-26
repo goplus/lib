@@ -1,26 +1,22 @@
 package std
 
-import (
-	_ "unsafe"
+import "github.com/goplus/lib/py"
 
-	"github.com/goplus/lib/py"
-)
-
-const LLGoPackage = "py.builtins"
+var pyMod = py.Module{Name: "builtins"}
 
 // Return True if bool(x) is True for all values x in the iterable.
 //
 // If the iterable is empty, return True.
-//
-//go:linkname All py.all
-func All(iterable *py.Object) *py.Object
+func All(iterable *py.Object) *py.Object {
+	return pyMod.Call("all", iterable)
+}
 
 // Return True if bool(x) is True for any x in the iterable.
 //
 // If the iterable is empty, return False.
-//
-//go:linkname Any py.any
-func Any(iterable *py.Object) *py.Object
+func Any(iterable *py.Object) *py.Object {
+	return pyMod.Call("any", iterable)
+}
 
 // Return an ASCII-only representation of an object.
 //
@@ -28,30 +24,30 @@ func Any(iterable *py.Object) *py.Object
 // object, but escape the non-ASCII characters in the string returned by
 // repr() using \\x, \\u or \\U escapes. This generates a string similar
 // to that returned by repr() in Python 2.
-//
-//go:linkname Ascii py.ascii
-func Ascii(obj *py.Object) *py.Object
+func Ascii(obj *py.Object) *py.Object {
+	return pyMod.Call("ascii", obj)
+}
 
 // Return the binary representation of an integer.
 //
 //	>>> bin(2796202)
 //	'0b1010101010101010101010'
-//
-//go:linkname Bin py.bin
-func Bin(number *py.Object) *py.Object
+func Bin(number *py.Object) *py.Object {
+	return pyMod.Call("bin", number)
+}
 
 // Return whether the object is callable (i.e., some kind of function).
 //
 // Note that classes are callable, as are instances of classes with a
 // __call__() method.
-//
-//go:linkname Callable py.callable
-func Callable(obj *py.Object) *py.Object
+func Callable(obj *py.Object) *py.Object {
+	return pyMod.Call("callable", obj)
+}
 
 // Return a Unicode string of one character with ordinal i; 0 <= i <= 0x10ffff.
-//
-//go:linkname Chr py.chr
-func Chr(i *py.Object) *py.Object
+func Chr(i *py.Object) *py.Object {
+	return pyMod.Call("chr", i)
+}
 
 // Compile source into a code object that can be executed by exec() or eval().
 //
@@ -65,21 +61,21 @@ func Chr(i *py.Object) *py.Object
 // the effects of any future statements in effect in the code calling
 // compile; if absent or false these statements do influence the compilation,
 // in addition to any features explicitly specified.
-//
-//go:linkname Compile py.compile
-func Compile(source *py.Object, filename *py.Object, mode *py.Object, flags *py.Object, dontInherit *py.Object, optimize *py.Object) *py.Object
+func Compile(source *py.Object, filename *py.Object, mode *py.Object, flags *py.Object, dontInherit *py.Object, optimize *py.Object) *py.Object {
+	return pyMod.Call("compile", source, filename, mode, flags, dontInherit, optimize)
+}
 
 // Deletes the named attribute from the given object.
 //
 // delattr(x, 'y') is equivalent to “del x.y“
-//
-//go:linkname Delattr py.delattr
-func Delattr(obj *py.Object, name *py.Object) *py.Object
+func Delattr(obj *py.Object, name *py.Object) *py.Object {
+	return pyMod.Call("delattr", obj, name)
+}
 
 // Return the tuple (x//y, x%y).  Invariant: div*y + mod == x.
-//
-//go:linkname Divmod py.divmod
-func Divmod(x *py.Object, y *py.Object) *py.Object
+func Divmod(x *py.Object, y *py.Object) *py.Object {
+	return pyMod.Call("divmod", x, y)
+}
 
 // Evaluate the given source in the context of globals and locals.
 //
@@ -88,9 +84,9 @@ func Divmod(x *py.Object, y *py.Object) *py.Object
 // The globals must be a dictionary and locals can be any mapping,
 // defaulting to the current globals and locals.
 // If only globals is given, locals defaults to it.
-//
-//go:linkname Eval py.eval
-func Eval(source *py.Object, globals *py.Object, locals *py.Object) *py.Object
+func Eval(source *py.Object, globals *py.Object, locals *py.Object) *py.Object {
+	return pyMod.Call("eval", source, globals, locals)
+}
 
 // Execute the given source in the context of globals and locals.
 //
@@ -101,9 +97,9 @@ func Eval(source *py.Object, globals *py.Object, locals *py.Object) *py.Object
 // If only globals is given, locals defaults to it.
 // The closure must be a tuple of cellvars, and can only be used
 // when source is a code object requiring exactly that many cellvars.
-//
-//go:linkname Exec py.exec
-func Exec(source *py.Object, globals *py.Object, locals *py.Object) *py.Object
+func Exec(source *py.Object, globals *py.Object, locals *py.Object) *py.Object {
+	return pyMod.Call("exec", source, globals, locals)
+}
 
 // Return type(value).__format__(value, format_spec)
 //
@@ -113,48 +109,48 @@ func Exec(source *py.Object, globals *py.Object, locals *py.Object) *py.Object
 // If type(value) does not supply a method named __format__
 // and format_spec is empty, then str(value) is returned.
 // See also help('SPECIALMETHODS').
-//
-//go:linkname Format py.format
-func Format(value *py.Object, formatSpec *py.Object) *py.Object
+func Format(value *py.Object, formatSpec *py.Object) *py.Object {
+	return pyMod.Call("format", value, formatSpec)
+}
 
 // Return the dictionary containing the current scope's global variables.
 //
 // NOTE: Updates to this dictionary *will* affect name lookups in the current
 // global scope and vice-versa.
-//
-//go:linkname Globals py.globals
-func Globals() *py.Object
+func Globals() *py.Object {
+	return pyMod.Call("globals")
+}
 
 // Return whether the object has an attribute with the given name.
 //
 // This is done by calling getattr(obj, name) and catching AttributeError.
-//
-//go:linkname Hasattr py.hasattr
-func Hasattr(obj *py.Object, name *py.Object) *py.Object
+func Hasattr(obj *py.Object, name *py.Object) *py.Object {
+	return pyMod.Call("hasattr", obj, name)
+}
 
 // Return the hash value for the given object.
 //
 // Two objects that compare equal must also have the same hash value, but the
 // reverse is not necessarily true.
-//
-//go:linkname Hash py.hash
-func Hash(obj *py.Object) *py.Object
+func Hash(obj *py.Object) *py.Object {
+	return pyMod.Call("hash", obj)
+}
 
 // Return the hexadecimal representation of an integer.
 //
 //	>>> hex(12648430)
 //	'0xc0ffee'
-//
-//go:linkname Hex py.hex
-func Hex(number *py.Object) *py.Object
+func Hex(number *py.Object) *py.Object {
+	return pyMod.Call("hex", number)
+}
 
 // Return the identity of an object.
 //
 // This is guaranteed to be unique among simultaneously existing objects.
 // (CPython uses the object's memory address.)
-//
-//go:linkname Id py.id
-func Id(obj *py.Object) *py.Object
+func Id(obj *py.Object) *py.Object {
+	return pyMod.Call("id", obj)
+}
 
 // Read a string from standard input.  The trailing newline is stripped.
 //
@@ -163,67 +159,67 @@ func Id(obj *py.Object) *py.Object
 //
 // If the user hits EOF (*nix: Ctrl-D, Windows: Ctrl-Z+Return), raise EOFError.
 // On *nix systems, readline is used if available.
-//
-//go:linkname Input py.input
-func Input(prompt *py.Object) *py.Object
+func Input(prompt *py.Object) *py.Object {
+	return pyMod.Call("input", prompt)
+}
 
 // Return whether an object is an instance of a class or of a subclass thereof.
 //
 // A tuple, as in “isinstance(x, (A, B, ...))“, may be given as the target to
 // check against. This is equivalent to “isinstance(x, A) or isinstance(x, B)
 // or ...“ etc.
-//
-//go:linkname Isinstance py.isinstance
-func Isinstance(obj *py.Object, classOrTuple *py.Object) *py.Object
+func Isinstance(obj *py.Object, classOrTuple *py.Object) *py.Object {
+	return pyMod.Call("isinstance", obj, classOrTuple)
+}
 
 // Return whether 'cls' is derived from another class or is the same class.
 //
 // A tuple, as in “issubclass(x, (A, B, ...))“, may be given as the target to
 // check against. This is equivalent to “issubclass(x, A) or issubclass(x, B)
 // or ...“.
-//
-//go:linkname Issubclass py.issubclass
-func Issubclass(cls *py.Object, classOrTuple *py.Object) *py.Object
+func Issubclass(cls *py.Object, classOrTuple *py.Object) *py.Object {
+	return pyMod.Call("issubclass", cls, classOrTuple)
+}
 
 // Return an AsyncIterator for an AsyncIterable object.
-//
-//go:linkname Aiter py.aiter
-func Aiter(asyncIterable *py.Object) *py.Object
+func Aiter(asyncIterable *py.Object) *py.Object {
+	return pyMod.Call("aiter", asyncIterable)
+}
 
 // Return the number of items in a container.
-//
-//go:linkname Len py.len
-func Len(obj *py.Object) *py.Object
+func Len(obj *py.Object) *py.Object {
+	return pyMod.Call("len", obj)
+}
 
 // Return a dictionary containing the current scope's local variables.
 //
 // NOTE: Whether or not updates to this dictionary will affect name lookups in
 // the local scope and vice-versa is *implementation dependent* and not
 // covered by any backwards compatibility guarantees.
-//
-//go:linkname Locals py.locals
-func Locals() *py.Object
+func Locals() *py.Object {
+	return pyMod.Call("locals")
+}
 
 // Return the octal representation of an integer.
 //
 //	>>> oct(342391)
 //	'0o1234567'
-//
-//go:linkname Oct py.oct
-func Oct(number *py.Object) *py.Object
+func Oct(number *py.Object) *py.Object {
+	return pyMod.Call("oct", number)
+}
 
 // Return the Unicode code point for a one-character string.
-//
-//go:linkname Ord py.ord
-func Ord(c *py.Object) *py.Object
+func Ord(c *py.Object) *py.Object {
+	return pyMod.Call("ord", c)
+}
 
 // Equivalent to base**exp with 2 arguments or base**exp % mod with 3 arguments
 //
 // Some types, such as ints, are able to use a more efficient algorithm when
 // invoked using the three argument form.
-//
-//go:linkname Pow py.pow
-func Pow(base *py.Object, exp *py.Object, mod *py.Object) *py.Object
+func Pow(base *py.Object, exp *py.Object, mod *py.Object) *py.Object {
+	return pyMod.Call("pow", base, exp, mod)
+}
 
 // Prints the values to a stream, or to sys.stdout by default.
 //
@@ -235,48 +231,48 @@ func Pow(base *py.Object, exp *py.Object, mod *py.Object) *py.Object
 //	  a file-like object (stream); defaults to the current sys.stdout.
 //	flush
 //	  whether to forcibly flush the stream.
-//
-//go:linkname Print py.print
-func Print(__llgo_va_list ...interface{}) *py.Object
+func Print(args ...interface{}) *py.Object {
+	return pyMod.CallAny("print", args...)
+}
 
 // Return the canonical string representation of the object.
 //
 // For many object types, including most builtins, eval(repr(obj)) == obj.
-//
-//go:linkname Repr py.repr
-func Repr(obj *py.Object) *py.Object
+func Repr(obj *py.Object) *py.Object {
+	return pyMod.Call("repr", obj)
+}
 
 // Round a number to a given precision in decimal digits.
 //
 // The return value is an integer if ndigits is omitted or None.  Otherwise
 // the return value has the same type as the number.  ndigits may be negative.
-//
-//go:linkname Round py.round
-func Round(number *py.Object, ndigits *py.Object) *py.Object
+func Round(number *py.Object, ndigits *py.Object) *py.Object {
+	return pyMod.Call("round", number, ndigits)
+}
 
 // Sets the named attribute on the given object to the specified value.
 //
 // setattr(x, 'y', v) is equivalent to “x.y = v“
-//
-//go:linkname Setattr py.setattr
-func Setattr(obj *py.Object, name *py.Object, value *py.Object) *py.Object
+func Setattr(obj *py.Object, name *py.Object, value *py.Object) *py.Object {
+	return pyMod.Call("setattr", obj, name, value)
+}
 
 // Return a new list containing all items from the iterable in ascending order.
 //
 // A custom key function can be supplied to customize the sort order, and the
 // reverse flag can be set to request the result in descending order.
-//
-//go:linkname Sorted py.sorted
-func Sorted(iterable *py.Object) *py.Object
+func Sorted(iterable *py.Object) *py.Object {
+	return pyMod.Call("sorted", iterable)
+}
 
 // Return the sum of a 'start' value (default: 0) plus an iterable of numbers
 //
 // When the iterable is empty, return the start value.
 // This function is intended specifically for use with numeric values and may
 // reject non-numeric types.
-//
-//go:linkname Sum py.sum
-func Sum(iterable *py.Object, start *py.Object) *py.Object
+func Sum(iterable *py.Object, start *py.Object) *py.Object {
+	return pyMod.Call("sum", iterable, start)
+}
 
 // Open file and return a stream.  Raise OSError upon failure.
 //
@@ -391,6 +387,6 @@ func Sum(iterable *py.Object, start *py.Object) *py.Object
 // reading and writing. For strings StringIO can be used like a file
 // opened in a text mode, and for bytes a BytesIO can be used like a file
 // opened in a binary mode.
-//
-//go:linkname Open py.open
-func Open(file *py.Object, mode *py.Object, buffering *py.Object, encoding *py.Object, errors *py.Object, newline *py.Object, closefd *py.Object, opener *py.Object) *py.Object
+func Open(file *py.Object, mode *py.Object, buffering *py.Object, encoding *py.Object, errors *py.Object, newline *py.Object, closefd *py.Object, opener *py.Object) *py.Object {
+	return pyMod.Call("open", file, mode, buffering, encoding, errors, newline, closefd, opener)
+}

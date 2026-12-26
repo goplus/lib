@@ -1,4 +1,4 @@
-//go:build !windows
+//go:build llgo && !windows
 
 /*
  * Copyright (c) 2026 The XGo Authors (xgo.dev). All rights reserved.
@@ -18,4 +18,6 @@
 
 package std
 
-const LLGoPackage = "link: c++"
+// #cgo darwin LDFLAGS: -lc++
+// #cgo !darwin,!windows LDFLAGS: -lstdc++
+import "C"

@@ -20,8 +20,6 @@ package net
 
 import "github.com/goplus/lib/c"
 
-const LLGoPackage = "link: -lws2_32"
-
 type (
 	SocketT  = uintptr
 	SocklenT = c.Int

@@ -22,11 +22,6 @@ import (
 	"github.com/goplus/lib/c"
 )
 
-const (
-	LLGoFiles   = "_pyg/module.c"
-	LLGoPackage = "link: $LLGO_LIB_PYTHON; $(pkg-config --libs python3-embed)"
-)
-
 // -----------------------------------------------------------------------------
 
 //go:linkname SetProgramName C.Py_SetProgramName
@@ -34,6 +29,9 @@ func SetProgramName(name *c.Char)
 
 //go:linkname Initialize C.Py_Initialize
 func Initialize()
+
+//go:linkname IsInitialized C.Py_IsInitialized
+func IsInitialized() c.Int
 
 // This function works like Initialize() if initsigs is 1.
 // If initsigs is 0, it skips initialization registration of signal handlers,
@@ -70,7 +68,6 @@ const (
 	// FuncTypeInput InputType = 345
 )
 
-//llgo:cdecl
 type CompilerFlags struct {
 	CfFlags c.Int
 }

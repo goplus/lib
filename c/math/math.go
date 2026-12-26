@@ -22,10 +22,6 @@ import (
 	"github.com/goplus/lib/c"
 )
 
-const (
-	LLGoPackage = "decl"
-)
-
 // -----------------------------------------------------------------------------
 
 //go:linkname Acos C.acos

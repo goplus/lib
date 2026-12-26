@@ -7,11 +7,6 @@ import (
 	"github.com/goplus/lib/c/ffi"
 )
 
-const (
-	LLGoPackage = "link"
-	LLGoFiles   = "../_wrap/wrap.c"
-)
-
 //llgo:cdecl
 type Callback func(array) c.Int
 
@@ -21,7 +16,6 @@ func demo1(array) c.Int
 //go:linkname demo2 C.demo2
 func demo2(fn Callback) c.Int
 
-//llgo:cdecl
 type array struct {
 	x c.Int
 	y c.Int

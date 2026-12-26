@@ -24,16 +24,12 @@ import (
 	"github.com/goplus/lib/c"
 )
 
-const LLGoPackage = "decl"
-
 type JmpBuf = C.jmp_buf
 
-// Windows has no signal-mask variant of setjmp. These LLGo intrinsics lower
-// at the caller, which is required because setjmp cannot safely be hidden in a
-// wrapper frame that returns before longjmp restores it.
+// Windows has no signal-mask variant of setjmp.
 
-//go:linkname Setjmp llgo.setjmp
+//go:linkname Setjmp C._setjmp
 func Setjmp(env *JmpBuf) c.Int
 
-//go:linkname Longjmp llgo.longjmp
+//go:linkname Longjmp C.longjmp
 func Longjmp(env *JmpBuf, val c.Int)

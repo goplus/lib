@@ -16,27 +16,24 @@
 
 package std
 
-import (
-	_ "unsafe"
-
-	"github.com/goplus/lib/py"
-)
+import "github.com/goplus/lib/py"
 
 // https://docs.python.org/3/library/functions.html
 // https://docs.python.org/3/library/constants.html
 
-//go:linkname Abs py.abs
-func Abs(x *py.Object) *py.Object
+func Abs(x *py.Object) *py.Object {
+	return pyMod.Call("abs", x)
+}
 
 // getattr(object, name)
-//
-//go:linkname GetAttr py.getattr
-func GetAttr(object, name *py.Object) *py.Object
+func GetAttr(object, name *py.Object) *py.Object {
+	return pyMod.Call("getattr", object, name)
+}
 
 // getattr(object, name, default)
-//
-//go:linkname GetAttrEx py.getattr
-func GetAttrEx(object, name, default_ *py.Object) *py.Object
+func GetAttrEx(object, name, default_ *py.Object) *py.Object {
+	return pyMod.Call("getattr", object, name, default_)
+}
 
 // max(iterable, *, key=None)
 // max(iterable, *, default, key=None)
@@ -45,40 +42,40 @@ func GetAttrEx(object, name, default_ *py.Object) *py.Object
 // If one positional argument is provided, it should be an iterable. The largest
 // item in the iterable is returned. If two or more positional arguments are
 // provided, the largest of the positional arguments is returned.
-//
-//go:linkname Max py.max
-func Max(__llgo_va_list ...any) *py.Object
+func Max(args ...any) *py.Object {
+	return pyMod.CallAny("max", args...)
+}
 
 // min(iterable, *, key=None)
 // min(iterable, *, default, key=None)
 // min(arg1, arg2, *args, key=None)
-//
-//go:linkname Min py.min
-func Min(__llgo_va_list ...any) *py.Object
+func Min(args ...any) *py.Object {
+	return pyMod.CallAny("min", args...)
+}
 
 // iter(object)
-//
-//go:linkname Iter py.iter
-func Iter(object *py.Object) *py.Object
+func Iter(object *py.Object) *py.Object {
+	return pyMod.Call("iter", object)
+}
 
 // next(iterator)
-//
-//go:linkname Next py.next
-func Next(iterator *py.Object) *py.Object
+func Next(iterator *py.Object) *py.Object {
+	return pyMod.Call("next", iterator)
+}
 
 // next(iterator, default)
 //
 // Retrieve the next item from the iterator by calling its __next__() method.
 // If default is given, it is returned if the iterator is exhausted, otherwise
 // StopIteration is raised.
-//
-//go:linkname NextEx py.next
-func NextEx(iterator, default_ *py.Object) *py.Object
+func NextEx(iterator, default_ *py.Object) *py.Object {
+	return pyMod.Call("next", iterator, default_)
+}
 
 // awaitable anext(async_iterator)
-//
-//go:linkname Anext py.anext
-func Anext(asyncIterator *py.Object) *py.Object
+func Anext(asyncIterator *py.Object) *py.Object {
+	return pyMod.Call("anext", asyncIterator)
+}
 
 // awaitable anext(async_iterator, default)
 //
@@ -91,19 +88,19 @@ func Anext(asyncIterator *py.Object) *py.Object
 // Awaiting this returns the next value of the iterator. If default is given,
 // it is returned if the iterator is exhausted, otherwise StopAsyncIteration is
 // raised.
-//
-//go:linkname AnextEx py.anext
-func AnextEx(asyncIterator, default_ *py.Object) *py.Object
+func AnextEx(asyncIterator, default_ *py.Object) *py.Object {
+	return pyMod.Call("anext", asyncIterator, default_)
+}
 
 // iter(object, sentinel)
-//
-//go:linkname IterEx py.iter
-func IterEx(callable, sentinel *py.Object) *py.Object
+func IterEx(callable, sentinel *py.Object) *py.Object {
+	return pyMod.Call("iter", callable, sentinel)
+}
 
 // vars()
-//
-//go:linkname Vars py.vars
-func Vars() *py.Object
+func Vars() *py.Object {
+	return pyMod.Call("vars")
+}
 
 // vars(object)
 //
@@ -111,19 +108,19 @@ func Vars() *py.Object
 // with a __dict__ attribute.
 //
 // See https://docs.python.org/3/library/functions.html#vars
-//
-//go:linkname VarsEx py.vars
-func VarsEx(object *py.Object) *py.Object
+func VarsEx(object *py.Object) *py.Object {
+	return pyMod.Call("vars", object)
+}
 
 // dir()
-//
-//go:linkname Dir py.dir
-func Dir() *py.Object
+func Dir() *py.Object {
+	return pyMod.Call("dir")
+}
 
 // dir(object)
-//
-//go:linkname DirEx py.dir
-func DirEx(object *py.Object) *py.Object
+func DirEx(object *py.Object) *py.Object {
+	return pyMod.Call("dir", object)
+}
 
 // Invoke the built-in help system. (This function is intended for interactive
 // use.) If no argument is given, the interactive help system starts on the
@@ -135,13 +132,17 @@ func DirEx(object *py.Object) *py.Object
 // Note that if a slash(/) appears in the parameter list of a function when invoking
 // help(), it means that the parameters prior to the slash are positional-only. For
 // more info, see the FAQ entry on positional-only parameters.
-//
-//go:linkname Help py.help
-func Help(object *py.Object)
+func Help(object *py.Object) {
+	if ret := pyMod.Call("help", object); ret != nil {
+		ret.DecRef()
+	}
+}
 
 // breakpoint(*args, **kws)
 //
 // See https://docs.python.org/3/library/functions.html#breakpoint
-//
-//go:linkname Breakpoint py.breakpoint
-func Breakpoint(__llgo_va_list ...any)
+func Breakpoint(args ...any) {
+	if ret := pyMod.CallAny("breakpoint", args...); ret != nil {
+		ret.DecRef()
+	}
+}

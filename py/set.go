@@ -34,7 +34,7 @@ func NewSet(iterable *Object) *Object
 // Set a SystemError if anyset is not a set, frozenset, or an instance of a
 // subtype.
 //
-// llgo:link (*Object).SetLen C.PySet_Size
+//llgo:link (*Object).SetLen C.PySet_Size
 func (s *Object) SetLen() int { return 0 }
 
 // Return 1 if found, 0 if not found, and -1 if an error is encountered.
@@ -43,7 +43,7 @@ func (s *Object) SetLen() int { return 0 }
 // is unhashable. Set SystemError if s is not a set, frozenset, or an instance
 // of a subtype.
 //
-// llgo:link (*Object).SetContains C.PySet_Contains
+//llgo:link (*Object).SetContains C.PySet_Contains
 func (s *Object) SetContains(key *Object) int { return 0 }
 
 // Add key to a set instance. Also works with frozenset instances (like
@@ -53,7 +53,7 @@ func (s *Object) SetContains(key *Object) int { return 0 }
 // there is no room to grow. Set a SystemError if set is not an instance of set
 // or its subtype.
 //
-// llgo:link (*Object).SetAdd C.PySet_Add
+//llgo:link (*Object).SetAdd C.PySet_Add
 func (s *Object) SetAdd(key *Object) int { return 0 }
 
 // Return 1 if found and removed, 0 if not found (no action taken), and -1 if an
@@ -62,18 +62,18 @@ func (s *Object) SetAdd(key *Object) int { return 0 }
 // does not automatically convert unhashable sets into temporary frozensets.
 // Set SystemError if set is not an instance of set or its subtype.
 //
-// llgo:link (*Object).SetDiscard C.PySet_Discard
+//llgo:link (*Object).SetDiscard C.PySet_Discard
 func (s *Object) SetDiscard(key *Object) int { return 0 }
 
 // Return a new reference to an arbitrary object in the set, and removes the
 // object from the set. Return nil on failure. Set KeyError if the set is empty.
 // Set a SystemError if set is not an instance of set or its subtype.
 //
-// llgo:link (*Object).SetPop C.PySet_Pop
+//llgo:link (*Object).SetPop C.PySet_Pop
 func (s *Object) SetPop() *Object { return nil }
 
 // Empty an existing set of all elements. Return 0 on success. Return -1 and
 // set SystemError if set is not an instance of set or its subtype.
 //
-// llgo:link (*Object).SetClear C.PySet_Clear
+//llgo:link (*Object).SetClear C.PySet_Clear
 func (s *Object) SetClear() *Object { return nil }

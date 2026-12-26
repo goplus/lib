@@ -4,11 +4,7 @@ import (
 	_ "unsafe"
 
 	_ "github.com/goplus/lib/c"
-)
-
-const (
-	LLGoFiles   = "_c/gen.c; ../../_wrap/neco.c"
-	LLGoPackage = "link"
+	_ "github.com/goplus/lib/c/neco"
 )
 
 func main() {

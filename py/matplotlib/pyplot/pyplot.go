@@ -18,5 +18,4 @@ package pyplot
 
 import "github.com/goplus/lib/py"
 
-//llgo:linkname Style py.style
 var Style *py.Object

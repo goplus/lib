@@ -24,14 +24,14 @@ import (
 
 // Return the type’s name. Equivalent to getting the type’s __name__ attribute.
 //
-// llgo:link (*Object).TypeName C.PyType_GetName
+//llgo:link (*Object).TypeName C.PyType_GetName
 func (t *Object) TypeName() *Object { return nil }
 
 // Return the tp_flags member of type. This function is primarily meant for use
 // with Py_LIMITED_API; the individual flag bits are guaranteed to be stable across
 // Python releases, but access to tp_flags itself is not part of the limited API.
 //
-// llgo:link (*Object).TypeFlags C.PyType_GetFlags
+//llgo:link (*Object).TypeFlags C.PyType_GetFlags
 func (t *Object) TypeFlags() uint32 { return 0 }
 
 // Return the module object associated with the given type when the type was created
@@ -46,7 +46,7 @@ func (t *Object) TypeFlags() uint32 { return 0 }
 // the class that defines the method. See ModuleByDef() for cases when PyCMethod
 // cannot be used.
 //
-// llgo:link (*Object).TypeModule C.PyType_GetModule
+//llgo:link (*Object).TypeModule C.PyType_GetModule
 func (t *Object) TypeModule() *Object { return nil }
 
 // -llgo:link (*Object).TypeModuleByDef C.PyType_GetModuleByDef

@@ -52,5 +52,5 @@ func (o *Object) FuncCheck() c.Int { return 0 }
 
 // Return the code object associated with the function object op.
 //
-// llgo:link (*Object).FuncCode C.PyFunction_GetCode
+//llgo:link (*Object).FuncCode C.PyFunction_GetCode
 func (f *Object) FuncCode() *Object { return nil }

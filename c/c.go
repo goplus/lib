@@ -85,30 +85,93 @@ type LldivT struct {
 
 // -----------------------------------------------------------------------------
 
-//go:linkname Str llgo.cstr
-func Str(string) *Char
+// Str returns a NUL-terminated C string for s.
+func Str(s string) *Char {
+	s += "\x00"
+	return (*Char)(Pointer(unsafe.StringData(s)))
+}
 
-//go:linkname Func llgo.funcAddr
-func Func(any) Pointer
+// Func returns the underlying function address for a Go or native function value.
+func Func(fn any) Pointer {
+	if fn == nil {
+		return nil
+	}
+	data := (*[2]Pointer)(Pointer(&fn))[1]
+	if data == nil {
+		return nil
+	}
+	return *(*Pointer)(data)
+}
 
-// llgo:link Advance llgo.advance
-func Advance[PtrT any, I integer](ptr PtrT, offset I) PtrT { return ptr }
+func Advance[PtrT any, I integer](ptr PtrT, offset I) PtrT {
+	if unsafe.Sizeof(ptr) != unsafe.Sizeof(Pointer(nil)) {
+		panic("c.Advance: PtrT must be a pointer type")
+	}
+	var stride uintptr = 1
+	switch any(ptr).(type) {
+	case Pointer, *int8, *byte:
+		stride = 1
+	case *int16, *uint16:
+		stride = 2
+	case *int32, *uint32, *Int, *Uint, *Float:
+		stride = 4
+	case *int64, *uint64, *LongLong, *UlongLong, *Double:
+		stride = 8
+	case *int, *uint, *uintptr, *Pointer, **int8, **byte:
+		stride = unsafe.Sizeof(uintptr(0))
+	case *Long, *Ulong:
+		stride = unsafe.Sizeof(Long(0))
+	case *SizeT, *SsizeT:
+		stride = unsafe.Sizeof(SizeT(0))
+	case *PtrdiffT, *IntptrT, *UintptrT:
+		stride = unsafe.Sizeof(IntptrT(0))
+	case *WcharT:
+		stride = unsafe.Sizeof(WcharT(0))
+	}
+	p := *(*Pointer)(Pointer(&ptr))
+	p = unsafe.Add(p, uintptr(offset)*stride)
+	return *(*PtrT)(Pointer(&p))
+}
 
-// llgo:link Index llgo.index
-func Index[T any, I integer](ptr *T, offset I) T { return *ptr }
+func Index[T any, I integer](ptr *T, offset I) T {
+	var zero T
+	return *(*T)(unsafe.Add(Pointer(ptr), uintptr(offset)*unsafe.Sizeof(zero)))
+}
 
-//go:linkname Alloca llgo.alloca
-func Alloca(size uintptr) Pointer
+var emptyAlloca byte
 
-//go:linkname AllocaCStr llgo.allocaCStr
-func AllocaCStr(s string) *Char
+func Alloca(size uintptr) Pointer {
+	if size == 0 {
+		return Pointer(&emptyAlloca)
+	}
+	buf := make([]byte, size)
+	return Pointer(&buf[0])
+}
 
-//go:linkname AllocaCStrs llgo.allocaCStrs
-func AllocaCStrs(strs []string, endWithNil bool) **Char
+func AllocaCStr(s string) *Char {
+	buf := make([]byte, len(s)+1)
+	copy(buf, s)
+	return (*Char)(Pointer(&buf[0]))
+}
 
-// TODO(xsw):
-// llgo:link AllocaNew llgo.allocaNew
-func AllocaNew[T any]() *T { return nil }
+func AllocaCStrs(strs []string, endWithNil bool) **Char {
+	n := len(strs)
+	if endWithNil {
+		n++
+	}
+	if n == 0 {
+		return nil
+	}
+	ptrs := make([]*Char, n)
+	for i, s := range strs {
+		ptrs[i] = AllocaCStr(s)
+	}
+	return &ptrs[0]
+}
+
+func AllocaNew[T any]() *T {
+	return new(T)
+}
 
 //go:linkname Malloc C.malloc
 func Malloc(size uintptr) Pointer
@@ -193,16 +256,95 @@ func Vsnprintf(s *Char, n uintptr, format *Char, ap Pointer) Int
 // -----------------------------------------------------------------------------
 
 // GoString converts a C string to a Go string.
-// TODO(xsw): any => int
-//
-//go:linkname GoString llgo.string
-func GoString(cstr *Char, __llgo_va_list /* n */ ...any) string
+func GoString(cstr *Char, n ...any) string {
+	if cstr == nil {
+		return ""
+	}
+	var length uintptr
+	if len(n) == 0 {
+		length = Strlen(cstr)
+	} else {
+		switch v := n[0].(type) {
+		case int:
+			if v <= 0 {
+				return ""
+			}
+			length = uintptr(v)
+		case uintptr:
+			length = v
+		case uint:
+			length = uintptr(v)
+		case int32:
+			if v <= 0 {
+				return ""
+			}
+			length = uintptr(v)
+		case uint32:
+			length = uintptr(v)
+		case int64:
+			if v <= 0 {
+				return ""
+			}
+			length = uintptr(v)
+		case uint64:
+			length = uintptr(v)
+		case Int:
+			if v <= 0 {
+				return ""
+			}
+			length = uintptr(v)
+		case Uint:
+			length = uintptr(v)
+		case Long:
+			if v <= 0 {
+				return ""
+			}
+			length = uintptr(v)
+		case Ulong:
+			length = uintptr(v)
+		case LongLong:
+			if v <= 0 {
+				return ""
+			}
+			length = uintptr(v)
+		case UlongLong:
+			length = uintptr(v)
+		case SizeT:
+			length = uintptr(v)
+		case SsizeT:
+			if v <= 0 {
+				return ""
+			}
+			length = uintptr(v)
+		case PtrdiffT:
+			if v <= 0 {
+				return ""
+			}
+			length = uintptr(v)
+		case IntptrT:
+			if v <= 0 {
+				return ""
+			}
+			length = uintptr(v)
+		case UintptrT:
+			length = uintptr(v)
+		default:
+			panic("c.GoString: unsupported length type")
+		}
+	}
+	if length == 0 {
+		return ""
+	}
+	return string(unsafe.Slice((*byte)(Pointer(cstr)), int(length)))
+}
 
-//go:linkname GoStringData llgo.stringData
-func GoStringData(string) *Char
+func GoStringData(s string) *Char {
+	return (*Char)(Pointer(unsafe.StringData(s)))
+}
 
-//go:linkname GoDeferData llgo.deferData
-func GoDeferData() Pointer
+func GoDeferData() Pointer {
+	return nil
+}
 
 // -----------------------------------------------------------------------------
 
@@ -218,17 +360,14 @@ func GoClosure[ClosureT any](data Pointer) (closure ClosureT) {
 
 // -----------------------------------------------------------------------------
 
-//go:linkname AllocaSigjmpBuf llgo.sigjmpbuf
-func AllocaSigjmpBuf() Pointer
+func AllocaSigjmpBuf() Pointer {
+	var buf [64]uintptr
+	return Pointer(&buf[0])
+}
 
-//go:linkname Sigsetjmp llgo.sigsetjmp
-func Sigsetjmp(jb Pointer, savemask Int) Int
-
-//go:linkname Siglongjmp llgo.siglongjmp
-func Siglongjmp(jb Pointer, retval Int)
-
-//go:linkname Unreachable llgo.unreachable
-func Unreachable()
+func Unreachable() {
+	panic("unreachable")
+}
 
 // -----------------------------------------------------------------------------
 
@@ -240,8 +379,11 @@ func Exit(Int)
 //go:linkname Rand C.rand
 func Rand() Int
 
+//llgo:cdecl
+type QsortCompare func(a, b Pointer) Int
+
 //go:linkname Qsort C.qsort
-func Qsort(base Pointer, count, elem uintptr, compar func(a, b Pointer) Int)
+func Qsort(base Pointer, count, elem uintptr, compar QsortCompare)
 
 // -----------------------------------------------------------------------------
 
@@ -328,5 +470,19 @@ func GetoptLong(argc Int, argv **Char, optstring *Char, longopts *Option, longin
 
 //go:linkname GetoptLongOnly C.getopt_long_only
 func GetoptLongOnly(argc Int, argv **Char, optstring *Char, longopts *Option, longindex *Int) Int
+
+// -----------------------------------------------------------------------------
+
+// SRC_FILE expands at compile time to a NUL-terminated C string containing the
+// source file path at the point of use (equivalent to C's __FILE__).
+//
+//go:linkname SRC_FILE llgo.file
+var SRC_FILE *Char
+
+// SRC_LINE expands at compile time to the source line number at the point of
+// use (equivalent to C's __LINE__).
+//
+//go:linkname SRC_LINE llgo.line
+var SRC_LINE Int
 
 // -----------------------------------------------------------------------------

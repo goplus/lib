@@ -1,12 +1,8 @@
 package inspect
 
-import (
-	_ "unsafe"
+import "github.com/goplus/lib/py"
 
-	"github.com/goplus/lib/py"
-)
-
-const LLGoPackage = "py.inspect"
+var pyMod = py.Module{Name: "inspect"}
 
 // Compute the annotations dict for an object.
 //
@@ -51,24 +47,24 @@ const LLGoPackage = "py.inspect"
 //	  * If obj is a callable, globals defaults to obj.__globals__,
 //	    although if obj is a wrapped function (using
 //	    functools.update_wrapper()) it is first unwrapped.
-//
-//go:linkname GetAnnotations py.get_annotations
-func GetAnnotations(obj *py.Object) *py.Object
+func GetAnnotations(obj *py.Object) *py.Object {
+	return pyMod.Call("get_annotations", obj)
+}
 
 // Return true if the object is a module.
-//
-//go:linkname Ismodule py.ismodule
-func Ismodule(object *py.Object) *py.Object
+func Ismodule(object *py.Object) *py.Object {
+	return pyMod.Call("ismodule", object)
+}
 
 // Return true if the object is a class.
-//
-//go:linkname Isclass py.isclass
-func Isclass(object *py.Object) *py.Object
+func Isclass(object *py.Object) *py.Object {
+	return pyMod.Call("isclass", object)
+}
 
 // Return true if the object is an instance method.
-//
-//go:linkname Ismethod py.ismethod
-func Ismethod(object *py.Object) *py.Object
+func Ismethod(object *py.Object) *py.Object {
+	return pyMod.Call("ismethod", object)
+}
 
 // Return true if the object is a method descriptor.
 //
@@ -83,9 +79,9 @@ func Ismethod(object *py.Object) *py.Object
 //	tests return false from the ismethoddescriptor() test, simply because
 //	the other tests promise more -- you can, e.g., count on having the
 //	__func__ attribute (etc) when an object passes ismethod().
-//
-//go:linkname Ismethoddescriptor py.ismethoddescriptor
-func Ismethoddescriptor(object *py.Object) *py.Object
+func Ismethoddescriptor(object *py.Object) *py.Object {
+	return pyMod.Call("ismethoddescriptor", object)
+}
 
 // Return true if the object is a data descriptor.
 //
@@ -94,25 +90,25 @@ func Ismethoddescriptor(object *py.Object) *py.Object
 //	Typically, data descriptors will also have __name__ and __doc__ attributes
 //	(properties, getsets, and members have both of these attributes), but this
 //	is not guaranteed.
-//
-//go:linkname Isdatadescriptor py.isdatadescriptor
-func Isdatadescriptor(object *py.Object) *py.Object
+func Isdatadescriptor(object *py.Object) *py.Object {
+	return pyMod.Call("isdatadescriptor", object)
+}
 
 // Return true if the object is a member descriptor.
 //
 //	Member descriptors are specialized descriptors defined in extension
 //	modules.
-//
-//go:linkname Ismemberdescriptor py.ismemberdescriptor
-func Ismemberdescriptor(object *py.Object) *py.Object
+func Ismemberdescriptor(object *py.Object) *py.Object {
+	return pyMod.Call("ismemberdescriptor", object)
+}
 
 // Return true if the object is a getset descriptor.
 //
 //	getset descriptors are specialized descriptors defined in extension
 //	modules.
-//
-//go:linkname Isgetsetdescriptor py.isgetsetdescriptor
-func Isgetsetdescriptor(object *py.Object) *py.Object
+func Isgetsetdescriptor(object *py.Object) *py.Object {
+	return pyMod.Call("isgetsetdescriptor", object)
+}
 
 // Return true if the object is a user-defined function.
 //
@@ -124,43 +120,43 @@ func Isgetsetdescriptor(object *py.Object) *py.Object
 //	    __globals__     global namespace in which this function was defined
 //	    __annotations__ dict of parameter annotations
 //	    __kwdefaults__  dict of keyword only parameters with defaults
-//
-//go:linkname Isfunction py.isfunction
-func Isfunction(object *py.Object) *py.Object
+func Isfunction(object *py.Object) *py.Object {
+	return pyMod.Call("isfunction", object)
+}
 
 // Return true if the object is a user-defined generator function.
 //
 //	Generator function objects provide the same attributes as functions.
 //	See help(isfunction) for a list of attributes.
-//
-//go:linkname Isgeneratorfunction py.isgeneratorfunction
-func Isgeneratorfunction(obj *py.Object) *py.Object
+func Isgeneratorfunction(obj *py.Object) *py.Object {
+	return pyMod.Call("isgeneratorfunction", obj)
+}
 
 // Decorator to ensure callable is recognised as a coroutine function.
-//
-//go:linkname Markcoroutinefunction py.markcoroutinefunction
-func Markcoroutinefunction(func_ *py.Object) *py.Object
+func Markcoroutinefunction(func_ *py.Object) *py.Object {
+	return pyMod.Call("markcoroutinefunction", func_)
+}
 
 // Return true if the object is a coroutine function.
 //
 //	Coroutine functions are normally defined with "async def" syntax, but may
 //	be marked via markcoroutinefunction.
-//
-//go:linkname Iscoroutinefunction py.iscoroutinefunction
-func Iscoroutinefunction(obj *py.Object) *py.Object
+func Iscoroutinefunction(obj *py.Object) *py.Object {
+	return pyMod.Call("iscoroutinefunction", obj)
+}
 
 // Return true if the object is an asynchronous generator function.
 //
 //	Asynchronous generator functions are defined with "async def"
 //	syntax and have "yield" expressions in their body.
-//
-//go:linkname Isasyncgenfunction py.isasyncgenfunction
-func Isasyncgenfunction(obj *py.Object) *py.Object
+func Isasyncgenfunction(obj *py.Object) *py.Object {
+	return pyMod.Call("isasyncgenfunction", obj)
+}
 
 // Return true if the object is an asynchronous generator.
-//
-//go:linkname Isasyncgen py.isasyncgen
-func Isasyncgen(object *py.Object) *py.Object
+func Isasyncgen(object *py.Object) *py.Object {
+	return pyMod.Call("isasyncgen", object)
+}
 
 // Return true if the object is a generator.
 //
@@ -176,19 +172,19 @@ func Isasyncgen(object *py.Object) *py.Object
 //	    send            resumes the generator and "sends" a value that becomes
 //	                    the result of the current yield-expression
 //	    throw           used to raise an exception inside the generator
-//
-//go:linkname Isgenerator py.isgenerator
-func Isgenerator(object *py.Object) *py.Object
+func Isgenerator(object *py.Object) *py.Object {
+	return pyMod.Call("isgenerator", object)
+}
 
 // Return true if the object is a coroutine.
-//
-//go:linkname Iscoroutine py.iscoroutine
-func Iscoroutine(object *py.Object) *py.Object
+func Iscoroutine(object *py.Object) *py.Object {
+	return pyMod.Call("iscoroutine", object)
+}
 
 // Return true if object can be passed to an “await“ expression.
-//
-//go:linkname Isawaitable py.isawaitable
-func Isawaitable(object *py.Object) *py.Object
+func Isawaitable(object *py.Object) *py.Object {
+	return pyMod.Call("isawaitable", object)
+}
 
 // Return true if the object is a traceback.
 //
@@ -197,9 +193,9 @@ func Isawaitable(object *py.Object) *py.Object
 //	    tb_lasti        index of last attempted instruction in bytecode
 //	    tb_lineno       current line number in Python source code
 //	    tb_next         next inner traceback object (called by this level)
-//
-//go:linkname Istraceback py.istraceback
-func Istraceback(object *py.Object) *py.Object
+func Istraceback(object *py.Object) *py.Object {
+	return pyMod.Call("istraceback", object)
+}
 
 // Return true if the object is a frame object.
 //
@@ -212,9 +208,9 @@ func Istraceback(object *py.Object) *py.Object
 //	    f_lineno        current line number in Python source code
 //	    f_locals        local namespace seen by this frame
 //	    f_trace         tracing function for this frame, or None
-//
-//go:linkname Isframe py.isframe
-func Isframe(object *py.Object) *py.Object
+func Isframe(object *py.Object) *py.Object {
+	return pyMod.Call("isframe", object)
+}
 
 // Return true if the object is a code object.
 //
@@ -238,9 +234,9 @@ func Isframe(object *py.Object) *py.Object
 //	    co_nlocals          number of local variables
 //	    co_stacksize        virtual machine stack space required
 //	    co_varnames         tuple of names of arguments and local variables
-//
-//go:linkname Iscode py.iscode
-func Iscode(object *py.Object) *py.Object
+func Iscode(object *py.Object) *py.Object {
+	return pyMod.Call("iscode", object)
+}
 
 // Return true if the object is a built-in function or method.
 //
@@ -248,31 +244,31 @@ func Iscode(object *py.Object) *py.Object
 //	    __doc__         documentation string
 //	    __name__        original name of this function or method
 //	    __self__        instance to which a method is bound, or None
-//
-//go:linkname Isbuiltin py.isbuiltin
-func Isbuiltin(object *py.Object) *py.Object
+func Isbuiltin(object *py.Object) *py.Object {
+	return pyMod.Call("isbuiltin", object)
+}
 
 // Return true if the object is a method wrapper.
-//
-//go:linkname Ismethodwrapper py.ismethodwrapper
-func Ismethodwrapper(object *py.Object) *py.Object
+func Ismethodwrapper(object *py.Object) *py.Object {
+	return pyMod.Call("ismethodwrapper", object)
+}
 
 // Return true if the object is any kind of function or method.
-//
-//go:linkname Isroutine py.isroutine
-func Isroutine(object *py.Object) *py.Object
+func Isroutine(object *py.Object) *py.Object {
+	return pyMod.Call("isroutine", object)
+}
 
 // Return true if the object is an abstract base class (ABC).
-//
-//go:linkname Isabstract py.isabstract
-func Isabstract(object *py.Object) *py.Object
+func Isabstract(object *py.Object) *py.Object {
+	return pyMod.Call("isabstract", object)
+}
 
 // Return all members of an object as (name, value) pairs sorted by name.
 //
 //	Optionally, only return members that satisfy a given predicate.
-//
-//go:linkname Getmembers py.getmembers
-func Getmembers(object *py.Object, predicate *py.Object) *py.Object
+func Getmembers(object *py.Object, predicate *py.Object) *py.Object {
+	return pyMod.Call("getmembers", object, predicate)
+}
 
 // Return all members of an object as (name, value) pairs sorted by name
 //
@@ -285,9 +281,9 @@ func Getmembers(object *py.Object, predicate *py.Object) *py.Object
 //	   and may find members that getmembers can't (like descriptors
 //	   that raise AttributeError). It can also return descriptor objects
 //	   instead of instance members in some cases.
-//
-//go:linkname GetmembersStatic py.getmembers_static
-func GetmembersStatic(object *py.Object, predicate *py.Object) *py.Object
+func GetmembersStatic(object *py.Object, predicate *py.Object) *py.Object {
+	return pyMod.Call("getmembers_static", object, predicate)
+}
 
 // Return list of attribute-descriptor tuples.
 //
@@ -313,14 +309,14 @@ func GetmembersStatic(object *py.Object, predicate *py.Object) *py.Object
 //	If one of the items in dir(cls) is stored in the metaclass it will now
 //	be discovered and not have None be listed as the class in which it was
 //	defined.  Any items whose home class cannot be discovered are skipped.
-//
-//go:linkname ClassifyClassAttrs py.classify_class_attrs
-func ClassifyClassAttrs(cls *py.Object) *py.Object
+func ClassifyClassAttrs(cls *py.Object) *py.Object {
+	return pyMod.Call("classify_class_attrs", cls)
+}
 
 // Return tuple of base classes (including cls) in method resolution order.
-//
-//go:linkname Getmro py.getmro
-func Getmro(cls *py.Object) *py.Object
+func Getmro(cls *py.Object) *py.Object {
+	return pyMod.Call("getmro", cls)
+}
 
 // Get the object wrapped by *func*.
 //
@@ -335,61 +331,61 @@ func Getmro(cls *py.Object) *py.Object
 //	chain has a ``__signature__`` attribute defined.
 //
 //	:exc:`ValueError` is raised if a cycle is encountered.
-//
-//go:linkname Unwrap py.unwrap
-func Unwrap(func_ *py.Object) *py.Object
+func Unwrap(func_ *py.Object) *py.Object {
+	return pyMod.Call("unwrap", func_)
+}
 
 // Return the indent size, in spaces, at the start of a line of text.
-//
-//go:linkname Indentsize py.indentsize
-func Indentsize(line *py.Object) *py.Object
+func Indentsize(line *py.Object) *py.Object {
+	return pyMod.Call("indentsize", line)
+}
 
 // Get the documentation string for an object.
 //
 //	All tabs are expanded to spaces.  To clean up docstrings that are
 //	indented to line up with blocks of code, any whitespace than can be
 //	uniformly removed from the second line onwards is removed.
-//
-//go:linkname Getdoc py.getdoc
-func Getdoc(object *py.Object) *py.Object
+func Getdoc(object *py.Object) *py.Object {
+	return pyMod.Call("getdoc", object)
+}
 
 // Clean up indentation from docstrings.
 //
 //	Any whitespace that can be uniformly removed from the second line
 //	onwards is removed.
-//
-//go:linkname Cleandoc py.cleandoc
-func Cleandoc(doc *py.Object) *py.Object
+func Cleandoc(doc *py.Object) *py.Object {
+	return pyMod.Call("cleandoc", doc)
+}
 
 // Work out which source or compiled file an object was defined in.
-//
-//go:linkname Getfile py.getfile
-func Getfile(object *py.Object) *py.Object
+func Getfile(object *py.Object) *py.Object {
+	return pyMod.Call("getfile", object)
+}
 
 // Return the module name for a given file, or None.
-//
-//go:linkname Getmodulename py.getmodulename
-func Getmodulename(path *py.Object) *py.Object
+func Getmodulename(path *py.Object) *py.Object {
+	return pyMod.Call("getmodulename", path)
+}
 
 // Return the filename that can be used to locate an object's source.
 //
 //	Return None if no way can be identified to get the source.
-//
-//go:linkname Getsourcefile py.getsourcefile
-func Getsourcefile(object *py.Object) *py.Object
+func Getsourcefile(object *py.Object) *py.Object {
+	return pyMod.Call("getsourcefile", object)
+}
 
 // Return an absolute path to the source or compiled file for an object.
 //
 //	The idea is for each object to have a unique origin, so this routine
 //	normalizes the result as much as possible.
-//
-//go:linkname Getabsfile py.getabsfile
-func Getabsfile(object *py.Object, Filename *py.Object) *py.Object
+func Getabsfile(object *py.Object, Filename *py.Object) *py.Object {
+	return pyMod.Call("getabsfile", object, Filename)
+}
 
 // Return the module an object was defined in, or None if not found.
-//
-//go:linkname Getmodule py.getmodule
-func Getmodule(object *py.Object, Filename *py.Object) *py.Object
+func Getmodule(object *py.Object, Filename *py.Object) *py.Object {
+	return pyMod.Call("getmodule", object, Filename)
+}
 
 // Return the entire source file and starting line number for an object.
 //
@@ -397,21 +393,21 @@ func Getmodule(object *py.Object, Filename *py.Object) *py.Object
 //	or code object.  The source code is returned as a list of all the lines
 //	in the file and the line number indexes a line in that list.  An OSError
 //	is raised if the source code cannot be retrieved.
-//
-//go:linkname Findsource py.findsource
-func Findsource(object *py.Object) *py.Object
+func Findsource(object *py.Object) *py.Object {
+	return pyMod.Call("findsource", object)
+}
 
 // Get lines of comments immediately preceding an object's source code.
 //
 //	Returns None when source can't be found.
-//
-//go:linkname Getcomments py.getcomments
-func Getcomments(object *py.Object) *py.Object
+func Getcomments(object *py.Object) *py.Object {
+	return pyMod.Call("getcomments", object)
+}
 
 // Extract the block of code at the top of the given list of lines.
-//
-//go:linkname Getblock py.getblock
-func Getblock(lines *py.Object) *py.Object
+func Getblock(lines *py.Object) *py.Object {
+	return pyMod.Call("getblock", lines)
+}
 
 // Return a list of source lines and starting line number for an object.
 //
@@ -420,23 +416,23 @@ func Getblock(lines *py.Object) *py.Object
 //	corresponding to the object and the line number indicates where in the
 //	original source file the first line of code was found.  An OSError is
 //	raised if the source code cannot be retrieved.
-//
-//go:linkname Getsourcelines py.getsourcelines
-func Getsourcelines(object *py.Object) *py.Object
+func Getsourcelines(object *py.Object) *py.Object {
+	return pyMod.Call("getsourcelines", object)
+}
 
 // Return the text of the source code for an object.
 //
 //	The argument may be a module, class, method, function, traceback, frame,
 //	or code object.  The source code is returned as a single string.  An
 //	OSError is raised if the source code cannot be retrieved.
-//
-//go:linkname Getsource py.getsource
-func Getsource(object *py.Object) *py.Object
+func Getsource(object *py.Object) *py.Object {
+	return pyMod.Call("getsource", object)
+}
 
 // Recursive helper function for getclasstree().
-//
-//go:linkname Walktree py.walktree
-func Walktree(classes *py.Object, children *py.Object, parent *py.Object) *py.Object
+func Walktree(classes *py.Object, children *py.Object, parent *py.Object) *py.Object {
+	return pyMod.Call("walktree", classes, children, parent)
+}
 
 // Arrange the given list of classes into a hierarchy of nested lists.
 //
@@ -446,9 +442,9 @@ func Walktree(classes *py.Object, children *py.Object, parent *py.Object) *py.Ob
 //	argument is true, exactly one entry appears in the returned structure
 //	for each class in the given list.  Otherwise, classes using multiple
 //	inheritance and their descendants will appear multiple times.
-//
-//go:linkname Getclasstree py.getclasstree
-func Getclasstree(classes *py.Object, unique *py.Object) *py.Object
+func Getclasstree(classes *py.Object, unique *py.Object) *py.Object {
+	return pyMod.Call("getclasstree", classes, unique)
+}
 
 // Get information about the arguments accepted by a code object.
 //
@@ -456,9 +452,9 @@ func Getclasstree(classes *py.Object, unique *py.Object) *py.Object
 //	'args' is the list of argument names. Keyword-only arguments are
 //	appended. 'varargs' and 'varkw' are the names of the * and **
 //	arguments or None.
-//
-//go:linkname Getargs py.getargs
-func Getargs(co *py.Object) *py.Object
+func Getargs(co *py.Object) *py.Object {
+	return pyMod.Call("getargs", co)
+}
 
 // Get the names and default values of a callable object's parameters.
 //
@@ -474,9 +470,9 @@ func Getargs(co *py.Object) *py.Object
 //	Notable differences from inspect.signature():
 //	  - the "self" parameter is always reported, even for bound methods
 //	  - wrapper chains defined by __wrapped__ *not* unwrapped automatically
-//
-//go:linkname Getfullargspec py.getfullargspec
-func Getfullargspec(func_ *py.Object) *py.Object
+func Getfullargspec(func_ *py.Object) *py.Object {
+	return pyMod.Call("getfullargspec", func_)
+}
 
 // Get information about arguments passed into a particular frame.
 //
@@ -484,27 +480,27 @@ func Getfullargspec(func_ *py.Object) *py.Object
 //	'args' is a list of the argument names.
 //	'varargs' and 'varkw' are the names of the * and ** arguments or None.
 //	'locals' is the locals dictionary of the given frame.
-//
-//go:linkname Getargvalues py.getargvalues
-func Getargvalues(frame *py.Object) *py.Object
+func Getargvalues(frame *py.Object) *py.Object {
+	return pyMod.Call("getargvalues", frame)
+}
 
 // Get the mapping of arguments to values.
 //
 //	A dict is returned, with keys the function argument names (including the
 //	names of the * and ** arguments, if any), and values the respective bound
 //	values from 'positional' and 'named'.
-//
-//go:linkname Getcallargs py.getcallargs
-func Getcallargs(func_ *py.Object, __llgo_va_list ...interface{}) *py.Object
+func Getcallargs(func_ *py.Object, args ...interface{}) *py.Object {
+	return pyMod.CallMixed("getcallargs", []*py.Object{func_}, args...)
+}
 
 // Get the mapping of free variables to their current values.
 //
 // Returns a named tuple of dicts mapping the current nonlocal, global
 // and builtin references as seen by the body of the function. A final
 // set of unbound names that could not be resolved is also provided.
-//
-//go:linkname Getclosurevars py.getclosurevars
-func Getclosurevars(func_ *py.Object) *py.Object
+func Getclosurevars(func_ *py.Object) *py.Object {
+	return pyMod.Call("getclosurevars", func_)
+}
 
 // Get information about a frame or traceback object.
 //
@@ -513,45 +509,45 @@ func Getclosurevars(func_ *py.Object) *py.Object
 //	the source code, and the index of the current line within that list.
 //	The optional second argument specifies the number of lines of context
 //	to return, which are centered around the current line.
-//
-//go:linkname Getframeinfo py.getframeinfo
-func Getframeinfo(frame *py.Object, context *py.Object) *py.Object
+func Getframeinfo(frame *py.Object, context *py.Object) *py.Object {
+	return pyMod.Call("getframeinfo", frame, context)
+}
 
 // Get the line number from a frame object, allowing for optimization.
-//
-//go:linkname Getlineno py.getlineno
-func Getlineno(frame *py.Object) *py.Object
+func Getlineno(frame *py.Object) *py.Object {
+	return pyMod.Call("getlineno", frame)
+}
 
 // Get a list of records for a frame and all higher (calling) frames.
 //
 //	Each record contains a frame object, filename, line number, function
 //	name, a list of lines of context, and index within the context.
-//
-//go:linkname Getouterframes py.getouterframes
-func Getouterframes(frame *py.Object, context *py.Object) *py.Object
+func Getouterframes(frame *py.Object, context *py.Object) *py.Object {
+	return pyMod.Call("getouterframes", frame, context)
+}
 
 // Get a list of records for a traceback's frame and all lower frames.
 //
 //	Each record contains a frame object, filename, line number, function
 //	name, a list of lines of context, and index within the context.
-//
-//go:linkname Getinnerframes py.getinnerframes
-func Getinnerframes(tb *py.Object, context *py.Object) *py.Object
+func Getinnerframes(tb *py.Object, context *py.Object) *py.Object {
+	return pyMod.Call("getinnerframes", tb, context)
+}
 
 // Return the frame of the caller or None if this is not possible.
-//
-//go:linkname Currentframe py.currentframe
-func Currentframe() *py.Object
+func Currentframe() *py.Object {
+	return pyMod.Call("currentframe")
+}
 
 // Return a list of records for the stack above the caller's frame.
-//
-//go:linkname Stack py.stack
-func Stack(context *py.Object) *py.Object
+func Stack(context *py.Object) *py.Object {
+	return pyMod.Call("stack", context)
+}
 
 // Return a list of records for the stack below the current exception.
-//
-//go:linkname Trace py.trace
-func Trace(context *py.Object) *py.Object
+func Trace(context *py.Object) *py.Object {
+	return pyMod.Call("trace", context)
+}
 
 // Get current state of a generator-iterator.
 //
@@ -560,17 +556,17 @@ func Trace(context *py.Object) *py.Object
 //	  GEN_RUNNING: Currently being executed by the interpreter.
 //	  GEN_SUSPENDED: Currently suspended at a yield expression.
 //	  GEN_CLOSED: Execution has completed.
-//
-//go:linkname Getgeneratorstate py.getgeneratorstate
-func Getgeneratorstate(generator *py.Object) *py.Object
+func Getgeneratorstate(generator *py.Object) *py.Object {
+	return pyMod.Call("getgeneratorstate", generator)
+}
 
 // Get the mapping of generator local variables to their current values.
 //
 // A dict is returned, with the keys the local variable names and values the
 // bound values.
-//
-//go:linkname Getgeneratorlocals py.getgeneratorlocals
-func Getgeneratorlocals(generator *py.Object) *py.Object
+func Getgeneratorlocals(generator *py.Object) *py.Object {
+	return pyMod.Call("getgeneratorlocals", generator)
+}
 
 // Get current state of a coroutine object.
 //
@@ -579,17 +575,17 @@ func Getgeneratorlocals(generator *py.Object) *py.Object
 //	  CORO_RUNNING: Currently being executed by the interpreter.
 //	  CORO_SUSPENDED: Currently suspended at an await expression.
 //	  CORO_CLOSED: Execution has completed.
-//
-//go:linkname Getcoroutinestate py.getcoroutinestate
-func Getcoroutinestate(coroutine *py.Object) *py.Object
+func Getcoroutinestate(coroutine *py.Object) *py.Object {
+	return pyMod.Call("getcoroutinestate", coroutine)
+}
 
 // Get the mapping of coroutine local variables to their current values.
 //
 // A dict is returned, with the keys the local variable names and values the
 // bound values.
-//
-//go:linkname Getcoroutinelocals py.getcoroutinelocals
-func Getcoroutinelocals(coroutine *py.Object) *py.Object
+func Getcoroutinelocals(coroutine *py.Object) *py.Object {
+	return pyMod.Call("getcoroutinelocals", coroutine)
+}
 
 // Get current state of an asynchronous generator object.
 //
@@ -598,20 +594,20 @@ func Getcoroutinelocals(coroutine *py.Object) *py.Object
 //	  AGEN_RUNNING: Currently being executed by the interpreter.
 //	  AGEN_SUSPENDED: Currently suspended at a yield expression.
 //	  AGEN_CLOSED: Execution has completed.
-//
-//go:linkname Getasyncgenstate py.getasyncgenstate
-func Getasyncgenstate(agen *py.Object) *py.Object
+func Getasyncgenstate(agen *py.Object) *py.Object {
+	return pyMod.Call("getasyncgenstate", agen)
+}
 
 // Get the mapping of asynchronous generator local variables to their current
 // values.
 //
 // A dict is returned, with the keys the local variable names and values the
 // bound values.
-//
-//go:linkname Getasyncgenlocals py.getasyncgenlocals
-func Getasyncgenlocals(agen *py.Object) *py.Object
+func Getasyncgenlocals(agen *py.Object) *py.Object {
+	return pyMod.Call("getasyncgenlocals", agen)
+}
 
 // Get a signature object for the passed callable.
-//
-//go:linkname Signature py.signature
-func Signature(obj *py.Object) *py.Object
+func Signature(obj *py.Object) *py.Object {
+	return pyMod.Call("signature", obj)
+}

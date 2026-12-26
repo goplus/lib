@@ -27,10 +27,6 @@ import (
 	"github.com/goplus/lib/c"
 )
 
-const (
-	LLGoPackage = "decl"
-)
-
 type (
 	JmpBuf    = C.jmp_buf
 	SigjmpBuf = C.sigjmp_buf

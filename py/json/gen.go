@@ -1,12 +1,8 @@
 package json
 
-import (
-	_ "unsafe"
+import "github.com/goplus/lib/py"
 
-	"github.com/goplus/lib/py"
-)
-
-const LLGoPackage = "py.json"
+var pyMod = py.Module{Name: "json"}
 
 // Serialize “obj“ as a JSON formatted stream to “fp“ (a
 //
@@ -48,9 +44,9 @@ const LLGoPackage = "py.json"
 //	To use a custom ``JSONEncoder`` subclass (e.g. one that overrides the
 //	``.default()`` method to serialize additional types), specify it with
 //	the ``cls`` kwarg; otherwise ``JSONEncoder`` is used.
-//
-//go:linkname Dump py.dump
-func Dump(obj *py.Object, fp *py.Object) *py.Object
+func Dump(obj *py.Object, fp *py.Object) *py.Object {
+	return pyMod.Call("dump", obj, fp)
+}
 
 // Serialize “obj“ to a JSON formatted “str“.
 //
@@ -90,9 +86,9 @@ func Dump(obj *py.Object, fp *py.Object) *py.Object
 //	To use a custom ``JSONEncoder`` subclass (e.g. one that overrides the
 //	``.default()`` method to serialize additional types), specify it with
 //	the ``cls`` kwarg; otherwise ``JSONEncoder`` is used.
-//
-//go:linkname Dumps py.dumps
-func Dumps(obj *py.Object) *py.Object
+func Dumps(obj *py.Object) *py.Object {
+	return pyMod.Call("dumps", obj)
+}
 
 // Deserialize “fp“ (a “.read()“-supporting file-like object containing
 //
@@ -111,9 +107,9 @@ func Dumps(obj *py.Object) *py.Object
 //
 //	To use a custom ``JSONDecoder`` subclass, specify it with the ``cls``
 //	kwarg; otherwise ``JSONDecoder`` is used.
-//
-//go:linkname Load py.load
-func Load(fp *py.Object) *py.Object
+func Load(fp *py.Object) *py.Object {
+	return pyMod.Call("load", fp)
+}
 
 // Deserialize “s“ (a “str“, “bytes“ or “bytearray“ instance
 //
@@ -147,6 +143,6 @@ func Load(fp *py.Object) *py.Object
 //
 //	To use a custom ``JSONDecoder`` subclass, specify it with the ``cls``
 //	kwarg; otherwise ``JSONDecoder`` is used.
-//
-//go:linkname Loads py.loads
-func Loads(s *py.Object) *py.Object
+func Loads(s *py.Object) *py.Object {
+	return pyMod.Call("loads", s)
+}

@@ -7,11 +7,6 @@ import (
 )
 
 const (
-	LLGoFiles   = "_wrap/neco.c"
-	LLGoPackage = "link"
-)
-
-const (
 	OK           = 0   ///< Successful result (no error)
 	ERROR        = -1  ///< System error (check errno)
 	INVAL        = -2  ///< Invalid argument
@@ -51,7 +46,7 @@ const (
 type Gen struct{}
 
 //llgo:cdecl
-type Coro = func(argc c.Int, argv *c.Pointer)
+type Coro func(argc c.Int, argv *c.Pointer)
 
 //go:linkname GenYield C.neco_gen_yield
 func GenYield(data c.Pointer) c.Int

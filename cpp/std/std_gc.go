@@ -19,21 +19,16 @@
 
 package std
 
-import (
-	"unsafe"
-
-	"github.com/goplus/lib/c"
-	"github.com/goplus/lib/c/bdwgc"
-)
+import "runtime"
 
 // -----------------------------------------------------------------------------
 
 func allocString() *String {
-	ptr := bdwgc.Malloc(unsafe.Sizeof(String{}))
-	bdwgc.RegisterFinalizer(ptr, func(obj, data c.Pointer) {
-		(*String)(obj).Dispose()
-	}, nil, nil, nil)
-	return (*String)(ptr)
+	s := new(String)
+	runtime.SetFinalizer(s, func(s *String) {
+		s.Dispose()
+	})
+	return s
 }
 
 // -----------------------------------------------------------------------------

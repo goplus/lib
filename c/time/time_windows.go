@@ -24,8 +24,6 @@ import (
 	"github.com/goplus/lib/c"
 )
 
-const LLGoPackage = "link"
-
 type TimeT int64
 
 // Tm matches the Universal CRT struct tm. The Unix-only tm_gmtoff and tm_zone

@@ -210,7 +210,7 @@ jobs:
           -fms-runtime-lib=static `
           -std=c++17 `
           "-I$include" `
-          cpp/llvm/_wrap/demangle_windows.cpp `
+          cpp/llvm/demangle_windows.cpp `
           cpp/llvm/_wrap/demangle_windows_test.cpp `
           $demangle `
           -o $test

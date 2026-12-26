@@ -1,4 +1,4 @@
-//go:build windows
+//go:build llgo && windows
 
 /*
  * Copyright (c) 2026 The XGo Authors (xgo.dev). All rights reserved.
@@ -18,13 +18,6 @@
 
 package llvm
 
-const (
-	// LLVM may itself be built with either the MSVC or libc++ C++ ABI. Compile
-	// the bridge for the ABI selected by its host clang++, then expose only C
-	// functions to the LLGo target. This avoids leaking that C++ ABI across the
-	// package boundary while retaining the target's native C ABI.
-	LLGoFiles = "$(pkg-config --cflags llvm-22) -std=c++17 --target=$(llvm-config --host-target): _wrap/demangle_windows.cpp"
-	// The explicitly versioned LLVM package preserves LLVM's library order and
-	// required Windows system libraries.
-	LLGoPackage = "link: $(pkg-config --libs llvm-22)"
-)
+// #cgo pkg-config: llvm-22
+// #cgo CXXFLAGS: -std=c++17
+import "C"

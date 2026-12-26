@@ -17,7 +17,3 @@
  */
 
 package unix
-
-const (
-	LLGoPackage = "decl"
-)

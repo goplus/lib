@@ -1,4 +1,4 @@
-//go:build !windows
+//go:build llgo && !windows
 
 /*
  * Copyright (c) 2026 The XGo Authors (xgo.dev). All rights reserved.
@@ -18,4 +18,7 @@
 
 package llvm
 
-const LLGoPackage = "link: $(llvm-config --libs) $(llvm-config --ldflags); -lLLVM"
+// #cgo llgo LDFLAGS: ${llvm-config --ldflags --libs}
+// #cgo darwin LDFLAGS: -lc++
+// #cgo !darwin,!windows LDFLAGS: -lstdc++
+import "C"

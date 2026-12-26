@@ -7,11 +7,6 @@ import (
 )
 
 const (
-	LLGoPackage = "link: $(pkg-config --libs libffi); -lffi"
-	LLGoFiles   = "$(pkg-config --cflags libffi): _wrap/libffi.c"
-)
-
-const (
 	Void = iota
 	Int
 	Float

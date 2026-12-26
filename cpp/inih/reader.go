@@ -25,18 +25,17 @@ import (
 
 // -----------------------------------------------------------------------------
 
-//llgo:cdecl
 type Reader struct {
 	Unused [32]byte
 }
 
-// llgo:link (*Reader).InitFromBuffer C._ZN9INIReaderC1EPKcm
+//llgo:link (*Reader).InitFromBuffer C._ZN9INIReaderC1EPKcm
 func (r *Reader) InitFromBuffer(buffer *c.Char, bufferSize uintptr) {}
 
-// llgo:link (*Reader).InitFromFile C._ZN9INIReaderC1ERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+//llgo:link (*Reader).InitFromFile C._ZN9INIReaderC1ERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 func (r *Reader) InitFromFile(fileName *std.String) {}
 
-// llgo:link (*Reader).Dispose C.INIReaderDispose
+//llgo:link (*Reader).Dispose C.INIReaderDispose
 func (r *Reader) Dispose() {}
 
 // -----------------------------------------------------------------------------
@@ -55,22 +54,22 @@ func NewReaderFile(fileName *std.String) (ret Reader) {
 
 // -----------------------------------------------------------------------------
 
-// llgo:link (*Reader).ParseError C._ZNK9INIReader10ParseErrorEv
+//llgo:link (*Reader).ParseError C._ZNK9INIReader10ParseErrorEv
 func (r *Reader) ParseError() c.Int { return 0 }
 
 // -----------------------------------------------------------------------------
 
-// llgo:link (*Reader).GetInteger C._ZNK9INIReader10GetIntegerERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_l
+//llgo:link (*Reader).GetInteger C._ZNK9INIReader10GetIntegerERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_l
 func (r *Reader) GetInteger(section *std.String, name *std.String, defaultValue c.Long) c.Long {
 	return 0
 }
 
-// llgo:link (*Reader).GetBoolean C._ZNK9INIReader10GetBooleanERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_b
+//llgo:link (*Reader).GetBoolean C._ZNK9INIReader10GetBooleanERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_b
 func (r *Reader) GetBoolean(section *std.String, name *std.String, defaultValue bool) bool {
 	return false
 }
 
-// llgo:link (*Reader).GetString C._ZNK9INIReader9GetStringERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_S8_
+//llgo:link (*Reader).GetString C._ZNK9INIReader9GetStringERKNSt3__112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_S8_
 func (r *Reader) GetString(section *std.String, name *std.String, defaultValue *std.String) (ret std.String) {
 	return
 }

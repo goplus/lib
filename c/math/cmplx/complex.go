@@ -20,10 +20,6 @@ import (
 	_ "unsafe"
 )
 
-const (
-	LLGoPackage = "decl"
-)
-
 // -----------------------------------------------------------------------------
 
 //go:linkname Abs C.cabs
