@@ -472,3 +472,17 @@ func GetoptLong(argc Int, argv **Char, optstring *Char, longopts *Option, longin
 func GetoptLongOnly(argc Int, argv **Char, optstring *Char, longopts *Option, longindex *Int) Int
 
 // -----------------------------------------------------------------------------
+
+// SRC_FILE expands at compile time to a NUL-terminated C string containing the
+// source file path at the point of use (equivalent to C's __FILE__).
+//
+//go:linkname SRC_FILE llgo.file
+var SRC_FILE *Char
+
+// SRC_LINE expands at compile time to the source line number at the point of
+// use (equivalent to C's __LINE__).
+//
+//go:linkname SRC_LINE llgo.line
+var SRC_LINE Int
+
+// -----------------------------------------------------------------------------
